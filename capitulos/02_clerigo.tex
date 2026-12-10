@@ -1,0 +1,532 @@
+\NovoCapituloClasse{Clérigo}
+
+\NovoNivel{Domínios por Divindade}
+
+\begingroup
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\rowcolors{2}{CorFundo}{white}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.7cm} l >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\rowcolor{CorTitulo}\textbf{\color{white}Deus} & \textbf{\color{white}Tendência} & \textbf{\color{white}Domínios} & \textbf{\color{white}Adoradores Típicos} \\
+\midrule
+Heironeous, Deus do Heroísmo & Leal e Bom & Bem, Ordem, Guerra & Paladinos, guerreiros, monges \\
+Moradin, Deus dos Anões & Leal e Bom & Terra, Bem, Ordem, Proteção & Anões \\
+Yondalla, Deusa dos Halflings & Leal e Bom & Bem, Ordem, Proteção & Halflings \\
+Ehlonna, Deusa das Florestas & Neutro e Bom & Animais, Bem, Plantas, Sol & Elfos, gnomos, meio-elfos, halflings, rangers, druidas \\
+Garl Glittergold, Deus dos Gnomos & Neutro e Bom & Bem, Proteção, Enganação & Gnomos \\
+Pelor, Deus do Sol & Neutro e Bom & Bem, Cura, Força, Sol & Rangers, bardos \\
+Corellon Larethian, Deus dos Elfos & Caótico e Bom & Caos, Bem, Proteção, Guerra & Elfos, meio-elfos, bardos \\
+Kord, Deus da Força & Caótico e Bom & Caos, Bem, Sorte, Força & Guerreiros, bárbaros, ladinos, atletas \\
+Wee Jas, Deusa da Morte e da Magia & Leal e Neutro & Morte, Ordem, Magia & Magos, necromantes, feiticeiros \\
+St.\ Cuthbert, Deus da Retribuição & Leal e Neutro & Destruição, Ordem, Proteção, Força & Guerreiros, monges, soldados \\
+Boccob, Deus da Magia & Neutro & Conhecimento, Magia, Enganação & Magos, ilusionistas, feiticeiros, sábios \\
+Fharlanghn, Deus das Estradas & Neutro & Sorte, Proteção, Viagem & Bardos, aventureiros, mercadores \\
+Obad-Hai, Deus da Natureza & Neutro & Ar, Animais, Terra, Fogo, Plantas, Água & Druidas, bárbaros, rangers \\
+Olidammara, Deus dos Ladrões & Caótico e Neutro & Caos, Sorte, Enganação & Ladinos, bardos, ladrões \\
+Hextor, Deus da Tirania & Leal e Mau & Destruição, Mal, Ordem, Guerra & Guerreiros malignos, monges \\
+Nerull, Deus da Morte & Neutro e Mau & Morte, Mal, Enganação & Necromantes malignos, ladinos \\
+Vecna, Deus dos Segredos & Neutro e Mau & Mal, Conhecimento, Magia & Magos malignos, feiticeiros, ladinos, espiões \\
+Erythnul, Deus da Matança & Caótico e Mau & Caos, Mal, Enganação, Guerra & Guerreiros malignos, bárbaros, ladinos \\
+Gruumsh, Deus dos Orcs & Caótico e Mau & Caos, Mal, Força, Guerra & Meio-orcs, orcs \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\par\vspace{10pt}
+
+\NovoDeus{Boccob}
+\DescricaoDeus{imagens/deuses/boccob.png}{Conhecimento, Enganação, Magia}{Boccob (bó-cob), o deus da magia, é Neutro. Seus títulos incluem O Indiferente, Lorde de Todas as Magias e Arquimago dos Deuses. Trata-se de uma divindade distante, que não promove nenhuma agenda especial no mundo dos mortais. Sendo o deus da magia e do conhecimento, ele é adorado por magos, feiticeiros e sábios. Os domínios associados a Boccob são Conhecimento, Magia e Enganação. Sua arma predileta é o bordão.}
+\ImprimirDominio{dominio_do_conhecimento}
+\ImprimirDominio{dominio_da_enganacao}
+\ImprimirDominio{dominio_da_magia}
+
+\NovoDeus{Corellon Larethian}
+\DescricaoDeus{imagens/deuses/corellon-larethian.png}{Bem, Caos, Guerra, Proteção}{Corellon Larethian (cór-e-lon la-ré-ti-an), o deus dos elfos, é Caótico e Bom. Ele é conhecido como o Criador dos Elfos, o Protetor, o Protetor e Preservador da Vida e Soberano de Todos os Elfos. Ele é o criador e protetor da raça élfica e governa as coisas que os elfos mais estimam, como a magia, a música, as artes, os ofícios, a poesia e a guerra. É venerado pelos elfos, meio-elfos e bardos. Os domínios associados a Corellon são Caos, Bem, Proteção e Guerra. Sua arma predileta é a espada longa. Gruumsh é seu arquiinimigo e, devido à perícia de combate de Corellon, Gruumsh é chamado de ``Caolho''.}
+\ImprimirDominio{dominio_do_bem}
+\ImprimirDominio{dominio_do_caos}
+\ImprimirDominio{dominio_da_guerra}
+\ImprimirDominio{dominio_da_protecao}
+
+\NovoDeus{Ehlonna}
+\DescricaoDeus{imagens/deuses/ehlonna.png}{Animais, Bem, Plantas, Sol}{Ehlonna (ê-lo-ná), deusa das florestas, é Neutra e Boa. Seu título mais comum é Ehlonna das Florestas. Essa divindade protege todas as pessoas boas que vivem na floresta, que a amam ou obtêm sustento dela. Algumas vezes, é representada como uma elfa e outras como uma humana. Ela é especialmente próxima dos elfos, gnomos, meio-elfos e halflings. Também é adorada por rangers e alguns druidas. Os domínios associados a Ehlonna são Animais, Bem, Plantas e Sol. Sua arma predileta é o arco longo.}
+\ImprimirDominio{dominio_dos_animais}
+\ImprimirDominio{dominio_do_bem}
+\ImprimirDominio{dominio_das_plantas}
+\ImprimirDominio{dominio_do_sol}
+
+\NovoDeus{Erythnul}
+\DescricaoDeus{imagens/deuses/erythnul.png}{Caos, Enganação, Guerra, Mal}{Erythnul (é-rif-nul), o deus da matança, é Caótico e Mau. Seu título principal é O Diverso. Erythnul sente prazer no pânico e na carnificina. Em terras civilizadas, seus seguidores (inclusive guerreiros, bárbaros e ladinos malignos) formam pequenas seitas dedicadas ao crime. Em terras selvagens, bárbaros malignos, gnolls, bugbears, ogros e trolls costumam venerá-lo abertamente. Os domínios associados a ele são Caos, Mal, Enganação e Guerra. Sua arma predileta é uma maça-estrela com cabeça de pedra rombuda (sem esporões).}
+\ImprimirDominio{dominio_do_caos}
+\ImprimirDominio{dominio_da_enganacao}
+\ImprimirDominio{dominio_da_guerra}
+\ImprimirDominio{dominio_do_mal}
+
+\NovoDeus{Fharlanghn}
+\DescricaoDeus{imagens/deuses/fharlanghn.png}{Proteção, Sorte, Viagem}{Fharlanghn (far-lan-gun), o deus das estradas, é Neutro. Seu título é O Morador do Horizonte. Os altares de Fharlanghn são comuns na beira das estradas mais transitadas, pois ele é o deus das viagens, das estradas, das distâncias e do horizonte. Os bardos, os aventureiros viajantes e os mercadores veneram essa divindade. Os domínios associados a Fharlanghn são Sorte, Proteção e Viagem. Sua arma predileta é o bordão.}
+\ImprimirDominio{dominio_da_protecao}
+\ImprimirDominio{dominio_da_sorte}
+\ImprimirDominio{dominio_da_viagem}
+
+\NovoDeus{Garl Glittergold}
+\DescricaoDeus{imagens/deuses/garl-glittergold.png}{Bem, Enganação, Proteção}{Garl Glittergold (gá-url glí-ter gôl-d), o deus dos gnomos, é Neutro e Bom. Ele é conhecido como O Brincalhão, O Protetor Vigilante, A Gema Sem Preço e A Esperteza Brilhante. Garl Glittergold descobriu os gnomos e os guiou para o mundo, tornando-se seu protetor. Ele governa o humor, a esperteza, a lapidação e a fabricação de joias. Os domínios associados a ele são Bem, Proteção e Enganação. A arma predileta de Garl é o machado de batalha. Ele é conhecido pelas brincadeiras e peças que prega em outros deuses, mas nem todas as suas vítimas se divertem com suas piadas. Em certa ocasião, Garl derrubou uma caverna sobre a cabeça de Kurtulmak, o deus dos kobolds. Desde então, esses dois deuses se tornaram inimigos jurados.}
+\ImprimirDominio{dominio_do_bem}
+\ImprimirDominio{dominio_da_enganacao}
+\ImprimirDominio{dominio_da_protecao}
+
+\NovoDeus{Gruumsh}
+\DescricaoDeus{imagens/deuses/gruumsh.png}{Caos, Força, Guerra, Mal}{Gruumsh (grúm-chi), o deus supremo dos orcs, é Caótico e Mau. Seus títulos são O Caolho e Aquele Que Nunca Dorme. Gruumsh exige que seus seguidores sejam fortes, eliminem os fracos entre seus semelhantes e reivindiquem todo o território que pertence à raça por direito (o que abrange quase tudo). Os domínios associados a ele são Caos, Mal, Força e Guerra. A arma predileta de Gruumsh é a lança. Ele sente um ódio especial por Corellon Larethian, Moradin e seus seguidores. Há muitas eras, durante uma batalha, Corellon Larethian arrancou o olho esquerdo do deus orc.}
+\ImprimirDominio{dominio_do_caos}
+\ImprimirDominio{dominio_da_forca}
+\ImprimirDominio{dominio_da_guerra}
+\ImprimirDominio{dominio_do_mal}
+
+\NovoDeus{Heironeous}
+\DescricaoDeus{imagens/deuses/heironeous.png}{Bem, Guerra, Ordem}{Heironeous (rei-rô-neus), o deus do valor e do heroísmo, é Leal e Bom. Seu título é O Invencível. Esse deus promove a justiça, o valor, o cavalheirismo e a honra. Os domínios associados a ele são Bem, Ordem e Guerra. Sua arma predileta é a espada longa. Ele é venerado por paladinos, guerreiros bondosos e monges bondosos. Seu arquiinimigo é Hextor, seu meio-irmão.}
+\ImprimirDominio{dominio_do_bem}
+\ImprimirDominio{dominio_da_guerra}
+\ImprimirDominio{dominio_da_ordem}
+
+\NovoDeus{Hextor}
+\DescricaoDeus{imagens/deuses/hextor.png}{Destruição, Guerra, Mal, Ordem}{Hextor (récs-tor), o deus da tirania, é Leal e Mau. Seus títulos são O Campeão do Mal, Porta-Voz do Inferno e O Terror da Batalha. Hextor é um deus de seis braços que promove a guerra, o conflito e a destruição. Entre seus fiéis estão guerreiros e monges malignos. Os domínios associados a ele são Destruição, Mal, Ordem e Guerra. Sua arma predileta é o mangual. Ele envia seus seguidores para propagar o mal e seu propósito maior é derrubar os seguidores de seu meio-irmão Heironeous, onde quer que sejam encontrados.}
+\ImprimirDominio{dominio_da_destruicao}
+\ImprimirDominio{dominio_da_guerra}
+\ImprimirDominio{dominio_do_mal}
+\ImprimirDominio{dominio_da_ordem}
+
+\NovoDeus{Kord}
+\DescricaoDeus{imagens/deuses/kord.png}{Bem, Caos, Força, Sorte}{Kord (córd), o deus da força, é Caótico e Bom. Ele é conhecido como O Lutador. Kord é o patrono dos atletas, especialmente os praticantes de luta livre. Seus adoradores incluem guerreiros, bárbaros e ladinos bondosos. Os domínios associados a ele são Caos, Bem, Sorte e Força. A arma predileta de Kord é a espada larga.}
+\ImprimirDominio{dominio_do_bem}
+\ImprimirDominio{dominio_do_caos}
+\ImprimirDominio{dominio_da_forca}
+\ImprimirDominio{dominio_da_sorte}
+
+\NovoDeus{Moradin}
+\DescricaoDeus{imagens/deuses/moradin.png}{Bem, Ordem, Proteção, Terra}{Moradin (mô-rá-din), o deus dos anões, é Leal e Bom. Seus títulos incluem O Forjador de Almas, Pai dos Anões, Pai de Todos e O Criador. Moradin forjou os primeiros anões usando metal e gemas preciosas e depois soprou a vida dentro deles. Ele governa as artes e as ciências dos anões: forjar e moldar metais, engenharia e guerra. Os domínios associados a ele são Terra, Bem, Ordem e Proteção. Sua arma predileta é o martelo de guerra.}
+\ImprimirDominio{dominio_do_bem}
+\ImprimirDominio{dominio_da_ordem}
+\ImprimirDominio{dominio_da_protecao}
+\ImprimirDominio{dominio_da_terra}
+
+\NovoDeus{Nerull}
+\DescricaoDeus{imagens/deuses/nerull.png}{Enganação, Mal, Morte}{Nerull (nê-rul), o deus da morte, é Neutro e Mau. Ele é conhecido como O Ceifador, O Inimigo de Todo o Bem, Aquele que Odeia a Vida, O Portador da Escuridão, Rei de Toda a Escuridão e O Ceifador da Carne. Nerull é o patrono daqueles que buscam o mal supremo para seu próprio prazer ou interesse. Os domínios associados a ele são Morte, Mal e Enganação. Seus adoradores, que incluem necromantes e ladinos malignos, o retratam como uma figura quase esquelética, vestindo uma túnica e portando sua arma predileta, uma foice longa.}
+\ImprimirDominio{dominio_da_enganacao}
+\ImprimirDominio{dominio_do_mal}
+\ImprimirDominio{dominio_da_morte}
+
+\NovoDeus{Obad-Hai}
+\DescricaoDeus{imagens/deuses/obad-hai.png}{Água, Animais, Ar, Fogo, Plantas, Terra}{Obad-Hai (oh-bad-rai), o deus da natureza, é Neutro. Ele é conhecido como O Oboé (O Shalm). Obad-Hai governa a natureza e as regiões selvagens, e é amigo de todos os que vivem em harmonia com o mundo natural. Bárbaros, rangers e druidas às vezes o veneram. Os domínios associados a ele são Ar, Animais, Terra, Fogo, Plantas e Água. Como Obad-Hai segue estritamente a Neutralidade, ele é rival de Ehlonna. Obad-Hai toca um shalm (uma charamela, instrumento musical de sopro de madeira de palheta dupla, semelhante a um oboé) e seu título advém desse instrumento. Sua arma predileta é o bordão.}
+\ImprimirDominio{dominio_da_agua}
+\ImprimirDominio{dominio_dos_animais}
+\ImprimirDominio{dominio_do_ar}
+\ImprimirDominio{dominio_do_fogo}
+\ImprimirDominio{dominio_das_plantas}
+\ImprimirDominio{dominio_da_terra}
+
+\NovoDeus{Olidammara}
+\DescricaoDeus{imagens/deuses/olidammara.png}{Caos, Enganação, Sorte}{Olidammara (o-lí-dã-má-ra), o deus dos ladinos, é Caótico e Neutro. Seu título é O Ladino Sorridente. Olidammara adora vinhos, mulheres e músicas. Ele é um vagabundo, um brincalhão e um mestre dos disfarces. Seus templos são raros, mas muitas pessoas aceitam brindar em sua honra. Com frequência, os ladinos e os bardos estão entre seus adoradores. Os domínios associados a ele são Caos, Sorte e Enganação. O sabre é sua arma predileta.}
+\ImprimirDominio{dominio_do_caos}
+\ImprimirDominio{dominio_da_enganacao}
+\ImprimirDominio{dominio_da_sorte}
+
+\NovoDeus{Pelor}
+\DescricaoDeus{imagens/deuses/pelor.png}{Bem, Cura, Força, Sol}{Pelor (pê-lor), o deus do sol, é Neutro e Bom. Seu título é O Radiante. Pelor é o criador de muitas coisas boas, serve de apoio aos necessitados e é um adversário de todo o mal. Ele é a divindade mais comumente adorada entre os humanos comuns e seus sacerdotes são bem recebidos em qualquer lugar. Rangers e bardos também são encontrados entre seus adoradores. Os domínios associados a ele são Bem, Cura, Força e Sol. Sua arma predileta é a maça.}
+\ImprimirDominio{dominio_do_bem}
+\ImprimirDominio{dominio_da_cura}
+\ImprimirDominio{dominio_da_forca}
+\ImprimirDominio{dominio_do_sol}
+
+\NovoDeus{St. Cuthbert}
+\DescricaoDeus{imagens/deuses/st-cuthbert.png}{Destruição, Força, Ordem, Proteção}{St. Cuthbert (sain-ti cut-bért), o deus da retribuição, é Leal e Neutro. Ele é conhecido como St. Cuthbert da Maça. St. Cuthbert exige vingança e punição justa a todos que transgredirem a lei. Como as criaturas malignas violam as leis com mais frequência e de forma mais flagrante que as criaturas boas, St. Cuthbert prefere o Bem ao Mal, mesmo não sendo um deus Bom (seus clérigos não podem ser Maus). Os domínios associados a ele são Destruição, Ordem, Proteção e Força. Sua arma predileta é a maça.}
+\ImprimirDominio{dominio_da_destruicao}
+\ImprimirDominio{dominio_da_forca}
+\ImprimirDominio{dominio_da_ordem}
+\ImprimirDominio{dominio_da_protecao}
+
+\NovoDeus{Vecna}
+\DescricaoDeus{imagens/deuses/vecna.png}{Conhecimento, Magia, Mal}{Vecna (véc-ná), o deus dos segredos, é Neutro e Mau. Ele é conhecido como O Lorde Aleijado, O Nome Sussurrado e O Mestre de Tudo o que É Secreto e Oculto. Vecna governa tudo o que não deve ser conhecido e aquilo que as pessoas desejam manter em segredo. Os domínios associados a ele são Mal, Conhecimento e Magia. Ele normalmente aparece como um lich que perdeu a mão e o olho esquerdos numa luta contra seu tenente traidor, Kas. Sua arma predileta é a adaga.}
+\ImprimirDominio{dominio_do_conhecimento}
+\ImprimirDominio{dominio_da_magia}
+\ImprimirDominio{dominio_do_mal}
+
+\NovoDeus{Wee Jas}
+\DescricaoDeus{imagens/deuses/wee-jas.png}{Magia, Morte, Ordem}{Wee Jas (ui-jaz), a deusa da morte e da magia, é Leal e Neutra. Seus títulos são A Deusa Bruxa, A Feiticeira Rubi, A Dama Severa e A Guardiã da Morte. Wee Jas é uma deusa exigente que espera obediência dos seus seguidores. Seus templos são poucos e afastados entre si, mas ela conta com feiticeiros e magos poderosos (especialmente necromantes) entre seus seguidores. Os domínios associados a ela são Morte, Ordem e Magia. Sua arma predileta é a adaga.}
+\ImprimirDominio{dominio_da_magia}
+\ImprimirDominio{dominio_da_morte}
+\ImprimirDominio{dominio_da_ordem}
+
+\NovoDeus{Yondalla}
+\DescricaoDeus{imagens/deuses/yondalla.png}{Bem, Ordem, Proteção}{Yondalla (ion-dá-la), a deusa dos halflings, é Leal e Boa. Seus títulos incluem A Protetora e Provedora, A Matriarca Cuidadosa e A Abençoada. Yondalla é a criadora e protetora dos halflings, e prega a harmonia dentro da raça halfling e a defesa vigorosa contra seus inimigos. Seus seguidores esperam ter vidas seguras e prósperas obedecendo aos seus ensinamentos. Os domínios associados a ela são Bem, Ordem e Proteção. Sua arma predileta é a espada curta.}
+\ImprimirDominio{dominio_do_bem}
+\ImprimirDominio{dominio_da_ordem}
+\ImprimirDominio{dominio_da_protecao}
+
+\NovoNivel{Nível 0 (Preces)}
+\NovaEscola{Abjuração}
+\ImprimirMagia{resistencia}
+
+\NovaEscola{Adivinhação}
+\ImprimirMagia{detectar_magia}
+\ImprimirMagia{detectar_venenos}
+\ImprimirMagia{ler_magias}
+\ImprimirMagia{orientacao}
+
+\NovaEscola{Conjuração}
+\ImprimirMagia{criar_agua}
+\ImprimirMagia{curar_ferimentos_minimos}
+
+\NovaEscola{Evocação}
+\ImprimirMagia{luz}
+
+\NovaEscola{Necromancia}
+\ImprimirMagia{infligir_ferimentos_minimos}
+
+\NovaEscola{Transmutação}
+\ImprimirMagia{consertar}
+\ImprimirMagia{purificar_alimentos}
+\ImprimirMagia{virtude}
+
+\NovoNivel{1\textordmasculine{} Nível}
+\NovaEscola{Abjuração}
+\ImprimirMagia{escudo_da_fe}
+\ImprimirMagia{escudo_entropico}
+\ImprimirMagia{invisibilidade_contra_mortos_vivos}
+\ImprimirMagia{protecao_contra_a_ordem}
+\ImprimirMagia{protecao_contra_o_bem}
+\ImprimirMagia{protecao_contra_o_caos}
+\ImprimirMagia{protecao_contra_o_mal}
+\ImprimirMagia{remover_medo}
+\ImprimirMagia{santuario}
+\ImprimirMagia{suportar_elementos}
+
+\NovaEscola{Adivinhação}
+\ImprimirMagia{compreender_idiomas}
+\ImprimirMagia{detectar_a_ordem}
+\ImprimirMagia{detectar_mortos_vivos}
+\ImprimirMagia{detectar_o_bem}
+\ImprimirMagia{detectar_o_caos}
+\ImprimirMagia{detectar_o_mal}
+
+\NovaEscola{Conjuração}
+\ImprimirMagia{curar_ferimentos_leves}
+\ImprimirMagia{invocar_criaturas_i}
+\ImprimirMagia{nevoa_obscurescente}
+
+\NovaEscola{Encantamento}
+\ImprimirMagia{bencao}
+\ImprimirMagia{comando}
+\ImprimirMagia{maldicao_menor}
+
+\NovaEscola{Evocação}
+\ImprimirMagia{auxilio_divino}
+
+\NovaEscola{Necromancia}
+\ImprimirMagia{amaldicoar_agua}
+\ImprimirMagia{causar_medo}
+\ImprimirMagia{desespero}
+\ImprimirMagia{infligir_ferimentos_leves}
+\ImprimirMagia{visao_da_morte}
+
+\NovaEscola{Transmutação}
+\ImprimirMagia{abencoar_agua}
+\ImprimirMagia{arma_magica}
+\ImprimirMagia{pedra_encantada}
+
+\NovoNivel{2\textordmasculine{} Nível}
+\NovaEscola{Abjuração}
+\ImprimirMagia{dissimular_tendencia}
+\ImprimirMagia{proteger_outro}
+\ImprimirMagia{resistencia_a_elementos}
+
+\NovaEscola{Adivinhação}
+\ImprimirMagia{augurio}
+\ImprimirMagia{condicao}
+\ImprimirMagia{encontrar_armadilhas}
+
+\NovaEscola{Conjuração}
+\ImprimirMagia{curar_ferimentos_moderados}
+\ImprimirMagia{invocar_criaturas_ii}
+\ImprimirMagia{remover_paralisia}
+\ImprimirMagia{restauracao_menor}
+\ImprimirMagia{retardar_envenenamento}
+
+\NovaEscola{Encantamento}
+\ImprimirMagia{acalmar_emocoes}
+\ImprimirMagia{ajuda}
+\ImprimirMagia{cativar}
+\ImprimirMagia{imobilizar_pessoa}
+\ImprimirMagia{zona_da_verdade}
+
+\NovaEscola{Evocação}
+\ImprimirMagia{arma_espiritual}
+\ImprimirMagia{consagrar}
+\ImprimirMagia{despedacar}
+\ImprimirMagia{escuridao}
+\ImprimirMagia{explosao_sonora}
+\ImprimirMagia{profanar}
+
+\NovaEscola{Ilusão}
+\ImprimirMagia{silencio}
+
+\NovaEscola{Necromancia}
+\ImprimirMagia{descanso_tranquilo}
+\ImprimirMagia{drenar_forca_vital}
+\ImprimirMagia{infligir_ferimentos_moderados}
+
+\NovaEscola{Transmutação}
+\ImprimirMagia{esplendor_da_aguia}
+\ImprimirMagia{forca_do_touro}
+\ImprimirMagia{sabedoria_da_coruja}
+\ImprimirMagia{tendencia_em_arma}
+\ImprimirMagia{tornar_inteiro}
+\ImprimirMagia{vigor_do_urso}
+
+\NovoNivel{3\textordmasculine{} Nível}
+\NovaEscola{Abjuração}
+\ImprimirMagia{circulo_magico_contra_a_ordem}
+\ImprimirMagia{circulo_magico_contra_o_bem}
+\ImprimirMagia{circulo_magico_contra_o_caos}
+\ImprimirMagia{circulo_magico_contra_o_mal}
+\ImprimirMagia{dissipar_magia}
+\ImprimirMagia{obscurecer_objeto}
+\ImprimirMagia{protecao_contra_elementos}
+\ImprimirMagia{remover_maldicao}
+\ImprimirMagia{simbolo_de_protecao}
+
+\NovaEscola{Adivinhação}
+\ImprimirMagia{localizar_objetos}
+
+\NovaEscola{Conjuração}
+\ImprimirMagia{criar_alimentos}
+\ImprimirMagia{curar_ferimentos_graves}
+\ImprimirMagia{invocar_criaturas_iii}
+\ImprimirMagia{remover_cegueira_surdez}
+\ImprimirMagia{remover_doencas}
+
+\NovaEscola{Encantamento}
+\ImprimirMagia{oracao}
+
+\NovaEscola{Evocação}
+\ImprimirMagia{chama_continua}
+\ImprimirMagia{escuridao_profunda}
+\ImprimirMagia{luz_cegante}
+\ImprimirMagia{luz_do_dia}
+\ImprimirMagia{mao_opifera}
+\ImprimirMagia{muralha_de_vento}
+\ImprimirMagia{purgar_invisibilidade}
+
+\NovaEscola{Necromancia}
+\ImprimirMagia{cegueira_surdez}
+\ImprimirMagia{criar_mortos_vivos_menor}
+\ImprimirMagia{falar_com_os_mortos}
+\ImprimirMagia{infligir_ferimentos_graves}
+\ImprimirMagia{praga}
+\ImprimirMagia{rogar_maldicao}
+
+\NovaEscola{Transmutação}
+\ImprimirMagia{caminhar_na_agua}
+\ImprimirMagia{mesclar_se_as_rochas}
+\ImprimirMagia{moldar_rochas}
+\ImprimirMagia{respirar_na_agua}
+\ImprimirMagia{roupa_encantada}
+
+\NovoNivel{4\textordmasculine{} Nível}
+\NovaEscola{Abjuração}
+\ImprimirMagia{ancora_dimensional}
+\ImprimirMagia{expulsao}
+\ImprimirMagia{imunidade_a_magia}
+\ImprimirMagia{movimentacao_livre}
+\ImprimirMagia{repelir_insetos}
+
+\NovaEscola{Adivinhação}
+\ImprimirMagia{adivinhacao}
+\ImprimirMagia{discernir_mentiras}
+\ImprimirMagia{idiomas}
+
+\NovaEscola{Conjuração}
+\ImprimirMagia{aliado_extra_planar_menor}
+\ImprimirMagia{curar_ferimentos_criticos}
+\ImprimirMagia{invocar_criaturas_iv}
+\ImprimirMagia{neutralizar_venenos}
+\ImprimirMagia{restauracao}
+
+\NovaEscola{Evocação}
+\ImprimirMagia{enviar_mensagem}
+\ImprimirMagia{poder_divino}
+\ImprimirMagia{transferencia_de_poder_divino}
+
+\NovaEscola{Necromancia}
+\ImprimirMagia{envenenamento}
+\ImprimirMagia{infligir_ferimentos_criticos}
+\ImprimirMagia{protecao_contra_a_morte}
+
+\NovaEscola{Transmutação}
+\ImprimirMagia{andar_no_ar}
+\ImprimirMagia{arma_magica_maior}
+\ImprimirMagia{controlar_agua}
+\ImprimirMagia{inseto_gigante}
+
+\NovoNivel{5\textordmasculine{} Nível}
+\NovaEscola{Abjuração}
+\ImprimirMagia{cancelar_encantamento}
+\ImprimirMagia{dissipar_a_ordem}
+\ImprimirMagia{dissipar_o_bem}
+\ImprimirMagia{dissipar_o_caos}
+\ImprimirMagia{dissipar_o_mal}
+\ImprimirMagia{penitencia}
+\ImprimirMagia{resistencia_a_magia}
+
+\NovaEscola{Adivinhação}
+\ImprimirMagia{comunhao}
+\ImprimirMagia{videncia}
+\ImprimirMagia{visao_da_verdade}
+
+\NovaEscola{Conjuração}
+\ImprimirMagia{curar_ferimentos_leves_em_massa}
+\ImprimirMagia{invocar_criaturas_v}
+\ImprimirMagia{muralha_de_pedra}
+\ImprimirMagia{praga_de_insetos}
+\ImprimirMagia{reviver_os_mortos}
+\ImprimirMagia{viagem_planar}
+
+\NovaEscola{Encantamento}
+\ImprimirMagia{comando_maior}
+\ImprimirMagia{simbolo_do_sono}
+
+\NovaEscola{Evocação}
+\ImprimirMagia{coluna_de_chamas}
+\ImprimirMagia{conspurcar}
+\ImprimirMagia{santificar}
+
+\NovaEscola{Necromancia}
+\ImprimirMagia{infligir_ferimentos_leves_em_massa}
+\ImprimirMagia{marca_da_justica}
+\ImprimirMagia{matar}
+\ImprimirMagia{simbolo_da_dor}
+
+\NovaEscola{Transmutação}
+\ImprimirMagia{arma_do_rompimento}
+\ImprimirMagia{forca_dos_justos}
+
+\NovoNivel{6\textordmasculine{} Nível}
+\NovaEscola{Abjuração}
+\ImprimirMagia{banimento}
+\ImprimirMagia{cupula_de_protecao_contra_a_vida}
+\ImprimirMagia{dissipar_magia_maior}
+\ImprimirMagia{proibicao}
+\ImprimirMagia{simbolo_de_protecao_maior}
+
+\NovaEscola{Adivinhação}
+\ImprimirMagia{encontrar_o_caminho}
+
+\NovaEscola{Conjuração}
+\ImprimirMagia{aliado_extra_planar}
+\ImprimirMagia{banquete_de_herois}
+\ImprimirMagia{cura_completa}
+\ImprimirMagia{curar_ferimentos_moderados_em_massa}
+\ImprimirMagia{invocar_criaturas_vi}
+\ImprimirMagia{palavra_de_recordacao}
+
+\NovaEscola{Encantamento}
+\ImprimirMagia{simbolo_da_persuasao}
+\ImprimirMagia{tarefa_missao}
+
+\NovaEscola{Evocação}
+\ImprimirMagia{barreira_de_laminas}
+
+\NovaEscola{Necromancia}
+\ImprimirMagia{criar_mortos_vivos}
+\ImprimirMagia{destruir_mortos_vivos}
+\ImprimirMagia{doenca_plena}
+\ImprimirMagia{infligir_ferimentos_moderados_em_massa}
+\ImprimirMagia{simbolo_do_medo}
+
+\NovaEscola{Transmutação}
+\ImprimirMagia{animar_objetos}
+\ImprimirMagia{caminhar_no_vento}
+\ImprimirMagia{esplendor_da_aguia_em_massa}
+\ImprimirMagia{forca_do_touro_em_massa}
+\ImprimirMagia{sabedoria_da_coruja_em_massa}
+\ImprimirMagia{vigor_do_urso_em_massa}
+
+\NovoNivel{7\textordmasculine{} Nível}
+\NovaEscola{Abjuração}
+\ImprimirMagia{repulsao}
+
+\NovaEscola{Adivinhação}
+\ImprimirMagia{videncia_maior}
+
+\NovaEscola{Conjuração}
+\ImprimirMagia{curar_ferimentos_graves_em_massa}
+\ImprimirMagia{invocar_criaturas_vii}
+\ImprimirMagia{refugio}
+\ImprimirMagia{regeneracao}
+\ImprimirMagia{ressurreicao}
+\ImprimirMagia{restauracao_maior}
+
+\NovaEscola{Encantamento}
+\ImprimirMagia{simbolo_do_atordoamento}
+
+\NovaEscola{Evocação}
+\ImprimirMagia{blasfemia}
+\ImprimirMagia{ditado}
+\ImprimirMagia{palavra_do_caos}
+\ImprimirMagia{palavra_sagrada}
+
+\NovaEscola{Necromancia}
+\ImprimirMagia{destruicao}
+\ImprimirMagia{infligir_ferimentos_graves_em_massa}
+\ImprimirMagia{simbolo_da_fraqueza}
+
+\NovaEscola{Transmutação}
+\ImprimirMagia{controlar_o_clima}
+\ImprimirMagia{passeio_etereo}
+
+\NovoNivel{8\textordmasculine{} Nível}
+\NovaEscola{Abjuração}
+\ImprimirMagia{aura_profana}
+\ImprimirMagia{aura_sagrada}
+\ImprimirMagia{campo_antimagia}
+\ImprimirMagia{escudo_da_ordem}
+\ImprimirMagia{imunidade_a_magia_maior}
+\ImprimirMagia{manto_do_caos}
+\ImprimirMagia{tranca_dimensional}
+
+\NovaEscola{Adivinhação}
+\ImprimirMagia{discernir_localizacao}
+
+\NovaEscola{Conjuração}
+\ImprimirMagia{aliado_extra_planar_maior}
+\ImprimirMagia{curar_ferimentos_criticos_em_massa}
+\ImprimirMagia{invocar_criaturas_viii}
+
+\NovaEscola{Encantamento}
+\ImprimirMagia{simbolo_da_insanidade}
+
+\NovaEscola{Evocação}
+\ImprimirMagia{tempestade_de_fogo}
+\ImprimirMagia{terremoto}
+
+\NovaEscola{Necromancia}
+\ImprimirMagia{criar_mortos_vivos_maior}
+\ImprimirMagia{infligir_ferimentos_criticos_em_massa}
+\ImprimirMagia{simbolo_da_morte}
+
+\NovoNivel{9\textordmasculine{} Nível}
+\NovaEscola{Conjuração}
+\ImprimirMagia{cura_completa_em_massa}
+\ImprimirMagia{invocar_criaturas_ix}
+\ImprimirMagia{portal}
+\ImprimirMagia{ressurreicao_verdadeira}
+\ImprimirMagia{tempestade_da_vinganca}
+
+\NovaEscola{Evocação}
+\ImprimirMagia{implosao}
+\ImprimirMagia{milagre}
+
+\NovaEscola{Necromancia}
+\ImprimirMagia{drenar_energia}
+\ImprimirMagia{prender_a_alma}
+\ImprimirMagia{projecao_astral}
+
+\NovaEscola{Transmutação}
+\ImprimirMagia{forma_eterea}
