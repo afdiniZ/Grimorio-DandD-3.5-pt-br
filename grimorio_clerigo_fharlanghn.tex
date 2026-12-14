@@ -264,8 +264,60 @@
 }
 \makeatother
 
+\makeatletter
+\newif\ifgrim@aftermonsec
+\newenvironment{BlocoMonstro}[2]{%
+  \ifgrim@aftermonsec
+    \grim@aftermonsecfalse
+    \nopagebreak[4]%
+  \else
+    \par\vspace{5pt}%
+    \needspace{9\baselineskip}%
+  \fi
+  \noindent\colorbox{CorFundo}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      {\small\bfseries\color{CorTitulo}#1}\hfill{\footnotesize\itshape\color{CorDestaque}#2}%
+    }%
+  }\par\nopagebreak[4]\vspace{2pt}\nopagebreak[4]%
+  \begingroup\footnotesize\setlength{\parskip}{1.8pt}%
+}{%
+  \endgroup
+  \par\vspace{3pt}%
+  {\color{CorLinha}\hrule height 0.35pt}%
+  \vspace{2pt}%
+}
+
+\newcommand{\CampoMonstro}[2]{%
+  \noindent\textbf{#1:} #2\par\nopagebreak[2]%
+}
+
+\newcommand{\SecaoMonstrosMagia}[1]{%
+  \par\vspace{6pt}%
+  \needspace{14\baselineskip}%
+  \noindent{\small\bfseries\color{CorDestaque}#1}\par\nopagebreak[4]%
+  \vspace{1.5pt}%
+  {\color{CorDestaque}\hrule height 0.6pt}\par\nopagebreak[4]%
+  \vspace{3pt}\nopagebreak[4]%
+  \grim@aftermonsectrue
+}
+\makeatother
+
+\makeatletter
+\newcommand{\DefinirMonstro}[2]{%
+  \expandafter\long\expandafter\def\csname grim@monstro@#1\endcsname{#2}%
+}
+\newcommand{\ImprimirMonstro}[1]{%
+  \@ifundefined{grim@monstro@#1}{%
+    \textbf{[Monstro não encontrado: #1]}%
+  }{%
+    \@nameuse{grim@monstro@#1}%
+  }%
+}
+\makeatother
+
 \input{dados/tabelas_especiais}
 \input{dados/magias}
+\input{dados/monstros}
 \input{dados/dominios}
 
 \begin{document}

@@ -1,0 +1,280 @@
+\documentclass[10pt,a4paper,oneside]{report}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \usepackage{textcomp}
+\else
+  \usepackage{fontspec}
+\fi
+
+\usepackage[brazilian]{babel}
+\usepackage[a4paper, left=1.9cm, right=1.9cm, top=2.1cm, bottom=2.1cm, headheight=20pt]{geometry}
+\usepackage[table,dvipsnames]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+\definecolor{CorTitulo}{HTML}{871517}
+\definecolor{CorDestaque}{HTML}{5C0E10}
+\definecolor{CorFundo}{HTML}{F7F3EC}
+\definecolor{CorLinha}{HTML}{D4C4AE}
+\definecolor{CorTexto}{HTML}{1E1B18}
+
+\usepackage[
+  unicode,
+  plainpages=false,
+  pageanchor=false,
+  pdfpagelabels=true,
+  colorlinks=true,
+  linktoc=all,
+  linkcolor=CorDestaque,
+  urlcolor=CorDestaque,
+  citecolor=CorDestaque,
+  bookmarks=true,
+  bookmarksnumbered=false,
+  bookmarksopen=true,
+  bookmarksopenlevel=1,
+  pdftitle={Companheiro Animal --- Ranger (D\&D 3.5)},
+  pdfauthor={D\&D 3.5}
+]{hyperref}
+\usepackage{bookmark}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+\makeatletter
+\renewcommand*\l@section[2]{%
+  \addvspace{5pt}%
+  \begingroup
+    \bfseries\color{CorTitulo}%
+    \@dottedtocline{1}{0pt}{1.5em}{#1}{#2}%
+  \endgroup
+}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.6em}{2.0em}}
+\renewcommand*\l@subsubsection{\@dottedtocline{3}{3.0em}{2.2em}}
+\makeatother
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\color{CorTexto}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape\color{CorDestaque}Companheiro Animal --- Ranger}
+\fancyhead[R]{\footnotesize\itshape\color{CorDestaque}\rightmark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{CorLinha}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+\makeatletter
+\newif\ifdoc@firstsec
+\doc@firstsectrue
+
+\newcommand{\SecaoPrincipal}[1]{%
+  \ifdoc@firstsec
+    \doc@firstsecfalse
+  \else
+    \clearpage
+  \fi
+  \stepcounter{section}%
+  \setcounter{subsection}{0}%
+  \phantomsection
+  \addcontentsline{dtoc}{section}{#1}%
+  \bookmark[level=0, dest=\@currentHref]{#1}%
+  \markright{#1}%
+  \noindent{\Large\bfseries\color{CorTitulo}#1}\par
+  \nopagebreak[4]%
+  \vspace{2pt}%
+  {\color{CorTitulo}\hrule height 1.2pt}%
+  \nopagebreak[4]%
+  \vspace{8pt}%
+}
+
+\newcommand{\Subsecao}[1]{%
+  \par\vspace{10pt}%
+  \needspace{8\baselineskip}%
+  \stepcounter{subsection}%
+  \phantomsection
+  \addcontentsline{dtoc}{subsection}{#1}%
+  \bookmark[level=1, dest=\@currentHref]{#1}%
+  \noindent{\large\bfseries\color{CorDestaque}#1}\par
+  \nopagebreak[4]%
+  \vspace{1.5pt}%
+  {\color{CorLinha}\hrule height 0.7pt}%
+  \nopagebreak[4]%
+  \vspace{5pt}%
+}
+
+\newcommand{\EntradaFicha}[1]{%
+  \stepcounter{subsection}%
+  \phantomsection
+  \addcontentsline{dtoc}{subsection}{#1}%
+  \bookmark[level=1, dest=\@currentHref]{#1}%
+}
+
+\newenvironment{BlocoMonstro}[2]{%
+  \par\vspace{5pt}%
+  \needspace{9\baselineskip}%
+  \noindent\colorbox{CorFundo}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      {\small\bfseries\color{CorTitulo}#1}\hfill{\footnotesize\itshape\color{CorDestaque}#2}%
+    }%
+  }\par\nopagebreak[4]\vspace{2pt}\nopagebreak[4]%
+  \begingroup\footnotesize\setlength{\parskip}{1.8pt}%
+}{%
+  \endgroup
+  \par\vspace{3pt}%
+  {\color{CorLinha}\hrule height 0.35pt}%
+  \vspace{2pt}%
+}
+
+\newcommand{\CampoMonstro}[2]{%
+  \noindent\textbf{#1:} #2\par\nopagebreak[2]%
+}
+
+\newcommand{\DefinirMonstro}[2]{%
+  \expandafter\long\expandafter\def\csname grim@monstro@#1\endcsname{#2}%
+}
+\newcommand{\ImprimirMonstro}[1]{%
+  \@ifundefined{grim@monstro@#1}{%
+    \textbf{[Monstro não encontrado: #1]}%
+  }{%
+    \@nameuse{grim@monstro@#1}%
+  }%
+}
+\makeatother
+
+\input{dados/monstros}
+
+\begin{document}
+
+\pagenumbering{roman}
+\pagestyle{empty}
+\thispagestyle{empty}
+\phantomsection
+\hypertarget{sumario-doc}{}
+\bookmark[level=0, dest=sumario-doc]{Sumário}
+\vspace*{-6pt}
+\noindent{\Huge\bfseries\color{CorTitulo}Companheiro Animal --- Ranger}\par
+\vspace{4pt}
+{\color{CorTitulo}\hrule height 1.5pt}
+\vspace{10pt}
+\noindent{\Large\bfseries\color{CorTitulo}Sumário}\par
+\vspace{4pt}
+\begingroup
+  \setlength{\parskip}{1.5pt}
+  \small
+  \makeatletter
+  \@starttoc{dtoc}
+  \makeatother
+\endgroup
+
+\clearpage
+\pagenumbering{arabic}
+\pagestyle{fancy}
+
+\SecaoPrincipal{Tabela de Evolução}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\rowcolors{2}{CorFundo}{white}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}m{1.5cm} >{\centering\arraybackslash}m{1.4cm} >{\centering\arraybackslash}m{1.5cm} >{\centering\arraybackslash}m{1.7cm} >{\centering\arraybackslash}m{1.3cm} >{\centering\arraybackslash}m{1.7cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\rowcolor{CorTitulo}\textbf{\color{white}Nível de Ranger} & \textbf{\color{white}Nível Efetivo} & \textbf{\color{white}DV Adicional} & \textbf{\color{white}Armadura Natural} & \textbf{\color{white}For/Des} & \textbf{\color{white}Truques Adicionais} & \textbf{\color{white}Especial} \\
+\midrule
+4\textordmasculine{}--5\textordmasculine{} & 1\textordmasculine{}--2\textordmasculine{} & +0 & +0 & +0 & 1 & Vínculo com companheiro animal, partilhar magias \\
+6\textordmasculine{}--11\textordmasculine{} & 3\textordmasculine{}--5\textordmasculine{} & +2 & +2 & +1 & 2 & Evasão \\
+12\textordmasculine{}--17\textordmasculine{} & 6\textordmasculine{}--8\textordmasculine{} & +4 & +4 & +2 & 3 & Devoção \\
+18\textordmasculine{}--20\textordmasculine{} & 9\textordmasculine{}--10\textordmasculine{} & +6 & +6 & +3 & 4 & Ataques múltiplos \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\SecaoPrincipal{4\textordmasculine{} Nível (Lista Inicial)}
+
+\Subsecao{Animais Terrestres e Aéreos}
+\ImprimirMonstro{aguia}
+\ImprimirMonstro{cachorro}
+\ImprimirMonstro{cachorro_de_montaria}
+\ImprimirMonstro{camelo}
+\ImprimirMonstro{cavalo_leve}
+\ImprimirMonstro{cavalo_pesado}
+\ImprimirMonstro{coruja}
+\ImprimirMonstro{falcao}
+\ImprimirMonstro{lobo}
+\ImprimirMonstro{ponei}
+\ImprimirMonstro{rato_atroz}
+\ImprimirMonstro{texugo}
+\ImprimirMonstro{cobra_vibora_media}
+\ImprimirMonstro{cobra_vibora_pequena}
+
+\Subsecao{Animais Aquáticos}
+\ImprimirMonstro{crocodilo}
+\ImprimirMonstro{golfinho}
+\ImprimirMonstro{lula}
+\ImprimirMonstro{tubarao_medio}
+
+\SecaoPrincipal{8\textordmasculine{} Nível ou Superior (Nível Efetivo -3)}
+
+\Subsecao{Crocodilo e Tubarão Grande apenas em ambiente aquático}
+\ImprimirMonstro{arminho_atroz}
+\ImprimirMonstro{bisao}
+\ImprimirMonstro{carcaju}
+\ImprimirMonstro{cobra_constritora}
+\ImprimirMonstro{crocodilo}
+\ImprimirMonstro{gorila}
+\ImprimirMonstro{guepardo}
+\ImprimirMonstro{javali}
+\ImprimirMonstro{lagarto_monitor}
+\ImprimirMonstro{leopardo}
+\ImprimirMonstro{morcego_atroz}
+\ImprimirMonstro{texugo_atroz}
+\ImprimirMonstro{tubarao_grande}
+\ImprimirMonstro{urso_negro}
+\ImprimirMonstro{cobra_vibora_grande}
+
+\SecaoPrincipal{14\textordmasculine{} Nível ou Superior (Nível Efetivo -6)}
+
+\Subsecao{Elasmossauro apenas em ambiente aquático}
+\ImprimirMonstro{carcaju_atroz}
+\ImprimirMonstro{crocodilo_gigante}
+\ImprimirMonstro{deinonychus}
+\ImprimirMonstro{elasmossauro}
+\ImprimirMonstro{gorila_atroz}
+\ImprimirMonstro{javali_atroz}
+\ImprimirMonstro{leao}
+\ImprimirMonstro{lobo_atroz}
+\ImprimirMonstro{rinoceronte}
+\ImprimirMonstro{tigre}
+\ImprimirMonstro{urso_marrom}
+\ImprimirMonstro{cobra_vibora_enorme}
+
+\SecaoPrincipal{20\textordmasculine{} Nível (Nível Efetivo -9)}
+
+\Subsecao{Baleia Orca e Tubarão Enorme apenas em ambiente aquático}
+\ImprimirMonstro{baleia_orca}
+\ImprimirMonstro{cobra_constritora_gigante}
+\ImprimirMonstro{leao_atroz}
+\ImprimirMonstro{megaraptor}
+\ImprimirMonstro{tubarao_enorme}
+\ImprimirMonstro{urso_polar}
+
+\end{document}

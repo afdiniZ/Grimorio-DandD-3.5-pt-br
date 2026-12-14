@@ -1,0 +1,326 @@
+\documentclass[10pt,a4paper,oneside]{report}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \usepackage{textcomp}
+\else
+  \usepackage{fontspec}
+\fi
+
+\usepackage[brazilian]{babel}
+\usepackage[a4paper, left=1.9cm, right=1.9cm, top=2.1cm, bottom=2.1cm, headheight=20pt]{geometry}
+\usepackage[table,dvipsnames]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+\definecolor{CorTitulo}{HTML}{871517}
+\definecolor{CorDestaque}{HTML}{5C0E10}
+\definecolor{CorFundo}{HTML}{F7F3EC}
+\definecolor{CorLinha}{HTML}{D4C4AE}
+\definecolor{CorTexto}{HTML}{1E1B18}
+
+\usepackage[
+  unicode,
+  plainpages=false,
+  pageanchor=false,
+  pdfpagelabels=true,
+  colorlinks=true,
+  linktoc=all,
+  linkcolor=CorDestaque,
+  urlcolor=CorDestaque,
+  citecolor=CorDestaque,
+  bookmarks=true,
+  bookmarksnumbered=false,
+  bookmarksopen=true,
+  bookmarksopenlevel=1,
+  pdftitle={Forma Selvagem --- Druida (D\&D 3.5)},
+  pdfauthor={D\&D 3.5}
+]{hyperref}
+\usepackage{bookmark}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+\makeatletter
+\renewcommand*\l@section[2]{%
+  \addvspace{5pt}%
+  \begingroup
+    \bfseries\color{CorTitulo}%
+    \@dottedtocline{1}{0pt}{1.5em}{#1}{#2}%
+  \endgroup
+}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.6em}{2.0em}}
+\renewcommand*\l@subsubsection{\@dottedtocline{3}{3.0em}{2.2em}}
+\makeatother
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\color{CorTexto}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape\color{CorDestaque}Forma Selvagem --- Druida}
+\fancyhead[R]{\footnotesize\itshape\color{CorDestaque}\rightmark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{CorLinha}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+\makeatletter
+\newif\ifdoc@firstsec
+\doc@firstsectrue
+
+\newcommand{\SecaoPrincipal}[1]{%
+  \ifdoc@firstsec
+    \doc@firstsecfalse
+  \else
+    \clearpage
+  \fi
+  \stepcounter{section}%
+  \setcounter{subsection}{0}%
+  \phantomsection
+  \addcontentsline{dtoc}{section}{#1}%
+  \bookmark[level=0, dest=\@currentHref]{#1}%
+  \markright{#1}%
+  \noindent{\Large\bfseries\color{CorTitulo}#1}\par
+  \nopagebreak[4]%
+  \vspace{2pt}%
+  {\color{CorTitulo}\hrule height 1.2pt}%
+  \nopagebreak[4]%
+  \vspace{8pt}%
+}
+
+\newcommand{\Subsecao}[1]{%
+  \par\vspace{10pt}%
+  \needspace{8\baselineskip}%
+  \stepcounter{subsection}%
+  \phantomsection
+  \addcontentsline{dtoc}{subsection}{#1}%
+  \bookmark[level=1, dest=\@currentHref]{#1}%
+  \noindent{\large\bfseries\color{CorDestaque}#1}\par
+  \nopagebreak[4]%
+  \vspace{1.5pt}%
+  {\color{CorLinha}\hrule height 0.7pt}%
+  \nopagebreak[4]%
+  \vspace{5pt}%
+}
+
+\newcommand{\EntradaFicha}[1]{%
+  \stepcounter{subsection}%
+  \phantomsection
+  \addcontentsline{dtoc}{subsection}{#1}%
+  \bookmark[level=1, dest=\@currentHref]{#1}%
+}
+
+\newenvironment{BlocoMonstro}[2]{%
+  \par\vspace{5pt}%
+  \needspace{9\baselineskip}%
+  \noindent\colorbox{CorFundo}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      {\small\bfseries\color{CorTitulo}#1}\hfill{\footnotesize\itshape\color{CorDestaque}#2}%
+    }%
+  }\par\nopagebreak[4]\vspace{2pt}\nopagebreak[4]%
+  \begingroup\footnotesize\setlength{\parskip}{1.8pt}%
+}{%
+  \endgroup
+  \par\vspace{3pt}%
+  {\color{CorLinha}\hrule height 0.35pt}%
+  \vspace{2pt}%
+}
+
+\newcommand{\CampoMonstro}[2]{%
+  \noindent\textbf{#1:} #2\par\nopagebreak[2]%
+}
+
+\newcommand{\DefinirMonstro}[2]{%
+  \expandafter\long\expandafter\def\csname grim@monstro@#1\endcsname{#2}%
+}
+\newcommand{\ImprimirMonstro}[1]{%
+  \@ifundefined{grim@monstro@#1}{%
+    \textbf{[Monstro não encontrado: #1]}%
+  }{%
+    \@nameuse{grim@monstro@#1}%
+  }%
+}
+\makeatother
+
+\input{dados/monstros}
+
+\begin{document}
+
+\pagenumbering{roman}
+\pagestyle{empty}
+\thispagestyle{empty}
+\phantomsection
+\hypertarget{sumario-doc}{}
+\bookmark[level=0, dest=sumario-doc]{Sumário}
+\vspace*{-6pt}
+\noindent{\Huge\bfseries\color{CorTitulo}Forma Selvagem --- Druida}\par
+\vspace{4pt}
+{\color{CorTitulo}\hrule height 1.5pt}
+\vspace{10pt}
+\noindent{\Large\bfseries\color{CorTitulo}Sumário}\par
+\vspace{4pt}
+\begingroup
+  \setlength{\parskip}{1.5pt}
+  \small
+  \makeatletter
+  \@starttoc{dtoc}
+  \makeatother
+\endgroup
+
+\clearpage
+\pagenumbering{arabic}
+\pagestyle{fancy}
+
+\SecaoPrincipal{Animais Pequenos e Médios (5\textordmasculine{} Nível)}
+
+\Subsecao{Animais Pequenos}
+\ImprimirMonstro{cachorro}
+\ImprimirMonstro{rato_atroz}
+\ImprimirMonstro{texugo}
+\ImprimirMonstro{cobra_vibora_pequena}
+\ImprimirMonstro{aguia}
+\ImprimirMonstro{polvo}
+
+\Subsecao{Animais Médios}
+\ImprimirMonstro{babuino}
+\ImprimirMonstro{cachorro_de_montaria}
+\ImprimirMonstro{golfinho}
+\ImprimirMonstro{hiena}
+\ImprimirMonstro{jumento}
+\ImprimirMonstro{lobo}
+\ImprimirMonstro{ponei}
+\ImprimirMonstro{ponei_de_guerra}
+\ImprimirMonstro{cobra_vibora_media}
+\ImprimirMonstro{arminho_atroz}
+\ImprimirMonstro{carcaju}
+\ImprimirMonstro{cobra_constritora}
+\ImprimirMonstro{crocodilo}
+\ImprimirMonstro{guepardo}
+\ImprimirMonstro{javali}
+\ImprimirMonstro{lagarto_monitor}
+\ImprimirMonstro{leopardo}
+\ImprimirMonstro{lula}
+\ImprimirMonstro{texugo_atroz}
+\ImprimirMonstro{tubarao_medio}
+\ImprimirMonstro{urso_negro}
+\ImprimirMonstro{deinonychus}
+
+\SecaoPrincipal{Animais Grandes (8\textordmasculine{} Nível)}
+
+\Subsecao{3 a 8 DV (8\textordmasculine{} Nível)}
+\ImprimirMonstro{camelo}
+\ImprimirMonstro{cavalo_leve}
+\ImprimirMonstro{cavalo_pesado}
+\ImprimirMonstro{cavalo_de_guerra_leve}
+\ImprimirMonstro{mula}
+\ImprimirMonstro{cobra_vibora_grande}
+\ImprimirMonstro{arraia}
+\ImprimirMonstro{cavalo_de_guerra_pesado}
+\ImprimirMonstro{gorila}
+\ImprimirMonstro{morcego_atroz}
+\ImprimirMonstro{bisao}
+\ImprimirMonstro{carcaju_atroz}
+\ImprimirMonstro{gorila_atroz}
+\ImprimirMonstro{leao}
+\ImprimirMonstro{lobo_atroz}
+\ImprimirMonstro{tigre}
+\ImprimirMonstro{urso_marrom}
+\ImprimirMonstro{javali_atroz}
+\ImprimirMonstro{tubarao_grande}
+\ImprimirMonstro{leao_atroz}
+\ImprimirMonstro{megaraptor}
+\ImprimirMonstro{polvo_gigante}
+\ImprimirMonstro{rinoceronte}
+\ImprimirMonstro{urso_polar}
+
+\Subsecao{12 a 16 DV (12\textordmasculine{} e 16\textordmasculine{} Níveis)}
+\ImprimirMonstro{urso_atroz}
+\ImprimirMonstro{tigre_atroz}
+
+\SecaoPrincipal{Animais Miúdos (11\textordmasculine{} Nível)}
+\ImprimirMonstro{corvo}
+\ImprimirMonstro{rato}
+\ImprimirMonstro{cobra_vibora_miuda}
+\ImprimirMonstro{arminho}
+\ImprimirMonstro{gato}
+\ImprimirMonstro{lagarto}
+\ImprimirMonstro{coruja}
+\ImprimirMonstro{falcao}
+\ImprimirMonstro{macaco}
+
+\SecaoPrincipal{Plantas (12\textordmasculine{} Nível)}
+
+\Subsecao{Plantas Médias e Grandes (12\textordmasculine{} Nível)}
+\ImprimirMonstro{fungo_fantasma}
+\ImprimirMonstro{fungo_violeta}
+\ImprimirMonstro{guinchador}
+\ImprimirMonstro{vinha_assassina}
+\ImprimirMonstro{homem_vegetal}
+
+\Subsecao{Plantas Enormes (15\textordmasculine{} Nível)}
+\ImprimirMonstro{ente}
+\ImprimirMonstro{tendriculos}
+
+\SecaoPrincipal{Animais Enormes (15\textordmasculine{} Nível)}
+
+\Subsecao{6 a 12 DV (15\textordmasculine{} Nível)}
+\ImprimirMonstro{cobra_vibora_enorme}
+\ImprimirMonstro{crocodilo_gigante}
+\ImprimirMonstro{baleia_orca}
+\ImprimirMonstro{elasmossauro}
+\ImprimirMonstro{tubarao_enorme}
+\ImprimirMonstro{cobra_constritora_gigante}
+\ImprimirMonstro{elefante}
+\ImprimirMonstro{lula_gigante}
+
+\Subsecao{16 a 18 DV (16\textordmasculine{} e 18\textordmasculine{} Níveis)}
+\ImprimirMonstro{triceratops}
+\ImprimirMonstro{tiranossauro}
+\ImprimirMonstro{tubarao_atroz}
+
+\SecaoPrincipal{Elementais Pequenos, Médios e Grandes (16\textordmasculine{} Nível)}
+
+\Subsecao{Elementais do Ar}
+\ImprimirMonstro{elemental_ar_pequeno}
+\ImprimirMonstro{elemental_ar_medio}
+\ImprimirMonstro{elemental_ar_grande}
+
+\Subsecao{Elementais da Terra}
+\ImprimirMonstro{elemental_terra_pequeno}
+\ImprimirMonstro{elemental_terra_medio}
+\ImprimirMonstro{elemental_terra_grande}
+
+\Subsecao{Elementais do Fogo}
+\ImprimirMonstro{elemental_fogo_pequeno}
+\ImprimirMonstro{elemental_fogo_medio}
+\ImprimirMonstro{elemental_fogo_grande}
+
+\Subsecao{Elementais da Água}
+\ImprimirMonstro{elemental_agua_pequeno}
+\ImprimirMonstro{elemental_agua_medio}
+\ImprimirMonstro{elemental_agua_grande}
+
+\SecaoPrincipal{Elementais Enormes (20\textordmasculine{} Nível)}
+\ImprimirMonstro{elemental_ar_enorme}
+\ImprimirMonstro{elemental_terra_enorme}
+\ImprimirMonstro{elemental_fogo_enorme}
+\ImprimirMonstro{elemental_agua_enorme}
+
+\end{document}
