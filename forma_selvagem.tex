@@ -84,6 +84,7 @@
 \makeatletter
 \newif\ifdoc@firstsec
 \doc@firstsectrue
+\newif\ifdoc@afterhdr
 
 \newcommand{\SecaoPrincipal}[1]{%
   \ifdoc@firstsec
@@ -93,6 +94,7 @@
   \fi
   \stepcounter{section}%
   \setcounter{subsection}{0}%
+  \setcounter{subsubsection}{0}%
   \phantomsection
   \addcontentsline{dtoc}{section}{#1}%
   \bookmark[level=0, dest=\@currentHref]{#1}%
@@ -100,36 +102,54 @@
   \noindent{\Large\bfseries\color{CorTitulo}#1}\par
   \nopagebreak[4]%
   \vspace{2pt}%
-  {\color{CorTitulo}\hrule height 1.2pt}%
+  {\color{CorTitulo}\hrule height 1.2pt}\par
   \nopagebreak[4]%
-  \vspace{8pt}%
+  \vspace{8pt}\nopagebreak[4]%
 }
 
 \newcommand{\Subsecao}[1]{%
   \par\vspace{10pt}%
-  \needspace{8\baselineskip}%
+  \needspace{12\baselineskip}%
   \stepcounter{subsection}%
+  \setcounter{subsubsection}{0}%
   \phantomsection
   \addcontentsline{dtoc}{subsection}{#1}%
   \bookmark[level=1, dest=\@currentHref]{#1}%
   \noindent{\large\bfseries\color{CorDestaque}#1}\par
   \nopagebreak[4]%
   \vspace{1.5pt}%
-  {\color{CorLinha}\hrule height 0.7pt}%
+  {\color{CorLinha}\hrule height 0.7pt}\par
   \nopagebreak[4]%
-  \vspace{5pt}%
+  \vspace{5pt}\nopagebreak[4]%
+  \doc@afterhdrtrue
 }
 
-\newcommand{\EntradaFicha}[1]{%
-  \stepcounter{subsection}%
+\newcommand{\Subsubsecao}[1]{%
+  \ifdoc@afterhdr
+    \doc@afterhdrfalse
+    \nopagebreak[4]%
+  \else
+    \par\vspace{8pt}%
+    \needspace{11\baselineskip}%
+  \fi
+  \stepcounter{subsubsection}%
   \phantomsection
-  \addcontentsline{dtoc}{subsection}{#1}%
-  \bookmark[level=1, dest=\@currentHref]{#1}%
+  \addcontentsline{dtoc}{subsubsection}{#1}%
+  \bookmark[level=2, dest=\@currentHref]{#1}%
+  \noindent{\normalsize\bfseries\itshape\color{CorDestaque}#1}\par
+  \nopagebreak[4]%
+  \vspace{3pt}\nopagebreak[4]%
+  \doc@afterhdrtrue
 }
 
 \newenvironment{BlocoMonstro}[2]{%
-  \par\vspace{5pt}%
-  \needspace{9\baselineskip}%
+  \ifdoc@afterhdr
+    \doc@afterhdrfalse
+    \nopagebreak[4]%
+  \else
+    \par\vspace{5pt}%
+    \needspace{9\baselineskip}%
+  \fi
   \noindent\colorbox{CorFundo}{%
     \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
       {\small\bfseries\color{CorTitulo}#1}\hfill{\footnotesize\itshape\color{CorDestaque}#2}%
@@ -188,7 +208,7 @@
 \pagenumbering{arabic}
 \pagestyle{fancy}
 
-\SecaoPrincipal{Animais Pequenos e Médios (5\textordmasculine{} Nível)}
+\SecaoPrincipal{5\textordmasculine{} Nível}
 
 \Subsecao{Animais Pequenos}
 \ImprimirMonstro{cachorro}
@@ -222,9 +242,9 @@
 \ImprimirMonstro{urso_negro}
 \ImprimirMonstro{deinonychus}
 
-\SecaoPrincipal{Animais Grandes (8\textordmasculine{} Nível)}
+\SecaoPrincipal{8\textordmasculine{} Nível}
 
-\Subsecao{3 a 8 DV (8\textordmasculine{} Nível)}
+\Subsecao{Animais Grandes}
 \ImprimirMonstro{camelo}
 \ImprimirMonstro{cavalo_leve}
 \ImprimirMonstro{cavalo_pesado}
@@ -250,11 +270,9 @@
 \ImprimirMonstro{rinoceronte}
 \ImprimirMonstro{urso_polar}
 
-\Subsecao{12 a 16 DV (12\textordmasculine{} e 16\textordmasculine{} Níveis)}
-\ImprimirMonstro{urso_atroz}
-\ImprimirMonstro{tigre_atroz}
+\SecaoPrincipal{11\textordmasculine{} Nível}
 
-\SecaoPrincipal{Animais Miúdos (11\textordmasculine{} Nível)}
+\Subsecao{Animais Miúdos}
 \ImprimirMonstro{corvo}
 \ImprimirMonstro{rato}
 \ImprimirMonstro{cobra_vibora_miuda}
@@ -265,22 +283,23 @@
 \ImprimirMonstro{falcao}
 \ImprimirMonstro{macaco}
 
-\SecaoPrincipal{Plantas (12\textordmasculine{} Nível)}
+\SecaoPrincipal{12\textordmasculine{} Nível}
 
-\Subsecao{Plantas Médias e Grandes (12\textordmasculine{} Nível)}
+\Subsecao{Animais Grandes}
+\ImprimirMonstro{urso_atroz}
+
+\Subsecao{Plantas Médias}
 \ImprimirMonstro{fungo_fantasma}
 \ImprimirMonstro{fungo_violeta}
 \ImprimirMonstro{guinchador}
-\ImprimirMonstro{vinha_assassina}
+
+\Subsecao{Plantas Grandes}
 \ImprimirMonstro{homem_vegetal}
+\ImprimirMonstro{vinha_assassina}
 
-\Subsecao{Plantas Enormes (15\textordmasculine{} Nível)}
-\ImprimirMonstro{ente}
-\ImprimirMonstro{tendriculos}
+\SecaoPrincipal{15\textordmasculine{} Nível}
 
-\SecaoPrincipal{Animais Enormes (15\textordmasculine{} Nível)}
-
-\Subsecao{6 a 12 DV (15\textordmasculine{} Nível)}
+\Subsecao{Animais Enormes}
 \ImprimirMonstro{cobra_vibora_enorme}
 \ImprimirMonstro{crocodilo_gigante}
 \ImprimirMonstro{baleia_orca}
@@ -290,37 +309,48 @@
 \ImprimirMonstro{elefante}
 \ImprimirMonstro{lula_gigante}
 
-\Subsecao{16 a 18 DV (16\textordmasculine{} e 18\textordmasculine{} Níveis)}
+\Subsecao{Plantas Enormes}
+\ImprimirMonstro{ente}
+\ImprimirMonstro{tendriculos}
+
+\SecaoPrincipal{16\textordmasculine{} Nível}
+
+\Subsecao{Animais Grandes}
+\ImprimirMonstro{tigre_atroz}
+
+\Subsecao{Animais Enormes}
 \ImprimirMonstro{triceratops}
+
+\Subsecao{Elementais Pequenos}
+\ImprimirMonstro{elemental_agua_pequeno}
+\ImprimirMonstro{elemental_ar_pequeno}
+\ImprimirMonstro{elemental_fogo_pequeno}
+\ImprimirMonstro{elemental_terra_pequeno}
+
+\Subsecao{Elementais Médios}
+\ImprimirMonstro{elemental_agua_medio}
+\ImprimirMonstro{elemental_ar_medio}
+\ImprimirMonstro{elemental_fogo_medio}
+\ImprimirMonstro{elemental_terra_medio}
+
+\Subsecao{Elementais Grandes}
+\ImprimirMonstro{elemental_agua_grande}
+\ImprimirMonstro{elemental_ar_grande}
+\ImprimirMonstro{elemental_fogo_grande}
+\ImprimirMonstro{elemental_terra_grande}
+
+\SecaoPrincipal{18\textordmasculine{} Nível}
+
+\Subsecao{Animais Enormes}
 \ImprimirMonstro{tiranossauro}
 \ImprimirMonstro{tubarao_atroz}
 
-\SecaoPrincipal{Elementais Pequenos, Médios e Grandes (16\textordmasculine{} Nível)}
+\SecaoPrincipal{20\textordmasculine{} Nível}
 
-\Subsecao{Elementais do Ar}
-\ImprimirMonstro{elemental_ar_pequeno}
-\ImprimirMonstro{elemental_ar_medio}
-\ImprimirMonstro{elemental_ar_grande}
-
-\Subsecao{Elementais da Terra}
-\ImprimirMonstro{elemental_terra_pequeno}
-\ImprimirMonstro{elemental_terra_medio}
-\ImprimirMonstro{elemental_terra_grande}
-
-\Subsecao{Elementais do Fogo}
-\ImprimirMonstro{elemental_fogo_pequeno}
-\ImprimirMonstro{elemental_fogo_medio}
-\ImprimirMonstro{elemental_fogo_grande}
-
-\Subsecao{Elementais da Água}
-\ImprimirMonstro{elemental_agua_pequeno}
-\ImprimirMonstro{elemental_agua_medio}
-\ImprimirMonstro{elemental_agua_grande}
-
-\SecaoPrincipal{Elementais Enormes (20\textordmasculine{} Nível)}
-\ImprimirMonstro{elemental_ar_enorme}
-\ImprimirMonstro{elemental_terra_enorme}
-\ImprimirMonstro{elemental_fogo_enorme}
+\Subsecao{Elementais Enormes}
 \ImprimirMonstro{elemental_agua_enorme}
+\ImprimirMonstro{elemental_ar_enorme}
+\ImprimirMonstro{elemental_fogo_enorme}
+\ImprimirMonstro{elemental_terra_enorme}
 
 \end{document}

@@ -84,6 +84,7 @@
 \makeatletter
 \newif\ifdoc@firstsec
 \doc@firstsectrue
+\newif\ifdoc@afterhdr
 
 \newcommand{\SecaoPrincipal}[1]{%
   \ifdoc@firstsec
@@ -93,6 +94,7 @@
   \fi
   \stepcounter{section}%
   \setcounter{subsection}{0}%
+  \setcounter{subsubsection}{0}%
   \phantomsection
   \addcontentsline{dtoc}{section}{#1}%
   \bookmark[level=0, dest=\@currentHref]{#1}%
@@ -100,36 +102,54 @@
   \noindent{\Large\bfseries\color{CorTitulo}#1}\par
   \nopagebreak[4]%
   \vspace{2pt}%
-  {\color{CorTitulo}\hrule height 1.2pt}%
+  {\color{CorTitulo}\hrule height 1.2pt}\par
   \nopagebreak[4]%
-  \vspace{8pt}%
+  \vspace{8pt}\nopagebreak[4]%
 }
 
 \newcommand{\Subsecao}[1]{%
   \par\vspace{10pt}%
-  \needspace{8\baselineskip}%
+  \needspace{12\baselineskip}%
   \stepcounter{subsection}%
+  \setcounter{subsubsection}{0}%
   \phantomsection
   \addcontentsline{dtoc}{subsection}{#1}%
   \bookmark[level=1, dest=\@currentHref]{#1}%
   \noindent{\large\bfseries\color{CorDestaque}#1}\par
   \nopagebreak[4]%
   \vspace{1.5pt}%
-  {\color{CorLinha}\hrule height 0.7pt}%
+  {\color{CorLinha}\hrule height 0.7pt}\par
   \nopagebreak[4]%
-  \vspace{5pt}%
+  \vspace{5pt}\nopagebreak[4]%
+  \doc@afterhdrtrue
 }
 
-\newcommand{\EntradaFicha}[1]{%
-  \stepcounter{subsection}%
+\newcommand{\Subsubsecao}[1]{%
+  \ifdoc@afterhdr
+    \doc@afterhdrfalse
+    \nopagebreak[4]%
+  \else
+    \par\vspace{8pt}%
+    \needspace{11\baselineskip}%
+  \fi
+  \stepcounter{subsubsection}%
   \phantomsection
-  \addcontentsline{dtoc}{subsection}{#1}%
-  \bookmark[level=1, dest=\@currentHref]{#1}%
+  \addcontentsline{dtoc}{subsubsection}{#1}%
+  \bookmark[level=2, dest=\@currentHref]{#1}%
+  \noindent{\normalsize\bfseries\itshape\color{CorDestaque}#1}\par
+  \nopagebreak[4]%
+  \vspace{3pt}\nopagebreak[4]%
+  \doc@afterhdrtrue
 }
 
 \newenvironment{BlocoMonstro}[2]{%
-  \par\vspace{5pt}%
-  \needspace{9\baselineskip}%
+  \ifdoc@afterhdr
+    \doc@afterhdrfalse
+    \nopagebreak[4]%
+  \else
+    \par\vspace{5pt}%
+    \needspace{9\baselineskip}%
+  \fi
   \noindent\colorbox{CorFundo}{%
     \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
       {\small\bfseries\color{CorTitulo}#1}\hfill{\footnotesize\itshape\color{CorDestaque}#2}%
@@ -208,47 +228,69 @@
 \end{tabularx}
 \endgroup
 
-\SecaoPrincipal{5\textordmasculine{} Nível (Montarias Padrão e Equivalentes)}
+\SecaoPrincipal{5\textordmasculine{} Nível}
 
 \Subsecao{Paladino Médio}
-\ImprimirMonstro{cavalo_de_guerra_pesado}
-\ImprimirMonstro{cavalo_de_guerra_leve}
-\ImprimirMonstro{camelo}
 
-\Subsecao{Paladino Pequeno (Golfinho e Tubarão Médio apenas em ambiente aquático)}
-\ImprimirMonstro{ponei_de_guerra}
+\Subsubsecao{Terrestres e Aéreos}
+\ImprimirMonstro{camelo}
+\ImprimirMonstro{cavalo_de_guerra_leve}
+\ImprimirMonstro{cavalo_de_guerra_pesado}
+
+\Subsecao{Paladino Pequeno}
+
+\Subsubsecao{Terrestres e Aéreos}
+\ImprimirMonstro{aranha_monstruosa_media}
 \ImprimirMonstro{cachorro_de_montaria}
-\ImprimirMonstro{javali}
+\ImprimirMonstro{ponei_de_guerra}
+
+\Subsubsecao{Aquáticos}
 \ImprimirMonstro{golfinho}
 \ImprimirMonstro{tubarao_medio}
 
 \SecaoPrincipal{6\textordmasculine{} Nível ou Superior (Nível Efetivo -1)}
 
-\Subsecao{Paladino Médio e Pequeno (Tubarão Grande apenas em ambiente aquático)}
-\ImprimirMonstro{montaria_cavalo_de_guerra_pesado_celestial}
-\ImprimirMonstro{montaria_ponei_de_guerra_celestial}
+\Subsecao{Paladino Médio}
+
+\Subsubsecao{Terrestres e Aéreos}
 \ImprimirMonstro{aranha_monstruosa_grande}
-\ImprimirMonstro{arminho_atroz}
+\ImprimirMonstro{montaria_cavalo_de_guerra_pesado_celestial}
 \ImprimirMonstro{hipogrifo}
-\ImprimirMonstro{lagarto_monitor}
 \ImprimirMonstro{lobo_atroz}
-\ImprimirMonstro{morcego_atroz}
-\ImprimirMonstro{texugo_atroz}
-\ImprimirMonstro{tubarao_grande}
 \ImprimirMonstro{unicornio}
+
+\Subsubsecao{Aquáticos}
+\ImprimirMonstro{tubarao_grande}
+
+\Subsecao{Paladino Pequeno}
+
+\Subsubsecao{Terrestres e Aéreos}
+\ImprimirMonstro{arminho_atroz}
+\ImprimirMonstro{lagarto_monitor}
+\ImprimirMonstro{morcego_atroz}
+\ImprimirMonstro{montaria_ponei_de_guerra_celestial}
+\ImprimirMonstro{texugo_atroz}
 
 \SecaoPrincipal{7\textordmasculine{} Nível ou Superior (Nível Efetivo -2)}
 
-\Subsecao{Leão Marinho apenas em ambiente aquático}
-\ImprimirMonstro{aguia_gigante}
+\Subsecao{Paladino Médio}
+
+\Subsubsecao{Terrestres e Aéreos}
 \ImprimirMonstro{carcaju_atroz}
 \ImprimirMonstro{coruja_gigante}
 \ImprimirMonstro{javali_atroz}
-\ImprimirMonstro{leao_marinho}
 \ImprimirMonstro{pegaso}
 \ImprimirMonstro{rinoceronte}
+\ImprimirMonstro{aguia_gigante}
+
+\Subsubsecao{Aquáticos}
+\ImprimirMonstro{leao_marinho}
 
 \SecaoPrincipal{8\textordmasculine{} Nível ou Superior (Nível Efetivo -3)}
+
+\Subsecao{Paladino Médio}
+
+\Subsubsecao{Terrestres e Aéreos}
 \ImprimirMonstro{grifo}
 \ImprimirMonstro{leao_atroz}
 
