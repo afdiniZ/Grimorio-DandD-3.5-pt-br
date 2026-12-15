@@ -40,7 +40,7 @@
   bookmarks=true,
   bookmarksnumbered=false,
   bookmarksopen=true,
-  bookmarksopenlevel=1,
+  bookmarksopenlevel=2,
   pdftitle={Familiar --- Feiticeiro e Mago (D\&D 3.5)},
   pdfauthor={D\&D 3.5}
 ]{hyperref}
@@ -84,6 +84,7 @@
 \makeatletter
 \newif\ifdoc@firstsec
 \doc@firstsectrue
+\newif\ifdoc@afterhdr
 
 \newcommand{\SecaoPrincipal}[1]{%
   \ifdoc@firstsec
@@ -93,6 +94,7 @@
   \fi
   \stepcounter{section}%
   \setcounter{subsection}{0}%
+  \setcounter{subsubsection}{0}%
   \phantomsection
   \addcontentsline{dtoc}{section}{#1}%
   \bookmark[level=0, dest=\@currentHref]{#1}%
@@ -100,36 +102,54 @@
   \noindent{\Large\bfseries\color{CorTitulo}#1}\par
   \nopagebreak[4]%
   \vspace{2pt}%
-  {\color{CorTitulo}\hrule height 1.2pt}%
+  {\color{CorTitulo}\hrule height 1.2pt}\par
   \nopagebreak[4]%
-  \vspace{8pt}%
+  \vspace{8pt}\nopagebreak[4]%
 }
 
 \newcommand{\Subsecao}[1]{%
   \par\vspace{10pt}%
-  \needspace{8\baselineskip}%
+  \needspace{12\baselineskip}%
   \stepcounter{subsection}%
+  \setcounter{subsubsection}{0}%
   \phantomsection
   \addcontentsline{dtoc}{subsection}{#1}%
   \bookmark[level=1, dest=\@currentHref]{#1}%
   \noindent{\large\bfseries\color{CorDestaque}#1}\par
   \nopagebreak[4]%
   \vspace{1.5pt}%
-  {\color{CorLinha}\hrule height 0.7pt}%
+  {\color{CorLinha}\hrule height 0.7pt}\par
   \nopagebreak[4]%
-  \vspace{5pt}%
+  \vspace{5pt}\nopagebreak[4]%
+  \doc@afterhdrtrue
 }
 
-\newcommand{\EntradaFicha}[1]{%
-  \stepcounter{subsection}%
+\newcommand{\Subsubsecao}[1]{%
+  \ifdoc@afterhdr
+    \doc@afterhdrfalse
+    \nopagebreak[4]%
+  \else
+    \par\vspace{8pt}%
+    \needspace{11\baselineskip}%
+  \fi
+  \stepcounter{subsubsection}%
   \phantomsection
-  \addcontentsline{dtoc}{subsection}{#1}%
-  \bookmark[level=1, dest=\@currentHref]{#1}%
+  \addcontentsline{dtoc}{subsubsection}{#1}%
+  \bookmark[level=2, dest=\@currentHref]{#1}%
+  \noindent{\normalsize\bfseries\itshape\color{CorDestaque}#1}\par
+  \nopagebreak[4]%
+  \vspace{3pt}\nopagebreak[4]%
+  \doc@afterhdrtrue
 }
 
 \newenvironment{BlocoMonstro}[2]{%
-  \par\vspace{5pt}%
-  \needspace{9\baselineskip}%
+  \ifdoc@afterhdr
+    \doc@afterhdrfalse
+    \nopagebreak[4]%
+  \else
+    \par\vspace{5pt}%
+    \needspace{9\baselineskip}%
+  \fi
   \noindent\colorbox{CorFundo}{%
     \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
       {\small\bfseries\color{CorTitulo}#1}\hfill{\footnotesize\itshape\color{CorDestaque}#2}%
@@ -188,7 +208,7 @@
 \pagenumbering{arabic}
 \pagestyle{fancy}
 
-\SecaoPrincipal{Tabelas de Familiar}
+\SecaoPrincipal{Familiares}
 
 \begingroup
 \small
@@ -239,36 +259,122 @@ Víbora Miúda & +3 de bônus em testes de Blefar \\
 \end{tabularx}
 \endgroup
 
-\SecaoPrincipal{Fichas dos Familiares}
+\vspace{10pt}
 
-\EntradaFicha{Arminho}
 \ImprimirMonstro{arminho}
-
-\EntradaFicha{Coruja}
 \ImprimirMonstro{coruja}
-
-\EntradaFicha{Corvo}
 \ImprimirMonstro{corvo}
-
-\EntradaFicha{Falcão}
 \ImprimirMonstro{falcao}
-
-\EntradaFicha{Gato}
 \ImprimirMonstro{gato}
-
-\EntradaFicha{Lagarto}
 \ImprimirMonstro{lagarto}
-
-\EntradaFicha{Morcego}
 \ImprimirMonstro{morcego}
-
-\EntradaFicha{Rato}
 \ImprimirMonstro{rato}
-
-\EntradaFicha{Sapo}
 \ImprimirMonstro{sapo}
-
-\EntradaFicha{Víbora Miúda}
 \ImprimirMonstro{cobra_vibora_miuda}
+
+\SecaoPrincipal{Familiares Aprimorados}
+
+\noindent\textbf{Familiar Aprimorado [Geral]:} Permite selecionar um familiar de uma lista incomum sempre que o personagem puder adquirir um novo familiar.
+
+\noindent\textbf{Pré-requisitos:} Capacidade de adquirir um novo familiar, tendência compatível e nível de conjurador arcano adequado (conforme as tabelas abaixo).
+
+\noindent\textbf{Benefício:} Ao adquirir um novo familiar, as criaturas das tabelas abaixo também ficam disponíveis. A tendência do familiar deve estar, no máximo, a um passo da tendência do conjurador em cada eixo (Leal--Caótico e Bom--Mau).
+
+\noindent\textbf{Regras e Exceções:} Familiares aprimorados seguem as regras padrão de familiar (incluindo a tabela de progressão na página 1), com duas exceções: se o tipo da criatura não for Animal, seu tipo não é alterado; e familiares aprimorados não adquirem a habilidade \textit{Falar com animais de sua espécie} (embora muitos já sejam capazes de se comunicar).
+
+\vspace{6pt}
+\noindent\begin{minipage}{\linewidth}
+\noindent{\normalsize\bfseries\color{CorDestaque}Por Tendência}\par
+\vspace{3pt}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.2}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\rowcolors{2}{CorFundo}{white}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X >{\centering\arraybackslash}m{4.2cm} >{\centering\arraybackslash}m{4.4cm}@{}}
+\toprule
+\rowcolor{CorTitulo}\textbf{\color{white}Familiar} & \textbf{\color{white}Tendência} & \textbf{\color{white}Nível de Conjurador Arcano} \\
+\midrule
+Lagarto Elétrico & Neutro & 5\textordmasculine{} \\
+Stirge & Neutro & 5\textordmasculine{} \\
+Diabrete & Leal e Mau & 7\textordmasculine{} \\
+Formian Operário & Leal e Neutro & 7\textordmasculine{} \\
+Pseudodragão & Neutro e Bom & 7\textordmasculine{} \\
+Quasit & Caótico e Mau & 7\textordmasculine{} \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+
+\vspace{12pt}
+\noindent\begin{minipage}{\linewidth}
+\noindent{\normalsize\bfseries\color{CorDestaque}Por Tipo ou Subtipo do Mestre}\par
+\vspace{3pt}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.2}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\rowcolors{2}{CorFundo}{white}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X >{\centering\arraybackslash}m{4.2cm} >{\centering\arraybackslash}m{4.4cm}@{}}
+\toprule
+\rowcolor{CorTitulo}\textbf{\color{white}Familiar} & \textbf{\color{white}Tipo/Subtipo} & \textbf{\color{white}Nível de Conjurador Arcano} \\
+\midrule
+Familiar Celestial & Bem & 3\textordmasculine{} \\
+Familiar Abissal & Mal & 3\textordmasculine{} \\
+Elemental da Água Pequeno & Água & 5\textordmasculine{} \\
+Elemental do Ar Pequeno & Ar & 5\textordmasculine{} \\
+Elemental do Fogo Pequeno & Fogo & 5\textordmasculine{} \\
+Elemental da Terra Pequeno & Terra & 5\textordmasculine{} \\
+Lagarto Elétrico & Eletricidade & 5\textordmasculine{} \\
+Homúnculo* & Morto-Vivo & 7\textordmasculine{} \\
+Mephit do Gelo & Frio & 7\textordmasculine{} \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\par\vspace{4pt}
+\noindent{\footnotesize * O mestre deve primeiro criar o homúnculo, substituindo o sangue do criador por qualquer secreção ou outra parte do corpo do morto-vivo.}
+\end{minipage}
+
+\Subsecao{3\textordmasculine{} Nível}
+
+\Subsubsecao{Familiares Celestiais}
+\ImprimirMonstro{fam_arminho_celestial}
+\ImprimirMonstro{fam_coruja_celestial}
+\ImprimirMonstro{fam_corvo_celestial}
+\ImprimirMonstro{fam_falcao_celestial}
+\ImprimirMonstro{fam_gato_celestial}
+\ImprimirMonstro{fam_lagarto_celestial}
+\ImprimirMonstro{fam_morcego_celestial}
+\ImprimirMonstro{fam_rato_celestial}
+\ImprimirMonstro{fam_sapo_celestial}
+\ImprimirMonstro{fam_vibora_miuda_celestial}
+
+\Subsubsecao{Familiares Abissais}
+\ImprimirMonstro{fam_arminho_abissal}
+\ImprimirMonstro{fam_coruja_abissal}
+\ImprimirMonstro{fam_corvo_abissal}
+\ImprimirMonstro{fam_falcao_abissal}
+\ImprimirMonstro{fam_gato_abissal}
+\ImprimirMonstro{fam_lagarto_abissal}
+\ImprimirMonstro{fam_morcego_abissal}
+\ImprimirMonstro{fam_rato_abissal}
+\ImprimirMonstro{fam_sapo_abissal}
+\ImprimirMonstro{fam_vibora_miuda_abissal}
+
+\Subsecao{5\textordmasculine{} Nível}
+\ImprimirMonstro{elemental_agua_pequeno}
+\ImprimirMonstro{elemental_ar_pequeno}
+\ImprimirMonstro{elemental_fogo_pequeno}
+\ImprimirMonstro{elemental_terra_pequeno}
+\ImprimirMonstro{lagarto_eletrico}
+\ImprimirMonstro{stirge}
+
+\Subsecao{7\textordmasculine{} Nível}
+\ImprimirMonstro{diabrete}
+\ImprimirMonstro{formian_operario}
+\ImprimirMonstro{homunculo}
+\ImprimirMonstro{mephit_gelo}
+\ImprimirMonstro{pseudodragao}
+\ImprimirMonstro{quasit}
 
 \end{document}

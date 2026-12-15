@@ -2005,6 +2005,37 @@
 \end{BlocoMonstro}
 }
 
+\DefinirMonstro{diabrete}{%
+\begin{BlocoMonstro}{Diabrete}{Extraplanar Miúdo (Extraplanar, Leal, Mal)}
+  \CampoMonstro{Dados de Vida}{3d8 (13 PV)}
+  \CampoMonstro{Iniciativa}{+3}
+  \CampoMonstro{Deslocamento}{6 m (4 quadrados), voo 15 m (perfeita)}
+  \CampoMonstro{Classe de Armadura}{20 (+2 tamanho, +3 Des, +5 natural), toque 15, surpresa 17}
+  \CampoMonstro{Base de Ataque/Agarrar}{+3/--5}
+  \CampoMonstro{Ataque}{Ferrão +8 corpo a corpo (1d4 mais veneno)}
+  \CampoMonstro{Ataque Total}{Ferrão +8 corpo a corpo (1d4 mais veneno)}
+  \CampoMonstro{Espaço/Alcance}{0,75 m/0 m}
+  \CampoMonstro{Ataques Especiais}{Habilidades similares à magia, veneno}
+  \CampoMonstro{Qualidades Especiais}{Cura acelerada 2, forma alternativa, imunidade a veneno, redução de dano 5/bem ou prata (Sob), resistência a fogo 5, visão no escuro 18 m}
+  \CampoMonstro{Testes de Resistência}{Fort +3, Ref +6, Von +4}
+  \CampoMonstro{Habilidades}{For 10, Des 17, Con 10, Int 10, Sab 12, Car 14}
+  \CampoMonstro{Perícias}{Conhecimento (um qualquer) +6, Diplomacia +8, Esconder-se +17, Furtividade +9, Identificar Magia +6, Observar +7, Ouvir +7, Procurar +6, Sobrevivência +1 (+3 seguindo rastros)}
+  \CampoMonstro{Talentos}{Acuidade com Arma, Esquiva}
+  \CampoMonstro{Ambiente}{Nove Infernos de Baator}
+  \CampoMonstro{Organização}{Solitário}
+  \CampoMonstro{Nível de Desafio}{2}
+  \CampoMonstro{Tesouro}{Nenhum}
+  \CampoMonstro{Tendência}{Sempre Leal e Mau}
+  \CampoMonstro{Progressão}{4--6 DV (Miúdo)}
+  \CampoMonstro{Ajuste de Nível}{--- (Familiar Aprimorado)}
+  \vspace{2pt}
+  \noindent\textbf{Armas Naturais:} As armas naturais de um diabrete, bem como quaisquer armas que empunhar, são consideradas de tendência Leal e Maligna para o propósito de superar redução de dano.\par
+  \noindent\textbf{Veneno (Ext):} Ferimento, Fortitude CD 13, dano inicial 1d4 de Destreza, dano secundário 2d4 de Destreza. A CD do teste de resistência é baseada em Constituição e inclui +2 de bônus racial.\par
+  \noindent\textbf{Habilidades Similares à Magia:} À vontade --- detectar o bem, detectar magia, invisibilidade (apenas em si mesmo); 1/dia --- sugestão (CD 15). Nível de conjurador 6\textordmasculine{}; CD baseada em Carisma. Uma vez por semana, pode usar comunhão para fazer seis perguntas (funciona como a magia, nível de conjurador 12\textordmasculine{}).\par
+  \noindent\textbf{Forma Alternativa (Sob):} Um diabrete pode assumir outra forma à vontade como uma ação padrão. Cada diabrete pode assumir uma ou duas formas da seguinte lista: aranha monstruosa Pequena ou Média, corvo, rato e javali.\par
+\end{BlocoMonstro}
+}
+
 \DefinirMonstro{djinni}{%
 \begin{BlocoMonstro}{Djinni (Gênio)}{Extra-Planar (Grande --- Ar, Planar)}
   \CampoMonstro{Dados de Vida}{7d8+14 (45 PV)}
@@ -3271,6 +3302,590 @@
 \end{BlocoMonstro}
 }
 
+\DefinirMonstro{fam_arminho_abissal}{%
+\begin{BlocoMonstro}{Arminho Abissal}{Besta Mágica (Miúdo --- Animal Aprimorado, Extra-Planar)}
+  \CampoMonstro{Dados de Vida}{1/2 d8 (2 PV)}
+  \CampoMonstro{Iniciativa}{+2}
+  \CampoMonstro{Deslocamento}{6 m (4 quadrados), escalar 6 m}
+  \CampoMonstro{Classe de Armadura}{14 (+2 tamanho, +2 Des), toque 14, surpresa 12}
+  \CampoMonstro{Base de Ataque/Agarrar}{+0/-12}
+  \CampoMonstro{Ataque}{Mordida +4 corpo a corpo (1d3-4)}
+  \CampoMonstro{Ataque Total}{Mordida +4 corpo a corpo (1d3-4)}
+  \CampoMonstro{Espaço/Alcance}{0,75 m/0 m}
+  \CampoMonstro{Ataques Especiais}{Prender, destruir o Bem (1/dia, +1 dano)}
+  \CampoMonstro{Qualidades Especiais}{Faro, visão na penumbra, visão no escuro 18 m, resistência a fogo 5 e frio 5, resistência à magia 6}
+  \CampoMonstro{Testes de Resistência}{Fort +2, Ref +4, Von +1}
+  \CampoMonstro{Habilidades}{For 3, Des 15, Con 10, Int 3, Sab 12, Car 5}
+  \CampoMonstro{Perícias}{Arte da Fuga +4, Equilíbrio +12, Escalar +10, Esconder-se +11, Furtividade +8, Observar +3}
+  \CampoMonstro{Talentos}{Acuidade com Arma\textsuperscript{B}, Ágil}
+  \CampoMonstro{Ambiente}{Qualquer plano de tendência Maligna}
+  \CampoMonstro{Organização}{Solitário}
+  \CampoMonstro{Nível de Desafio}{1/4}
+  \CampoMonstro{Tesouro}{Nenhum}
+  \CampoMonstro{Tendência}{Sempre Mau (qualquer)}
+  \CampoMonstro{Progressão}{---}
+  \CampoMonstro{Ajuste de Nível}{---}
+  \vspace{2pt}
+  \noindent\textbf{Destruir o Bem (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente bondoso.\par
+  \noindent\textbf{Prender (Ext):} Se um arminho acertar um ataque de mordida, ele usa suas mandíbulas poderosas para se prender ao corpo do oponente e causa automaticamente o dano de sua mordida em cada rodada que permanecer preso. Um arminho preso perde seu bônus de Destreza na CA e fica com CA 12. Ele pode ser atacado com armas ou agarrado; para remover um arminho preso usando Agarrar, o oponente precisa imobilizar a criatura.\par
+  \noindent\textbf{Perícias:} Arminhos recebem +4 de bônus racial em testes de Furtividade e +8 de bônus racial em testes de Equilíbrio e Escalar. Eles usam seu modificador de Destreza em vez do modificador de Força em testes de Escalar e podem sempre optar por ``escolher 10'' em testes de Escalar, mesmo apressados ou ameaçados.\par
+\end{BlocoMonstro}
+}
+
+\DefinirMonstro{fam_arminho_celestial}{%
+\begin{BlocoMonstro}{Arminho Celestial}{Besta Mágica (Miúdo --- Animal Aprimorado, Extra-Planar)}
+  \CampoMonstro{Dados de Vida}{1/2 d8 (2 PV)}
+  \CampoMonstro{Iniciativa}{+2}
+  \CampoMonstro{Deslocamento}{6 m (4 quadrados), escalar 6 m}
+  \CampoMonstro{Classe de Armadura}{14 (+2 tamanho, +2 Des), toque 14, surpresa 12}
+  \CampoMonstro{Base de Ataque/Agarrar}{+0/-12}
+  \CampoMonstro{Ataque}{Mordida +4 corpo a corpo (1d3-4)}
+  \CampoMonstro{Ataque Total}{Mordida +4 corpo a corpo (1d3-4)}
+  \CampoMonstro{Espaço/Alcance}{0,75 m/0 m}
+  \CampoMonstro{Ataques Especiais}{Prender, destruir o Mal (1/dia, +1 dano)}
+  \CampoMonstro{Qualidades Especiais}{Faro, visão na penumbra, visão no escuro 18 m, resistência a ácido 5, eletricidade 5 e frio 5, resistência à magia 6}
+  \CampoMonstro{Testes de Resistência}{Fort +2, Ref +4, Von +1}
+  \CampoMonstro{Habilidades}{For 3, Des 15, Con 10, Int 3, Sab 12, Car 5}
+  \CampoMonstro{Perícias}{Arte da Fuga +4, Equilíbrio +12, Escalar +10, Esconder-se +11, Furtividade +8, Observar +3}
+  \CampoMonstro{Talentos}{Acuidade com Arma\textsuperscript{B}, Ágil}
+  \CampoMonstro{Ambiente}{Qualquer plano de tendência Boa}
+  \CampoMonstro{Organização}{Solitário}
+  \CampoMonstro{Nível de Desafio}{1/4}
+  \CampoMonstro{Tesouro}{Nenhum}
+  \CampoMonstro{Tendência}{Sempre Bom (qualquer)}
+  \CampoMonstro{Progressão}{---}
+  \CampoMonstro{Ajuste de Nível}{---}
+  \vspace{2pt}
+  \noindent\textbf{Destruir o Mal (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente maligno.\par
+  \noindent\textbf{Prender (Ext):} Se um arminho acertar um ataque de mordida, ele usa suas mandíbulas poderosas para se prender ao corpo do oponente e causa automaticamente o dano de sua mordida em cada rodada que permanecer preso. Um arminho preso perde seu bônus de Destreza na CA e fica com CA 12. Ele pode ser atacado com armas ou agarrado; para remover um arminho preso usando Agarrar, o oponente precisa imobilizar a criatura.\par
+  \noindent\textbf{Perícias:} Arminhos recebem +4 de bônus racial em testes de Furtividade e +8 de bônus racial em testes de Equilíbrio e Escalar. Eles usam seu modificador de Destreza em vez do modificador de Força em testes de Escalar e podem sempre optar por ``escolher 10'' em testes de Escalar, mesmo apressados ou ameaçados.\par
+\end{BlocoMonstro}
+}
+
+\DefinirMonstro{fam_coruja_abissal}{%
+\begin{BlocoMonstro}{Coruja Abissal}{Besta Mágica (Miúdo --- Animal Aprimorado, Extra-Planar)}
+  \CampoMonstro{Dados de Vida}{1d8 (4 PV)}
+  \CampoMonstro{Iniciativa}{+3}
+  \CampoMonstro{Deslocamento}{3 m (2 quadrados), voo 12 m (média)}
+  \CampoMonstro{Classe de Armadura}{17 (+2 tamanho, +3 Des, +2 natural), toque 15, surpresa 14}
+  \CampoMonstro{Base de Ataque/Agarrar}{+0/-11}
+  \CampoMonstro{Ataque}{Garras +5 corpo a corpo (1d4-3)}
+  \CampoMonstro{Ataque Total}{Garras +5 corpo a corpo (1d4-3)}
+  \CampoMonstro{Espaço/Alcance}{0,75 m/0 m}
+  \CampoMonstro{Ataques Especiais}{Destruir o Bem (1/dia, +1 dano)}
+  \CampoMonstro{Qualidades Especiais}{Visão na penumbra, visão no escuro 18 m, resistência a fogo 5 e frio 5, resistência à magia 6}
+  \CampoMonstro{Testes de Resistência}{Fort +2, Ref +5, Von +2}
+  \CampoMonstro{Habilidades}{For 4, Des 17, Con 10, Int 3, Sab 14, Car 4}
+  \CampoMonstro{Perícias}{Furtividade +17, Observar +8*, Ouvir +16}
+  \CampoMonstro{Talentos}{Acuidade com Arma\textsuperscript{B}, Prontidão}
+  \CampoMonstro{Ambiente}{Qualquer plano de tendência Maligna}
+  \CampoMonstro{Organização}{Solitário}
+  \CampoMonstro{Nível de Desafio}{1/4}
+  \CampoMonstro{Tesouro}{Nenhum}
+  \CampoMonstro{Tendência}{Sempre Mau (qualquer)}
+  \CampoMonstro{Progressão}{2 DV (Pequeno)}
+  \CampoMonstro{Ajuste de Nível}{---}
+  \vspace{2pt}
+  \noindent\textbf{Destruir o Bem (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente bondoso.\par
+  \noindent\textbf{Perícias:} Corujas recebem +8 de bônus racial em testes de Ouvir e +14 de bônus racial em testes de Furtividade. *Elas recebem +8 de bônus racial em testes de Observar em áreas de penumbra.\par
+\end{BlocoMonstro}
+}
+
+\DefinirMonstro{fam_coruja_celestial}{%
+\begin{BlocoMonstro}{Coruja Celestial}{Besta Mágica (Miúdo --- Animal Aprimorado, Extra-Planar)}
+  \CampoMonstro{Dados de Vida}{1d8 (4 PV)}
+  \CampoMonstro{Iniciativa}{+3}
+  \CampoMonstro{Deslocamento}{3 m (2 quadrados), voo 12 m (média)}
+  \CampoMonstro{Classe de Armadura}{17 (+2 tamanho, +3 Des, +2 natural), toque 15, surpresa 14}
+  \CampoMonstro{Base de Ataque/Agarrar}{+0/-11}
+  \CampoMonstro{Ataque}{Garras +5 corpo a corpo (1d4-3)}
+  \CampoMonstro{Ataque Total}{Garras +5 corpo a corpo (1d4-3)}
+  \CampoMonstro{Espaço/Alcance}{0,75 m/0 m}
+  \CampoMonstro{Ataques Especiais}{Destruir o Mal (1/dia, +1 dano)}
+  \CampoMonstro{Qualidades Especiais}{Visão na penumbra, visão no escuro 18 m, resistência a ácido 5, eletricidade 5 e frio 5, resistência à magia 6}
+  \CampoMonstro{Testes de Resistência}{Fort +2, Ref +5, Von +2}
+  \CampoMonstro{Habilidades}{For 4, Des 17, Con 10, Int 3, Sab 14, Car 4}
+  \CampoMonstro{Perícias}{Furtividade +17, Observar +8*, Ouvir +16}
+  \CampoMonstro{Talentos}{Acuidade com Arma\textsuperscript{B}, Prontidão}
+  \CampoMonstro{Ambiente}{Qualquer plano de tendência Boa}
+  \CampoMonstro{Organização}{Solitário}
+  \CampoMonstro{Nível de Desafio}{1/4}
+  \CampoMonstro{Tesouro}{Nenhum}
+  \CampoMonstro{Tendência}{Sempre Bom (qualquer)}
+  \CampoMonstro{Progressão}{2 DV (Pequeno)}
+  \CampoMonstro{Ajuste de Nível}{---}
+  \vspace{2pt}
+  \noindent\textbf{Destruir o Mal (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente maligno.\par
+  \noindent\textbf{Perícias:} Corujas recebem +8 de bônus racial em testes de Ouvir e +14 de bônus racial em testes de Furtividade. *Elas recebem +8 de bônus racial em testes de Observar em áreas de penumbra.\par
+\end{BlocoMonstro}
+}
+
+\DefinirMonstro{fam_corvo_abissal}{%
+\begin{BlocoMonstro}{Corvo Abissal}{Besta Mágica (Miúdo --- Animal Aprimorado, Extra-Planar)}
+  \CampoMonstro{Dados de Vida}{1/4 d8 (1 PV)}
+  \CampoMonstro{Iniciativa}{+2}
+  \CampoMonstro{Deslocamento}{3 m (2 quadrados), voo 12 m (média)}
+  \CampoMonstro{Classe de Armadura}{14 (+2 tamanho, +2 Des), toque 14, surpresa 12}
+  \CampoMonstro{Base de Ataque/Agarrar}{+0/-13}
+  \CampoMonstro{Ataque}{Garras +4 corpo a corpo (1d2-5)}
+  \CampoMonstro{Ataque Total}{Garras +4 corpo a corpo (1d2-5)}
+  \CampoMonstro{Espaço/Alcance}{0,75 m/0 m}
+  \CampoMonstro{Ataques Especiais}{Destruir o Bem (1/dia, +1 dano)}
+  \CampoMonstro{Qualidades Especiais}{Visão na penumbra, visão no escuro 18 m, resistência a fogo 5 e frio 5, resistência à magia 6}
+  \CampoMonstro{Testes de Resistência}{Fort +2, Ref +4, Von +2}
+  \CampoMonstro{Habilidades}{For 1, Des 15, Con 10, Int 3, Sab 14, Car 6}
+  \CampoMonstro{Perícias}{Observar +7, Ouvir +5}
+  \CampoMonstro{Talentos}{Acuidade com Arma\textsuperscript{B}, Prontidão}
+  \CampoMonstro{Ambiente}{Qualquer plano de tendência Maligna}
+  \CampoMonstro{Organização}{Solitário}
+  \CampoMonstro{Nível de Desafio}{1/6}
+  \CampoMonstro{Tesouro}{Nenhum}
+  \CampoMonstro{Tendência}{Sempre Mau (qualquer)}
+  \CampoMonstro{Progressão}{---}
+  \CampoMonstro{Ajuste de Nível}{---}
+  \vspace{2pt}
+  \noindent\textbf{Destruir o Bem (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente bondoso.\par
+\end{BlocoMonstro}
+}
+
+\DefinirMonstro{fam_corvo_celestial}{%
+\begin{BlocoMonstro}{Corvo Celestial}{Besta Mágica (Miúdo --- Animal Aprimorado, Extra-Planar)}
+  \CampoMonstro{Dados de Vida}{1/4 d8 (1 PV)}
+  \CampoMonstro{Iniciativa}{+2}
+  \CampoMonstro{Deslocamento}{3 m (2 quadrados), voo 12 m (média)}
+  \CampoMonstro{Classe de Armadura}{14 (+2 tamanho, +2 Des), toque 14, surpresa 12}
+  \CampoMonstro{Base de Ataque/Agarrar}{+0/-13}
+  \CampoMonstro{Ataque}{Garras +4 corpo a corpo (1d2-5)}
+  \CampoMonstro{Ataque Total}{Garras +4 corpo a corpo (1d2-5)}
+  \CampoMonstro{Espaço/Alcance}{0,75 m/0 m}
+  \CampoMonstro{Ataques Especiais}{Destruir o Mal (1/dia, +1 dano)}
+  \CampoMonstro{Qualidades Especiais}{Visão na penumbra, visão no escuro 18 m, resistência a ácido 5, eletricidade 5 e frio 5, resistência à magia 6}
+  \CampoMonstro{Testes de Resistência}{Fort +2, Ref +4, Von +2}
+  \CampoMonstro{Habilidades}{For 1, Des 15, Con 10, Int 3, Sab 14, Car 6}
+  \CampoMonstro{Perícias}{Observar +7, Ouvir +5}
+  \CampoMonstro{Talentos}{Acuidade com Arma\textsuperscript{B}, Prontidão}
+  \CampoMonstro{Ambiente}{Qualquer plano de tendência Boa}
+  \CampoMonstro{Organização}{Solitário}
+  \CampoMonstro{Nível de Desafio}{1/6}
+  \CampoMonstro{Tesouro}{Nenhum}
+  \CampoMonstro{Tendência}{Sempre Bom (qualquer)}
+  \CampoMonstro{Progressão}{---}
+  \CampoMonstro{Ajuste de Nível}{---}
+  \vspace{2pt}
+  \noindent\textbf{Destruir o Mal (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente maligno.\par
+\end{BlocoMonstro}
+}
+
+\DefinirMonstro{fam_falcao_abissal}{%
+\begin{BlocoMonstro}{Falcão Abissal}{Besta Mágica (Miúdo --- Animal Aprimorado, Extra-Planar)}
+  \CampoMonstro{Dados de Vida}{1d8 (4 PV)}
+  \CampoMonstro{Iniciativa}{+3}
+  \CampoMonstro{Deslocamento}{3 m (2 quadrados), voo 18 m (média)}
+  \CampoMonstro{Classe de Armadura}{17 (+2 tamanho, +3 Des, +2 natural), toque 15, surpresa 14}
+  \CampoMonstro{Base de Ataque/Agarrar}{+0/-10}
+  \CampoMonstro{Ataque}{Garras +5 corpo a corpo (1d4-2)}
+  \CampoMonstro{Ataque Total}{Garras +5 corpo a corpo (1d4-2)}
+  \CampoMonstro{Espaço/Alcance}{0,75 m/0 m}
+  \CampoMonstro{Ataques Especiais}{Destruir o Bem (1/dia, +1 dano)}
+  \CampoMonstro{Qualidades Especiais}{Visão na penumbra, visão no escuro 18 m, resistência a fogo 5 e frio 5, resistência à magia 6}
+  \CampoMonstro{Testes de Resistência}{Fort +2, Ref +5, Von +2}
+  \CampoMonstro{Habilidades}{For 6, Des 17, Con 10, Int 3, Sab 14, Car 6}
+  \CampoMonstro{Perícias}{Observar +16, Ouvir +4}
+  \CampoMonstro{Talentos}{Acuidade com Arma\textsuperscript{B}, Prontidão}
+  \CampoMonstro{Ambiente}{Qualquer plano de tendência Maligna}
+  \CampoMonstro{Organização}{Solitário ou casal}
+  \CampoMonstro{Nível de Desafio}{1/3}
+  \CampoMonstro{Tesouro}{Nenhum}
+  \CampoMonstro{Tendência}{Sempre Mau (qualquer)}
+  \CampoMonstro{Progressão}{---}
+  \CampoMonstro{Ajuste de Nível}{---}
+  \vspace{2pt}
+  \noindent\textbf{Destruir o Bem (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente bondoso.\par
+  \noindent\textbf{Perícias:} Falcões recebem +8 de bônus racial em testes de Observar.\par
+\end{BlocoMonstro}
+}
+
+\DefinirMonstro{fam_falcao_celestial}{%
+\begin{BlocoMonstro}{Falcão Celestial}{Besta Mágica (Miúdo --- Animal Aprimorado, Extra-Planar)}
+  \CampoMonstro{Dados de Vida}{1d8 (4 PV)}
+  \CampoMonstro{Iniciativa}{+3}
+  \CampoMonstro{Deslocamento}{3 m (2 quadrados), voo 18 m (média)}
+  \CampoMonstro{Classe de Armadura}{17 (+2 tamanho, +3 Des, +2 natural), toque 15, surpresa 14}
+  \CampoMonstro{Base de Ataque/Agarrar}{+0/-10}
+  \CampoMonstro{Ataque}{Garras +5 corpo a corpo (1d4-2)}
+  \CampoMonstro{Ataque Total}{Garras +5 corpo a corpo (1d4-2)}
+  \CampoMonstro{Espaço/Alcance}{0,75 m/0 m}
+  \CampoMonstro{Ataques Especiais}{Destruir o Mal (1/dia, +1 dano)}
+  \CampoMonstro{Qualidades Especiais}{Visão na penumbra, visão no escuro 18 m, resistência a ácido 5, eletricidade 5 e frio 5, resistência à magia 6}
+  \CampoMonstro{Testes de Resistência}{Fort +2, Ref +5, Von +2}
+  \CampoMonstro{Habilidades}{For 6, Des 17, Con 10, Int 3, Sab 14, Car 6}
+  \CampoMonstro{Perícias}{Observar +16, Ouvir +4}
+  \CampoMonstro{Talentos}{Acuidade com Arma\textsuperscript{B}, Prontidão}
+  \CampoMonstro{Ambiente}{Qualquer plano de tendência Boa}
+  \CampoMonstro{Organização}{Solitário ou casal}
+  \CampoMonstro{Nível de Desafio}{1/3}
+  \CampoMonstro{Tesouro}{Nenhum}
+  \CampoMonstro{Tendência}{Sempre Bom (qualquer)}
+  \CampoMonstro{Progressão}{---}
+  \CampoMonstro{Ajuste de Nível}{---}
+  \vspace{2pt}
+  \noindent\textbf{Destruir o Mal (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente maligno.\par
+  \noindent\textbf{Perícias:} Falcões recebem +8 de bônus racial em testes de Observar.\par
+\end{BlocoMonstro}
+}
+
+\DefinirMonstro{fam_gato_abissal}{%
+\begin{BlocoMonstro}{Gato Abissal}{Besta Mágica (Miúdo --- Animal Aprimorado, Extra-Planar)}
+  \CampoMonstro{Dados de Vida}{1/2 d8 (2 PV)}
+  \CampoMonstro{Iniciativa}{+2}
+  \CampoMonstro{Deslocamento}{9 m (6 quadrados)}
+  \CampoMonstro{Classe de Armadura}{14 (+2 tamanho, +2 Des), toque 14, surpresa 12}
+  \CampoMonstro{Base de Ataque/Agarrar}{+0/-12}
+  \CampoMonstro{Ataque}{Garra +4 corpo a corpo (1d2-4)}
+  \CampoMonstro{Ataque Total}{2 garras +4 corpo a corpo (1d2-4) e mordida -1 corpo a corpo (1d3-4)}
+  \CampoMonstro{Espaço/Alcance}{0,75 m/0 m}
+  \CampoMonstro{Ataques Especiais}{Destruir o Bem (1/dia, +1 dano)}
+  \CampoMonstro{Qualidades Especiais}{Faro, visão na penumbra, visão no escuro 18 m, resistência a fogo 5 e frio 5, resistência à magia 6}
+  \CampoMonstro{Testes de Resistência}{Fort +2, Ref +4, Von +1}
+  \CampoMonstro{Habilidades}{For 3, Des 15, Con 10, Int 3, Sab 12, Car 7}
+  \CampoMonstro{Perícias}{Equilíbrio +10, Escalar +6, Esconder-se +16*, Furtividade +8, Observar +3, Ouvir +3, Saltar +10}
+  \CampoMonstro{Talentos}{Acuidade com Arma\textsuperscript{B}, Furtivo}
+  \CampoMonstro{Ambiente}{Qualquer plano de tendência Maligna}
+  \CampoMonstro{Organização}{Domesticado ou solitário}
+  \CampoMonstro{Nível de Desafio}{1/4}
+  \CampoMonstro{Tesouro}{Nenhum}
+  \CampoMonstro{Tendência}{Sempre Mau (qualquer)}
+  \CampoMonstro{Progressão}{---}
+  \CampoMonstro{Ajuste de Nível}{---}
+  \vspace{2pt}
+  \noindent\textbf{Destruir o Bem (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente bondoso.\par
+  \noindent\textbf{Perícias:} Gatos recebem +4 de bônus racial em testes de Escalar, Esconder-se e Furtividade, e +8 de bônus racial em testes de Equilíbrio e Saltar. Eles usam seu modificador de Destreza em vez do modificador de Força em testes de Escalar e Saltar. *Em áreas de grama alta ou vegetação densa, o bônus em Esconder-se aumenta para +8.\par
+\end{BlocoMonstro}
+}
+
+\DefinirMonstro{fam_gato_celestial}{%
+\begin{BlocoMonstro}{Gato Celestial}{Besta Mágica (Miúdo --- Animal Aprimorado, Extra-Planar)}
+  \CampoMonstro{Dados de Vida}{1/2 d8 (2 PV)}
+  \CampoMonstro{Iniciativa}{+2}
+  \CampoMonstro{Deslocamento}{9 m (6 quadrados)}
+  \CampoMonstro{Classe de Armadura}{14 (+2 tamanho, +2 Des), toque 14, surpresa 12}
+  \CampoMonstro{Base de Ataque/Agarrar}{+0/-12}
+  \CampoMonstro{Ataque}{Garra +4 corpo a corpo (1d2-4)}
+  \CampoMonstro{Ataque Total}{2 garras +4 corpo a corpo (1d2-4) e mordida -1 corpo a corpo (1d3-4)}
+  \CampoMonstro{Espaço/Alcance}{0,75 m/0 m}
+  \CampoMonstro{Ataques Especiais}{Destruir o Mal (1/dia, +1 dano)}
+  \CampoMonstro{Qualidades Especiais}{Faro, visão na penumbra, visão no escuro 18 m, resistência a ácido 5, eletricidade 5 e frio 5, resistência à magia 6}
+  \CampoMonstro{Testes de Resistência}{Fort +2, Ref +4, Von +1}
+  \CampoMonstro{Habilidades}{For 3, Des 15, Con 10, Int 3, Sab 12, Car 7}
+  \CampoMonstro{Perícias}{Equilíbrio +10, Escalar +6, Esconder-se +16*, Furtividade +8, Observar +3, Ouvir +3, Saltar +10}
+  \CampoMonstro{Talentos}{Acuidade com Arma\textsuperscript{B}, Furtivo}
+  \CampoMonstro{Ambiente}{Qualquer plano de tendência Boa}
+  \CampoMonstro{Organização}{Domesticado ou solitário}
+  \CampoMonstro{Nível de Desafio}{1/4}
+  \CampoMonstro{Tesouro}{Nenhum}
+  \CampoMonstro{Tendência}{Sempre Bom (qualquer)}
+  \CampoMonstro{Progressão}{---}
+  \CampoMonstro{Ajuste de Nível}{---}
+  \vspace{2pt}
+  \noindent\textbf{Destruir o Mal (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente maligno.\par
+  \noindent\textbf{Perícias:} Gatos recebem +4 de bônus racial em testes de Escalar, Esconder-se e Furtividade, e +8 de bônus racial em testes de Equilíbrio e Saltar. Eles usam seu modificador de Destreza em vez do modificador de Força em testes de Escalar e Saltar. *Em áreas de grama alta ou vegetação densa, o bônus em Esconder-se aumenta para +8.\par
+\end{BlocoMonstro}
+}
+
+\DefinirMonstro{fam_lagarto_abissal}{%
+\begin{BlocoMonstro}{Lagarto Abissal}{Besta Mágica (Miúdo --- Animal Aprimorado, Extra-Planar)}
+  \CampoMonstro{Dados de Vida}{1/2 d8 (2 PV)}
+  \CampoMonstro{Iniciativa}{+2}
+  \CampoMonstro{Deslocamento}{6 m (4 quadrados), escalar 6 m}
+  \CampoMonstro{Classe de Armadura}{14 (+2 tamanho, +2 Des), toque 14, surpresa 12}
+  \CampoMonstro{Base de Ataque/Agarrar}{+0/-12}
+  \CampoMonstro{Ataque}{Mordida +4 corpo a corpo (1d4-4)}
+  \CampoMonstro{Ataque Total}{Mordida +4 corpo a corpo (1d4-4)}
+  \CampoMonstro{Espaço/Alcance}{0,75 m/0 m}
+  \CampoMonstro{Ataques Especiais}{Destruir o Bem (1/dia, +1 dano)}
+  \CampoMonstro{Qualidades Especiais}{Visão na penumbra, visão no escuro 18 m, resistência a fogo 5 e frio 5, resistência à magia 6}
+  \CampoMonstro{Testes de Resistência}{Fort +2, Ref +4, Von +1}
+  \CampoMonstro{Habilidades}{For 3, Des 15, Con 10, Int 3, Sab 12, Car 2}
+  \CampoMonstro{Perícias}{Equilíbrio +10, Escalar +12, Esconder-se +12, Furtividade +4, Observar +3, Ouvir +3}
+  \CampoMonstro{Talentos}{Acuidade com Arma\textsuperscript{B}, Furtivo}
+  \CampoMonstro{Ambiente}{Qualquer plano de tendência Maligna}
+  \CampoMonstro{Organização}{Solitário}
+  \CampoMonstro{Nível de Desafio}{1/6}
+  \CampoMonstro{Tesouro}{Nenhum}
+  \CampoMonstro{Tendência}{Sempre Mau (qualquer)}
+  \CampoMonstro{Progressão}{---}
+  \CampoMonstro{Ajuste de Nível}{---}
+  \vspace{2pt}
+  \noindent\textbf{Destruir o Bem (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente bondoso.\par
+  \noindent\textbf{Perícias:} Lagartos recebem +8 de bônus racial em testes de Equilíbrio e Escalar e podem sempre optar por ``escolher 10'' em testes de Escalar, mesmo apressados ou ameaçados. Lagartos usam seu modificador de Destreza em vez do modificador de Força em testes de Escalar.\par
+\end{BlocoMonstro}
+}
+
+\DefinirMonstro{fam_lagarto_celestial}{%
+\begin{BlocoMonstro}{Lagarto Celestial}{Besta Mágica (Miúdo --- Animal Aprimorado, Extra-Planar)}
+  \CampoMonstro{Dados de Vida}{1/2 d8 (2 PV)}
+  \CampoMonstro{Iniciativa}{+2}
+  \CampoMonstro{Deslocamento}{6 m (4 quadrados), escalar 6 m}
+  \CampoMonstro{Classe de Armadura}{14 (+2 tamanho, +2 Des), toque 14, surpresa 12}
+  \CampoMonstro{Base de Ataque/Agarrar}{+0/-12}
+  \CampoMonstro{Ataque}{Mordida +4 corpo a corpo (1d4-4)}
+  \CampoMonstro{Ataque Total}{Mordida +4 corpo a corpo (1d4-4)}
+  \CampoMonstro{Espaço/Alcance}{0,75 m/0 m}
+  \CampoMonstro{Ataques Especiais}{Destruir o Mal (1/dia, +1 dano)}
+  \CampoMonstro{Qualidades Especiais}{Visão na penumbra, visão no escuro 18 m, resistência a ácido 5, eletricidade 5 e frio 5, resistência à magia 6}
+  \CampoMonstro{Testes de Resistência}{Fort +2, Ref +4, Von +1}
+  \CampoMonstro{Habilidades}{For 3, Des 15, Con 10, Int 3, Sab 12, Car 2}
+  \CampoMonstro{Perícias}{Equilíbrio +10, Escalar +12, Esconder-se +12, Furtividade +4, Observar +3, Ouvir +3}
+  \CampoMonstro{Talentos}{Acuidade com Arma\textsuperscript{B}, Furtivo}
+  \CampoMonstro{Ambiente}{Qualquer plano de tendência Boa}
+  \CampoMonstro{Organização}{Solitário}
+  \CampoMonstro{Nível de Desafio}{1/6}
+  \CampoMonstro{Tesouro}{Nenhum}
+  \CampoMonstro{Tendência}{Sempre Bom (qualquer)}
+  \CampoMonstro{Progressão}{---}
+  \CampoMonstro{Ajuste de Nível}{---}
+  \vspace{2pt}
+  \noindent\textbf{Destruir o Mal (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente maligno.\par
+  \noindent\textbf{Perícias:} Lagartos recebem +8 de bônus racial em testes de Equilíbrio e Escalar e podem sempre optar por ``escolher 10'' em testes de Escalar, mesmo apressados ou ameaçados. Lagartos usam seu modificador de Destreza em vez do modificador de Força em testes de Escalar.\par
+\end{BlocoMonstro}
+}
+
+\DefinirMonstro{fam_morcego_abissal}{%
+\begin{BlocoMonstro}{Morcego Abissal}{Besta Mágica (Mínimo --- Animal Aprimorado, Extra-Planar)}
+  \CampoMonstro{Dados de Vida}{1/4 d8 (1 PV)}
+  \CampoMonstro{Iniciativa}{+2}
+  \CampoMonstro{Deslocamento}{1,5 m (1 quadrado), voo 12 m (boa)}
+  \CampoMonstro{Classe de Armadura}{16 (+4 tamanho, +2 Des), toque 16, surpresa 14}
+  \CampoMonstro{Base de Ataque/Agarrar}{+0/-17}
+  \CampoMonstro{Ataque}{---}
+  \CampoMonstro{Ataque Total}{---}
+  \CampoMonstro{Espaço/Alcance}{0,3 m/0 m}
+  \CampoMonstro{Ataques Especiais}{Destruir o Bem (1/dia, +1 dano)}
+  \CampoMonstro{Qualidades Especiais}{Percepção às cegas 6 m, visão na penumbra, visão no escuro 18 m, resistência a fogo 5 e frio 5, resistência à magia 6}
+  \CampoMonstro{Testes de Resistência}{Fort +2, Ref +4, Von +2}
+  \CampoMonstro{Habilidades}{For 1, Des 15, Con 10, Int 3, Sab 14, Car 4}
+  \CampoMonstro{Perícias}{Esconder-se +14, Furtividade +6, Observar +8*, Ouvir +8*}
+  \CampoMonstro{Talentos}{Prontidão}
+  \CampoMonstro{Ambiente}{Qualquer plano de tendência Maligna}
+  \CampoMonstro{Organização}{Colônia (10--40) ou multidão (10--50)}
+  \CampoMonstro{Nível de Desafio}{1/10}
+  \CampoMonstro{Tesouro}{Nenhum}
+  \CampoMonstro{Tendência}{Sempre Mau (qualquer)}
+  \CampoMonstro{Progressão}{---}
+  \CampoMonstro{Ajuste de Nível}{---}
+  \vspace{2pt}
+  \noindent\textbf{Destruir o Bem (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente bondoso.\par
+  \noindent\textbf{Percepção às Cegas (Ext):} Um morcego percebe e localiza criaturas em um raio de 6 m. Oponentes ainda mantêm camuflagem total contra uma criatura com percepção às cegas.\par
+  \noindent\textbf{Perícias:} *Um morcego recebe +4 de bônus racial em testes de Observar e Ouvir; esses bônus são perdidos se sua percepção às cegas for anulada.\par
+\end{BlocoMonstro}
+}
+
+\DefinirMonstro{fam_morcego_celestial}{%
+\begin{BlocoMonstro}{Morcego Celestial}{Besta Mágica (Mínimo --- Animal Aprimorado, Extra-Planar)}
+  \CampoMonstro{Dados de Vida}{1/4 d8 (1 PV)}
+  \CampoMonstro{Iniciativa}{+2}
+  \CampoMonstro{Deslocamento}{1,5 m (1 quadrado), voo 12 m (boa)}
+  \CampoMonstro{Classe de Armadura}{16 (+4 tamanho, +2 Des), toque 16, surpresa 14}
+  \CampoMonstro{Base de Ataque/Agarrar}{+0/-17}
+  \CampoMonstro{Ataque}{---}
+  \CampoMonstro{Ataque Total}{---}
+  \CampoMonstro{Espaço/Alcance}{0,3 m/0 m}
+  \CampoMonstro{Ataques Especiais}{Destruir o Mal (1/dia, +1 dano)}
+  \CampoMonstro{Qualidades Especiais}{Percepção às cegas 6 m, visão na penumbra, visão no escuro 18 m, resistência a ácido 5, eletricidade 5 e frio 5, resistência à magia 6}
+  \CampoMonstro{Testes de Resistência}{Fort +2, Ref +4, Von +2}
+  \CampoMonstro{Habilidades}{For 1, Des 15, Con 10, Int 3, Sab 14, Car 4}
+  \CampoMonstro{Perícias}{Esconder-se +14, Furtividade +6, Observar +8*, Ouvir +8*}
+  \CampoMonstro{Talentos}{Prontidão}
+  \CampoMonstro{Ambiente}{Qualquer plano de tendência Boa}
+  \CampoMonstro{Organização}{Colônia (10--40) ou multidão (10--50)}
+  \CampoMonstro{Nível de Desafio}{1/10}
+  \CampoMonstro{Tesouro}{Nenhum}
+  \CampoMonstro{Tendência}{Sempre Bom (qualquer)}
+  \CampoMonstro{Progressão}{---}
+  \CampoMonstro{Ajuste de Nível}{---}
+  \vspace{2pt}
+  \noindent\textbf{Destruir o Mal (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente maligno.\par
+  \noindent\textbf{Percepção às Cegas (Ext):} Um morcego percebe e localiza criaturas em um raio de 6 m. Oponentes ainda mantêm camuflagem total contra uma criatura com percepção às cegas.\par
+  \noindent\textbf{Perícias:} *Um morcego recebe +4 de bônus racial em testes de Observar e Ouvir; esses bônus são perdidos se sua percepção às cegas for anulada.\par
+\end{BlocoMonstro}
+}
+
+\DefinirMonstro{fam_rato_abissal}{%
+\begin{BlocoMonstro}{Rato Abissal}{Besta Mágica (Miúdo --- Animal Aprimorado, Extra-Planar)}
+  \CampoMonstro{Dados de Vida}{1/4 d8 (1 PV)}
+  \CampoMonstro{Iniciativa}{+2}
+  \CampoMonstro{Deslocamento}{4,5 m (3 quadrados), escalar 4,5 m, natação 4,5 m}
+  \CampoMonstro{Classe de Armadura}{14 (+2 tamanho, +2 Des), toque 14, surpresa 12}
+  \CampoMonstro{Base de Ataque/Agarrar}{+0/-12}
+  \CampoMonstro{Ataque}{Mordida +4 corpo a corpo (1d3-4)}
+  \CampoMonstro{Ataque Total}{Mordida +4 corpo a corpo (1d3-4)}
+  \CampoMonstro{Espaço/Alcance}{0,75 m/0 m}
+  \CampoMonstro{Ataques Especiais}{Destruir o Bem (1/dia, +1 dano)}
+  \CampoMonstro{Qualidades Especiais}{Faro, visão na penumbra, visão no escuro 18 m, resistência a fogo 5 e frio 5, resistência à magia 6}
+  \CampoMonstro{Testes de Resistência}{Fort +2, Ref +4, Von +1}
+  \CampoMonstro{Habilidades}{For 2, Des 15, Con 10, Int 3, Sab 12, Car 2}
+  \CampoMonstro{Perícias}{Equilíbrio +10, Escalar +12, Esconder-se +16, Furtividade +12, Natação +10}
+  \CampoMonstro{Talentos}{Acuidade com Arma\textsuperscript{B}, Furtivo}
+  \CampoMonstro{Ambiente}{Qualquer plano de tendência Maligna}
+  \CampoMonstro{Organização}{Praga (10--100)}
+  \CampoMonstro{Nível de Desafio}{1/8}
+  \CampoMonstro{Tesouro}{Nenhum}
+  \CampoMonstro{Tendência}{Sempre Mau (qualquer)}
+  \CampoMonstro{Progressão}{---}
+  \CampoMonstro{Ajuste de Nível}{---}
+  \vspace{2pt}
+  \noindent\textbf{Destruir o Bem (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente bondoso.\par
+  \noindent\textbf{Perícias:} Ratos recebem +4 de bônus racial em testes de Esconder-se e Furtividade e +8 de bônus racial em testes de Equilíbrio, Escalar e Natação. Um rato pode sempre optar por ``escolher 10'' em testes de Escalar, mesmo apressado ou ameaçado, e usa seu modificador de Destreza em vez do modificador de Força em testes de Escalar e Natação. Um rato pode sempre optar por ``escolher 10'' em testes de Natação, mesmo distraído ou em perigo, e pode usar a ação de corrida enquanto nada em linha reta.\par
+\end{BlocoMonstro}
+}
+
+\DefinirMonstro{fam_rato_celestial}{%
+\begin{BlocoMonstro}{Rato Celestial}{Besta Mágica (Miúdo --- Animal Aprimorado, Extra-Planar)}
+  \CampoMonstro{Dados de Vida}{1/4 d8 (1 PV)}
+  \CampoMonstro{Iniciativa}{+2}
+  \CampoMonstro{Deslocamento}{4,5 m (3 quadrados), escalar 4,5 m, natação 4,5 m}
+  \CampoMonstro{Classe de Armadura}{14 (+2 tamanho, +2 Des), toque 14, surpresa 12}
+  \CampoMonstro{Base de Ataque/Agarrar}{+0/-12}
+  \CampoMonstro{Ataque}{Mordida +4 corpo a corpo (1d3-4)}
+  \CampoMonstro{Ataque Total}{Mordida +4 corpo a corpo (1d3-4)}
+  \CampoMonstro{Espaço/Alcance}{0,75 m/0 m}
+  \CampoMonstro{Ataques Especiais}{Destruir o Mal (1/dia, +1 dano)}
+  \CampoMonstro{Qualidades Especiais}{Faro, visão na penumbra, visão no escuro 18 m, resistência a ácido 5, eletricidade 5 e frio 5, resistência à magia 6}
+  \CampoMonstro{Testes de Resistência}{Fort +2, Ref +4, Von +1}
+  \CampoMonstro{Habilidades}{For 2, Des 15, Con 10, Int 3, Sab 12, Car 2}
+  \CampoMonstro{Perícias}{Equilíbrio +10, Escalar +12, Esconder-se +16, Furtividade +12, Natação +10}
+  \CampoMonstro{Talentos}{Acuidade com Arma\textsuperscript{B}, Furtivo}
+  \CampoMonstro{Ambiente}{Qualquer plano de tendência Boa}
+  \CampoMonstro{Organização}{Praga (10--100)}
+  \CampoMonstro{Nível de Desafio}{1/8}
+  \CampoMonstro{Tesouro}{Nenhum}
+  \CampoMonstro{Tendência}{Sempre Bom (qualquer)}
+  \CampoMonstro{Progressão}{---}
+  \CampoMonstro{Ajuste de Nível}{---}
+  \vspace{2pt}
+  \noindent\textbf{Destruir o Mal (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente maligno.\par
+  \noindent\textbf{Perícias:} Ratos recebem +4 de bônus racial em testes de Esconder-se e Furtividade e +8 de bônus racial em testes de Equilíbrio, Escalar e Natação. Um rato pode sempre optar por ``escolher 10'' em testes de Escalar, mesmo apressado ou ameaçado, e usa seu modificador de Destreza em vez do modificador de Força em testes de Escalar e Natação. Um rato pode sempre optar por ``escolher 10'' em testes de Natação, mesmo distraído ou em perigo, e pode usar a ação de corrida enquanto nada em linha reta.\par
+\end{BlocoMonstro}
+}
+
+\DefinirMonstro{fam_sapo_abissal}{%
+\begin{BlocoMonstro}{Sapo Abissal}{Besta Mágica (Mínimo --- Animal Aprimorado, Extra-Planar)}
+  \CampoMonstro{Dados de Vida}{1/4 d8 (1 PV)}
+  \CampoMonstro{Iniciativa}{+1}
+  \CampoMonstro{Deslocamento}{1,5 m (1 quadrado)}
+  \CampoMonstro{Classe de Armadura}{15 (+4 tamanho, +1 Des), toque 15, surpresa 14}
+  \CampoMonstro{Base de Ataque/Agarrar}{+0/-17}
+  \CampoMonstro{Ataque}{---}
+  \CampoMonstro{Ataque Total}{---}
+  \CampoMonstro{Espaço/Alcance}{0,3 m/0 m}
+  \CampoMonstro{Ataques Especiais}{Destruir o Bem (1/dia, +1 dano)}
+  \CampoMonstro{Qualidades Especiais}{Anfíbio, visão na penumbra, visão no escuro 18 m, resistência a fogo 5 e frio 5, resistência à magia 6}
+  \CampoMonstro{Testes de Resistência}{Fort +2, Ref +3, Von +2}
+  \CampoMonstro{Habilidades}{For 1, Des 12, Con 11, Int 3, Sab 14, Car 4}
+  \CampoMonstro{Perícias}{Esconder-se +21, Observar +4, Ouvir +4}
+  \CampoMonstro{Talentos}{Prontidão}
+  \CampoMonstro{Ambiente}{Qualquer plano de tendência Maligna}
+  \CampoMonstro{Organização}{Enxame (10--100)}
+  \CampoMonstro{Nível de Desafio}{1/10}
+  \CampoMonstro{Tesouro}{Nenhum}
+  \CampoMonstro{Tendência}{Sempre Mau (qualquer)}
+  \CampoMonstro{Progressão}{---}
+  \CampoMonstro{Ajuste de Nível}{---}
+  \vspace{2pt}
+  \noindent\textbf{Destruir o Bem (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente bondoso.\par
+  \noindent\textbf{Perícias:} A coloração de um sapo concede +4 de bônus racial em testes de Esconder-se.\par
+\end{BlocoMonstro}
+}
+
+\DefinirMonstro{fam_sapo_celestial}{%
+\begin{BlocoMonstro}{Sapo Celestial}{Besta Mágica (Mínimo --- Animal Aprimorado, Extra-Planar)}
+  \CampoMonstro{Dados de Vida}{1/4 d8 (1 PV)}
+  \CampoMonstro{Iniciativa}{+1}
+  \CampoMonstro{Deslocamento}{1,5 m (1 quadrado)}
+  \CampoMonstro{Classe de Armadura}{15 (+4 tamanho, +1 Des), toque 15, surpresa 14}
+  \CampoMonstro{Base de Ataque/Agarrar}{+0/-17}
+  \CampoMonstro{Ataque}{---}
+  \CampoMonstro{Ataque Total}{---}
+  \CampoMonstro{Espaço/Alcance}{0,3 m/0 m}
+  \CampoMonstro{Ataques Especiais}{Destruir o Mal (1/dia, +1 dano)}
+  \CampoMonstro{Qualidades Especiais}{Anfíbio, visão na penumbra, visão no escuro 18 m, resistência a ácido 5, eletricidade 5 e frio 5, resistência à magia 6}
+  \CampoMonstro{Testes de Resistência}{Fort +2, Ref +3, Von +2}
+  \CampoMonstro{Habilidades}{For 1, Des 12, Con 11, Int 3, Sab 14, Car 4}
+  \CampoMonstro{Perícias}{Esconder-se +21, Observar +4, Ouvir +4}
+  \CampoMonstro{Talentos}{Prontidão}
+  \CampoMonstro{Ambiente}{Qualquer plano de tendência Boa}
+  \CampoMonstro{Organização}{Enxame (10--100)}
+  \CampoMonstro{Nível de Desafio}{1/10}
+  \CampoMonstro{Tesouro}{Nenhum}
+  \CampoMonstro{Tendência}{Sempre Bom (qualquer)}
+  \CampoMonstro{Progressão}{---}
+  \CampoMonstro{Ajuste de Nível}{---}
+  \vspace{2pt}
+  \noindent\textbf{Destruir o Mal (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente maligno.\par
+  \noindent\textbf{Perícias:} A coloração de um sapo concede +4 de bônus racial em testes de Esconder-se.\par
+\end{BlocoMonstro}
+}
+
+\DefinirMonstro{fam_vibora_miuda_abissal}{%
+\begin{BlocoMonstro}{Víbora Miúda Abissal}{Besta Mágica (Miúdo --- Animal Aprimorado, Extra-Planar)}
+  \CampoMonstro{Dados de Vida}{1/4 d8 (1 PV)}
+  \CampoMonstro{Iniciativa}{+7}
+  \CampoMonstro{Deslocamento}{4,5 m (3 quadrados), escalar 4,5 m, natação 4,5 m}
+  \CampoMonstro{Classe de Armadura}{17 (+2 tamanho, +3 Des, +2 natural), toque 15, surpresa 14}
+  \CampoMonstro{Base de Ataque/Agarrar}{+0/-11}
+  \CampoMonstro{Ataque}{Mordida +5 corpo a corpo (1 mais veneno)}
+  \CampoMonstro{Ataque Total}{Mordida +5 corpo a corpo (1 mais veneno)}
+  \CampoMonstro{Espaço/Alcance}{0,75 m/0 m}
+  \CampoMonstro{Ataques Especiais}{Veneno, destruir o Bem (1/dia, +1 dano)}
+  \CampoMonstro{Qualidades Especiais}{Faro, visão no escuro 18 m, resistência a fogo 5 e frio 5, resistência à magia 6}
+  \CampoMonstro{Testes de Resistência}{Fort +2, Ref +5, Von +1}
+  \CampoMonstro{Habilidades}{For 4, Des 17, Con 11, Int 3, Sab 12, Car 2}
+  \CampoMonstro{Perícias}{Equilíbrio +11, Escalar +11, Esconder-se +15, Natação +5, Observar +6, Ouvir +6}
+  \CampoMonstro{Talentos}{Acuidade com Arma\textsuperscript{B}, Iniciativa Aprimorada}
+  \CampoMonstro{Ambiente}{Qualquer plano de tendência Maligna}
+  \CampoMonstro{Organização}{Solitário}
+  \CampoMonstro{Nível de Desafio}{1/3}
+  \CampoMonstro{Tesouro}{Nenhum}
+  \CampoMonstro{Tendência}{Sempre Mau (qualquer)}
+  \CampoMonstro{Progressão}{---}
+  \CampoMonstro{Ajuste de Nível}{---}
+  \vspace{2pt}
+  \noindent\textbf{Destruir o Bem (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente bondoso.\par
+  \noindent\textbf{Veneno (Ext):} Ferimento, Fortitude CD 10, dano inicial e secundário 1d6 pontos de Constituição. A CD do teste de resistência é baseada em Constituição.\par
+  \noindent\textbf{Perícias:} Cobras recebem +4 de bônus racial em testes de Esconder-se, Observar e Ouvir, e +8 de bônus racial em testes de Equilíbrio e Escalar. Uma cobra pode sempre optar por ``escolher 10'' em testes de Escalar, mesmo apressada ou ameaçada, e usa o modificador de Força ou Destreza em Escalar, o que for maior. Uma cobra recebe +8 de bônus racial em qualquer teste de Natação para realizar alguma ação especial ou evitar um perigo, pode sempre optar por ``escolher 10'' em Natação mesmo distraída ou em perigo, e pode usar a ação de corrida enquanto nada em linha reta.\par
+\end{BlocoMonstro}
+}
+
+\DefinirMonstro{fam_vibora_miuda_celestial}{%
+\begin{BlocoMonstro}{Víbora Miúda Celestial}{Besta Mágica (Miúdo --- Animal Aprimorado, Extra-Planar)}
+  \CampoMonstro{Dados de Vida}{1/4 d8 (1 PV)}
+  \CampoMonstro{Iniciativa}{+7}
+  \CampoMonstro{Deslocamento}{4,5 m (3 quadrados), escalar 4,5 m, natação 4,5 m}
+  \CampoMonstro{Classe de Armadura}{17 (+2 tamanho, +3 Des, +2 natural), toque 15, surpresa 14}
+  \CampoMonstro{Base de Ataque/Agarrar}{+0/-11}
+  \CampoMonstro{Ataque}{Mordida +5 corpo a corpo (1 mais veneno)}
+  \CampoMonstro{Ataque Total}{Mordida +5 corpo a corpo (1 mais veneno)}
+  \CampoMonstro{Espaço/Alcance}{0,75 m/0 m}
+  \CampoMonstro{Ataques Especiais}{Veneno, destruir o Mal (1/dia, +1 dano)}
+  \CampoMonstro{Qualidades Especiais}{Faro, visão no escuro 18 m, resistência a ácido 5, eletricidade 5 e frio 5, resistência à magia 6}
+  \CampoMonstro{Testes de Resistência}{Fort +2, Ref +5, Von +1}
+  \CampoMonstro{Habilidades}{For 4, Des 17, Con 11, Int 3, Sab 12, Car 2}
+  \CampoMonstro{Perícias}{Equilíbrio +11, Escalar +11, Esconder-se +15, Natação +5, Observar +6, Ouvir +6}
+  \CampoMonstro{Talentos}{Acuidade com Arma\textsuperscript{B}, Iniciativa Aprimorada}
+  \CampoMonstro{Ambiente}{Qualquer plano de tendência Boa}
+  \CampoMonstro{Organização}{Solitário}
+  \CampoMonstro{Nível de Desafio}{1/3}
+  \CampoMonstro{Tesouro}{Nenhum}
+  \CampoMonstro{Tendência}{Sempre Bom (qualquer)}
+  \CampoMonstro{Progressão}{---}
+  \CampoMonstro{Ajuste de Nível}{---}
+  \vspace{2pt}
+  \noindent\textbf{Destruir o Mal (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente maligno.\par
+  \noindent\textbf{Veneno (Ext):} Ferimento, Fortitude CD 10, dano inicial e secundário 1d6 pontos de Constituição. A CD do teste de resistência é baseada em Constituição.\par
+  \noindent\textbf{Perícias:} Cobras recebem +4 de bônus racial em testes de Esconder-se, Observar e Ouvir, e +8 de bônus racial em testes de Equilíbrio e Escalar. Uma cobra pode sempre optar por ``escolher 10'' em testes de Escalar, mesmo apressada ou ameaçada, e usa o modificador de Força ou Destreza em Escalar, o que for maior. Uma cobra recebe +8 de bônus racial em qualquer teste de Natação para realizar alguma ação especial ou evitar um perigo, pode sempre optar por ``escolher 10'' em Natação mesmo distraída ou em perigo, e pode usar a ação de corrida enquanto nada em linha reta.\par
+\end{BlocoMonstro}
+}
+
 \DefinirMonstro{fera_do_caos}{%
 \begin{BlocoMonstro}{Fera do Caos}{Extra-Planar (Médio --- Caótico, Planar)}
   \CampoMonstro{Dados de Vida}{8d8+8 (44 PV)}
@@ -3298,6 +3913,37 @@
   \noindent\textbf{Armas Alinhadas:} Os ataques de garra de uma fera do caos, assim como quaisquer armas que ela empunhe, são considerados de tendência Caótica para superar redução de dano.\par
   \noindent\textbf{Instabilidade Corporal (Sob):} Um golpe da fera do caos contra uma criatura viva força um teste de Fortitude (CD 15, baseada em Constituição) ou a vítima se transforma em uma massa esponjosa e amorfa. A criatura afetada não consegue segurar ou usar itens; itens grandes vestidos ou carregados (armaduras, mochilas, até camisas) impõem -4 em Destreza. O deslocamento cai para 3 m ou um quarto do normal (o menor). A vítima não pode conjurar magias nem usar itens mágicos, e ataca às cegas (-4 nas jogadas de ataque e 50\% de chance de erro). Cada rodada nesse estado causa 1 ponto de dreno de Sabedoria; se a Sabedoria chegar a 0, a vítima se torna uma fera do caos. Com uma ação padrão, a vítima pode tentar um teste de Carisma CD 15 (fixa) para recuperar sua forma normal por 1 minuto, podendo repetir a cada rodada até passar. Alterar forma ou pele rochosa fixa a forma pela duração da magia, mas apenas restauração, cura completa ou restauração maior remove a aflição (uma restauração separada é necessária para recuperar a Sabedoria drenada).\par
   \noindent\textbf{Imunidade a Transformação (Ext):} Nenhuma magia mortal pode fixar ou alterar permanentemente a forma de uma fera do caos. Efeitos como metamorfose ou petrificação forçam uma nova forma, mas no início de seu próximo turno a criatura retorna imediatamente à sua forma mutável como ação livre.\par
+\end{BlocoMonstro}
+}
+
+\DefinirMonstro{formian_operario}{%
+\begin{BlocoMonstro}{Formian Operário}{Extraplanar Pequeno (Extraplanar, Leal)}
+  \CampoMonstro{Dados de Vida}{1d8+1 (5 PV)}
+  \CampoMonstro{Iniciativa}{+2}
+  \CampoMonstro{Deslocamento}{12 m (8 quadrados)}
+  \CampoMonstro{Classe de Armadura}{17 (+1 tamanho, +2 Des, +4 natural), toque 13, surpresa 15}
+  \CampoMonstro{Base de Ataque/Agarrar}{+1/--2}
+  \CampoMonstro{Ataque}{Mordida +3 corpo a corpo (1d4+1)}
+  \CampoMonstro{Ataque Total}{Mordida +3 corpo a corpo (1d4+1)}
+  \CampoMonstro{Espaço/Alcance}{1,5 m/1,5 m}
+  \CampoMonstro{Ataques Especiais}{---}
+  \CampoMonstro{Qualidades Especiais}{Curar ferimentos graves, imunidade a frio, petrificação e veneno, mente de colmeia, resistência a eletricidade 10, fogo 10 e sônico 10, tornar inteiro, visão no escuro 18 m}
+  \CampoMonstro{Testes de Resistência}{Fort +3, Ref +4, Von +2}
+  \CampoMonstro{Habilidades}{For 13, Des 14, Con 13, Int 6, Sab 10, Car 9}
+  \CampoMonstro{Perícias}{Escalar +10, Esconder-se +6, Observar +4, Ofícios (um qualquer) +5, Ouvir +4, Procurar +2}
+  \CampoMonstro{Talentos}{Foco em Perícia (Ofícios [perícia escolhida])}
+  \CampoMonstro{Ambiente}{Nirvana Mecânico de Mechanus}
+  \CampoMonstro{Organização}{Equipe (2--4) ou turma (7--18)}
+  \CampoMonstro{Nível de Desafio}{1/2}
+  \CampoMonstro{Tesouro}{Nenhum}
+  \CampoMonstro{Tendência}{Sempre Leal e Neutro}
+  \CampoMonstro{Progressão}{2--3 DV (Médio)}
+  \CampoMonstro{Ajuste de Nível}{---}
+  \vspace{2pt}
+  \noindent\textbf{Armas Naturais:} As armas naturais de um formian operário, bem como quaisquer armas que empunhar, são consideradas de tendência Leal para o propósito de superar redução de dano.\par
+  \noindent\textbf{Curar Ferimentos Graves (SM):} Oito operários juntos podem curar os ferimentos de uma criatura como a magia curar ferimentos graves (nível de conjurador 7\textordmasculine{}), usando uma ação de rodada completa de todos os oito operários.\par
+  \noindent\textbf{Tornar Inteiro (SM):} Três operários juntos podem reparar um objeto como a magia tornar inteiro (nível de conjurador 7\textordmasculine{}), usando uma ação de rodada completa de todos os três operários.\par
+  \noindent\textbf{Mente de Colmeia (Ext):} Todos os formians a até 80 km de sua rainha permanecem em comunicação constante. Se um estiver ciente de um perigo, todos estão; se um do grupo não estiver surpreso, nenhum fica; nenhum formian do grupo é considerado flanqueado a menos que todos estejam.\par
 \end{BlocoMonstro}
 }
 
@@ -3890,6 +4536,36 @@
 \end{BlocoMonstro}
 }
 
+\DefinirMonstro{homunculo}{%
+\begin{BlocoMonstro}{Homúnculo}{Constructo Miúdo}
+  \CampoMonstro{Dados de Vida}{2d10 (11 PV)}
+  \CampoMonstro{Iniciativa}{+2}
+  \CampoMonstro{Deslocamento}{6 m (4 quadrados), voo 15 m (boa)}
+  \CampoMonstro{Classe de Armadura}{14 (+2 tamanho, +2 Des), toque 14, surpresa 12}
+  \CampoMonstro{Base de Ataque/Agarrar}{+1/--8}
+  \CampoMonstro{Ataque}{Mordida +2 corpo a corpo (1d4--1 mais veneno)}
+  \CampoMonstro{Ataque Total}{Mordida +2 corpo a corpo (1d4--1 mais veneno)}
+  \CampoMonstro{Espaço/Alcance}{0,75 m/0 m}
+  \CampoMonstro{Ataques Especiais}{Veneno}
+  \CampoMonstro{Qualidades Especiais}{Características de constructo, visão na penumbra, visão no escuro 18 m}
+  \CampoMonstro{Testes de Resistência}{Fort +0, Ref +4, Von +1}
+  \CampoMonstro{Habilidades}{For 8, Des 15, Con ---, Int 10, Sab 12, Car 7}
+  \CampoMonstro{Perícias}{Esconder-se +14, Observar +4, Ouvir +4}
+  \CampoMonstro{Talentos}{Reflexos Rápidos}
+  \CampoMonstro{Ambiente}{Qualquer}
+  \CampoMonstro{Organização}{Solitário}
+  \CampoMonstro{Nível de Desafio}{1}
+  \CampoMonstro{Tesouro}{Nenhum}
+  \CampoMonstro{Tendência}{Qualquer (igual à do criador)}
+  \CampoMonstro{Progressão}{3--6 DV (Miúdo)}
+  \CampoMonstro{Ajuste de Nível}{---}
+  \vspace{2pt}
+  \noindent\textbf{Veneno (Ext):} Ferimento, Fortitude CD 13, dano inicial sono por 1 minuto, dano secundário sono por mais 5d6 minutos. A CD do teste de resistência é baseada em Constituição e inclui +2 de bônus racial.\par
+  \noindent\textbf{Vínculo Telepático:} Um homúnculo não fala, mas está ligado telepaticamente ao seu criador a até 450 m, transmitindo tudo o que vê e ouve. Se for destruído, seu criador sofre 2d10 pontos de dano; se o criador morrer, o homúnculo também morre e se dissolve em uma poça de icor.\par
+  \noindent\textbf{Construção:} Moldado de argila, cinzas, raiz de mandrágora, água de nascente e meio litro do sangue do criador (ou secreção/parte do corpo para mestres mortos-vivos); materiais custam 50 PO (Ofícios [escultura] ou [cerâmica] CD 12) e laboratório de 500 PO. Requer Criar Constructo, consertar, olho arcano, reflexos e nível de conjurador 4\textordmasculine{} ou superior; custo total de criação: 1.050 PO + 78 XP (+2.000 PO por DV adicional).\par
+\end{BlocoMonstro}
+}
+
 \DefinirMonstro{janni}{%
 \begin{BlocoMonstro}{Janni (Gênio)}{Extra-Planar (Médio --- Nativo)}
   \CampoMonstro{Dados de Vida}{6d8+6 (33 PV)}
@@ -4031,6 +4707,37 @@
   \CampoMonstro{Ajuste de Nível}{---}
   \vspace{2pt}
   \noindent\textbf{Perícias:} Lagartos recebem +8 de bônus racial em testes de Equilíbrio e Escalar e podem sempre optar por ``escolher 10'' em testes de Escalar, mesmo apressados ou ameaçados. Lagartos usam seu modificador de Destreza em vez do modificador de Força em testes de Escalar.\par
+\end{BlocoMonstro}
+}
+
+\DefinirMonstro{lagarto_eletrico}{%
+\begin{BlocoMonstro}{Lagarto Elétrico}{Besta Mágica Pequena}
+  \CampoMonstro{Dados de Vida}{2d10+2 (13 PV)}
+  \CampoMonstro{Iniciativa}{+6}
+  \CampoMonstro{Deslocamento}{12 m (8 quadrados), escalar 6 m, natação 6 m}
+  \CampoMonstro{Classe de Armadura}{16 (+1 tamanho, +2 Des, +3 natural), toque 13, surpresa 14}
+  \CampoMonstro{Base de Ataque/Agarrar}{+2/--2}
+  \CampoMonstro{Ataque}{Mordida +3 corpo a corpo (1d4)}
+  \CampoMonstro{Ataque Total}{Mordida +3 corpo a corpo (1d4)}
+  \CampoMonstro{Espaço/Alcance}{1,5 m/1,5 m}
+  \CampoMonstro{Ataques Especiais}{Choque atordoante, choque letal}
+  \CampoMonstro{Qualidades Especiais}{Visão no escuro 18 m, sentir eletricidade, imunidade a eletricidade, visão na penumbra}
+  \CampoMonstro{Testes de Resistência}{Fort +4, Ref +5, Von +1}
+  \CampoMonstro{Habilidades}{For 10, Des 15, Con 13, Int 2, Sab 12, Car 6}
+  \CampoMonstro{Perícias}{Escalar +11, Esconder-se +11, Natação +10, Observar +4, Ouvir +4, Saltar +7}
+  \CampoMonstro{Talentos}{Iniciativa Aprimorada}
+  \CampoMonstro{Ambiente}{Pântanos quentes}
+  \CampoMonstro{Organização}{Solitário, par, ninhada (3--5) ou colônia (6--11)}
+  \CampoMonstro{Nível de Desafio}{2}
+  \CampoMonstro{Tesouro}{1/10 moedas; 50\% bens; 50\% itens}
+  \CampoMonstro{Tendência}{Sempre Neutro}
+  \CampoMonstro{Progressão}{3--4 DV (Pequeno); 5--6 DV (Médio)}
+  \CampoMonstro{Ajuste de Nível}{---}
+  \vspace{2pt}
+  \noindent\textbf{Choque Atordoante (Sob):} Uma vez por rodada, um lagarto elétrico pode desferir um choque elétrico em um único oponente a até 1,5 m, causando 2d8 pontos de dano não letal a criaturas vivas (Reflexos CD 12 reduz à metade; CD baseada em Constituição).\par
+  \noindent\textbf{Choque Letal (Sob):} Sempre que dois ou mais lagartos elétricos estiverem a até 6 m entre si, podem cooperar para gerar um choque letal com 6 m de raio, centrado em qualquer um dos lagartos participantes. O choque causa 2d8 pontos de dano de eletricidade por lagarto participante (máximo 12d8); um teste de Reflexos (CD 10 + número de lagartos participantes) reduz o dano à metade.\par
+  \noindent\textbf{Sentir Eletricidade (Ext):} Lagartos elétricos detectam automaticamente quaisquer descargas elétricas a até 30 m.\par
+  \noindent\textbf{Perícias:} Possui +4 de bônus racial em Esconder-se (devido à coloração), +2 em Observar e Ouvir, +8 em Escalar e +8 em Natação. Usa seu modificador de Destreza em vez de Força em Escalar e Saltar; pode sempre escolher 10 em Escalar e Natação mesmo apressado ou ameaçado, e correr enquanto nada em linha reta.\par
 \end{BlocoMonstro}
 }
 
@@ -4894,8 +5601,8 @@
   \CampoMonstro{Habilidades}{A Destreza aumenta em +2; não possui valores de Constituição (---) nem de Inteligência (---); a Sabedoria muda para 10; o Carisma muda para 1. A Força permanece igual à da criatura base.}
   \CampoMonstro{Perícias e Talentos}{O esqueleto não possui perícias. Ele perde todos os talentos da criatura base e recebe Iniciativa Aprimorada.}
   \CampoMonstro{Ambiente, Organização, Tesouro, Tendência e Progressão}{Ambiente: qualquer (geralmente igual ao da criatura base). Organização: qualquer. Nível de Desafio: depende dos DV (veja a tabela abaixo). Tesouro: nenhum. Tendência: sempre Neutro e Mau. Progressão: como a criatura base (ou ``---'' se a criatura base avançar por classe de personagem). Ajuste de Nível: ---.}
-  \begin{center}\begin{minipage}{\linewidth}\centering\scriptsize
-  \textbf{Armadura Natural e Dano de Garra por Tamanho}\\*[2pt]
+  \begin{center}\scriptsize
+  \textbf{Armadura Natural e Dano de Garra por Tamanho}\\[2pt]
   \begin{tabularx}{\linewidth}{@{}l l X@{}}
   \toprule
   \rowcolor{CorFundo}\textbf{Tamanho} & \textbf{Armadura Natural} & \textbf{Dano de Garra} \\
@@ -4910,9 +5617,9 @@
   Colossal & +10 & 2d8 \\
   \bottomrule
   \end{tabularx}
-  \end{minipage}\end{center}
-  \begin{center}\begin{minipage}{\linewidth}\centering\scriptsize
-  \textbf{Nível de Desafio por Dados de Vida}\\*[2pt]
+  \end{center}
+  \begin{center}\scriptsize
+  \textbf{Nível de Desafio por Dados de Vida}\\[2pt]
   \begin{tabularx}{\linewidth}{@{}l X@{}}
   \toprule
   \rowcolor{CorFundo}\textbf{Dados de Vida} & \textbf{Nível de Desafio (ND)} \\
@@ -4929,7 +5636,7 @@
   18--20 & 8 \\
   \bottomrule
   \end{tabularx}
-  \end{minipage}\end{center}
+  \end{center}
 \end{BlocoMonstro}
 }
 
@@ -4948,8 +5655,8 @@
   \CampoMonstro{Habilidades}{A Força aumenta em +2; a Destreza diminui em -2; não possui valores de Constituição (---) nem de Inteligência (---); a Sabedoria muda para 10; o Carisma muda para 1.}
   \CampoMonstro{Perícias e Talentos}{O zumbi não possui perícias. Ele perde todos os talentos da criatura base e recebe Vitalidade (+3 PV).}
   \CampoMonstro{Ambiente, Organização, Tesouro, Tendência e Progressão}{Ambiente: qualquer terra e subterrâneo. Organização: qualquer. Nível de Desafio: depende dos DV (veja a tabela abaixo). Tesouro: nenhum. Tendência: sempre Neutro e Mau. Progressão: como a criatura base, mas com o dobro de DV (máximo 20 DV), ou ``---'' se a criatura base avançar por classe de personagem. Ajuste de Nível: ---.}
-  \begin{center}\begin{minipage}{\linewidth}\centering\scriptsize
-  \textbf{Aumento de Armadura Natural e Dano de Pancada por Tamanho}\\*[2pt]
+  \begin{center}\scriptsize
+  \textbf{Aumento de Armadura Natural e Dano de Pancada por Tamanho}\\[2pt]
   \begin{tabularx}{\linewidth}{@{}l l X@{}}
   \toprule
   \rowcolor{CorFundo}\textbf{Tamanho} & \textbf{Aumento de Armadura Natural} & \textbf{Dano de Pancada} \\
@@ -4965,9 +5672,9 @@
   Colossal & +11 & 4d6 \\
   \bottomrule
   \end{tabularx}
-  \end{minipage}\end{center}
-  \begin{center}\begin{minipage}{\linewidth}\centering\scriptsize
-  \textbf{Nível de Desafio por Dados de Vida}\\*[2pt]
+  \end{center}
+  \begin{center}\scriptsize
+  \textbf{Nível de Desafio por Dados de Vida}\\[2pt]
   \begin{tabularx}{\linewidth}{@{}l X@{}}
   \toprule
   \rowcolor{CorFundo}\textbf{Dados de Vida} & \textbf{Nível de Desafio (ND)} \\
@@ -4983,7 +5690,7 @@
   18--20 & 6 \\
   \bottomrule
   \end{tabularx}
-  \end{minipage}\end{center}
+  \end{center}
 \end{BlocoMonstro}
 }
 
@@ -5640,6 +6347,68 @@
 \end{BlocoMonstro}
 }
 
+\DefinirMonstro{pseudodragao}{%
+\begin{BlocoMonstro}{Pseudodragão}{Dragão Miúdo}
+  \CampoMonstro{Dados de Vida}{2d12+2 (15 PV)}
+  \CampoMonstro{Iniciativa}{+2}
+  \CampoMonstro{Deslocamento}{4,5 m (3 quadrados), voo 18 m (boa)}
+  \CampoMonstro{Classe de Armadura}{18 (+2 tamanho, +2 Des, +4 natural), toque 14, surpresa 16}
+  \CampoMonstro{Base de Ataque/Agarrar}{+2/--8}
+  \CampoMonstro{Ataque}{Ferrão +4 corpo a corpo (1d3--2 mais veneno)}
+  \CampoMonstro{Ataque Total}{Ferrão +4 corpo a corpo (1d3--2 mais veneno) e mordida --1 corpo a corpo (1)}
+  \CampoMonstro{Espaço/Alcance}{0,75 m/0 m (1,5 m com cauda)}
+  \CampoMonstro{Ataques Especiais}{Veneno}
+  \CampoMonstro{Qualidades Especiais}{Imunidade a paralisia e sono, percepção às cegas 18 m, resistência à magia 19, telepatia 18 m, visão na penumbra, visão no escuro 18 m}
+  \CampoMonstro{Testes de Resistência}{Fort +4, Ref +5, Von +4}
+  \CampoMonstro{Habilidades}{For 6, Des 15, Con 13, Int 10, Sab 12, Car 10}
+  \CampoMonstro{Perícias}{Diplomacia +2, Esconder-se +20*, Observar +9, Ouvir +9, Procurar +6, Sentir Motivação +7, Sobrevivência +1 (+3 seguindo rastros)}
+  \CampoMonstro{Talentos}{Acuidade com Arma\textsuperscript{B}, Prontidão}
+  \CampoMonstro{Ambiente}{Florestas temperadas}
+  \CampoMonstro{Organização}{Solitário, par ou ninhada (3--5)}
+  \CampoMonstro{Nível de Desafio}{1}
+  \CampoMonstro{Tesouro}{Nenhum}
+  \CampoMonstro{Tendência}{Sempre Neutro e Bom}
+  \CampoMonstro{Progressão}{3--4 DV (Miúdo)}
+  \CampoMonstro{Ajuste de Nível}{+3}
+  \vspace{2pt}
+  \noindent\textbf{Veneno (Ext):} Ferimento, Fortitude CD 14, dano inicial sono por 1 minuto, dano secundário sono por 1d3 horas. A CD do teste de resistência é baseada em Constituição e inclui +2 de bônus racial.\par
+  \noindent\textbf{Percepção às Cegas (Ext):} Pode localizar criaturas a até 18 m por meios não visuais (principalmente audição, olfato e vibrações). Oponentes que o pseudodragão não possa realmente ver ainda possuem camuflagem total contra ele.\par
+  \noindent\textbf{Telepatia (Sob):} Comunica-se telepaticamente com criaturas a até 18 m que falem Comum ou Silvestre.\par
+  \noindent\textbf{Perícias:} Possui uma habilidade camaleônica que concede +4 de bônus racial em testes de Esconder-se (*aumenta para +8 em florestas ou áreas com vegetação densa).\par
+\end{BlocoMonstro}
+}
+
+\DefinirMonstro{quasit}{%
+\begin{BlocoMonstro}{Quasit}{Extraplanar Miúdo (Caótico, Extraplanar, Mal)}
+  \CampoMonstro{Dados de Vida}{3d8 (13 PV)}
+  \CampoMonstro{Iniciativa}{+7}
+  \CampoMonstro{Deslocamento}{6 m (4 quadrados), voo 15 m (perfeita)}
+  \CampoMonstro{Classe de Armadura}{18 (+2 tamanho, +3 Des, +3 natural), toque 15, surpresa 15}
+  \CampoMonstro{Base de Ataque/Agarrar}{+3/--6}
+  \CampoMonstro{Ataque}{Garra +8 corpo a corpo (1d3--1 mais veneno)}
+  \CampoMonstro{Ataque Total}{2 garras +8 corpo a corpo (1d3--1 mais veneno) e mordida +3 corpo a corpo (1d4--1)}
+  \CampoMonstro{Espaço/Alcance}{0,75 m/0 m}
+  \CampoMonstro{Ataques Especiais}{Habilidades similares à magia, veneno}
+  \CampoMonstro{Qualidades Especiais}{Cura acelerada 2, forma alternativa, imunidade a veneno, redução de dano 5/ferro frio ou bem (Sob), resistência a fogo 10, visão no escuro 18 m}
+  \CampoMonstro{Testes de Resistência}{Fort +3, Ref +6, Von +4}
+  \CampoMonstro{Habilidades}{For 8, Des 17, Con 10, Int 10, Sab 12, Car 10}
+  \CampoMonstro{Perícias}{Blefar +6, Conhecimento (um qualquer) +6, Diplomacia +2, Disfarces +0 (+2 atuando), Esconder-se +17, Furtividade +9, Identificar Magia +6, Intimidação +2, Observar +6, Ouvir +7, Procurar +6}
+  \CampoMonstro{Talentos}{Acuidade com Arma, Iniciativa Aprimorada}
+  \CampoMonstro{Ambiente}{Camadas Infinitas do Abismo}
+  \CampoMonstro{Organização}{Solitário}
+  \CampoMonstro{Nível de Desafio}{2}
+  \CampoMonstro{Tesouro}{Nenhum}
+  \CampoMonstro{Tendência}{Sempre Caótico e Mau}
+  \CampoMonstro{Progressão}{4--6 DV (Miúdo)}
+  \CampoMonstro{Ajuste de Nível}{--- (Familiar Aprimorado)}
+  \vspace{2pt}
+  \noindent\textbf{Armas Naturais:} As armas naturais de um quasit, bem como quaisquer armas que empunhar, são consideradas de tendência Caótica e Maligna para o propósito de superar redução de dano.\par
+  \noindent\textbf{Veneno (Ext):} Ferimento, Fortitude CD 13, dano inicial 1d4 de Destreza, dano secundário 2d4 de Destreza. A CD do teste de resistência é baseada em Constituição e inclui +2 de bônus racial.\par
+  \noindent\textbf{Habilidades Similares à Magia:} À vontade --- detectar o bem, detectar magia, invisibilidade (apenas em si mesmo); 1/dia --- causar medo (como a magia, exceto que a área é um raio de 9 m a partir do quasit, CD 11). Nível de conjurador 6\textordmasculine{}; CD baseada em Carisma. Uma vez por semana, pode usar comunhão para fazer seis perguntas (funciona como a magia, nível de conjurador 12\textordmasculine{}).\par
+  \noindent\textbf{Forma Alternativa (Sob):} Um quasit pode assumir outra forma à vontade como uma ação padrão. Cada quasit pode assumir uma ou duas formas da seguinte lista: morcego, centopeia monstruosa Pequena ou Média, sapo e lobo.\par
+\end{BlocoMonstro}
+}
+
 \DefinirMonstro{rato}{%
 \begin{BlocoMonstro}{Rato}{Animal (Miúdo)}
   \CampoMonstro{Dados de Vida}{1/4 d8 (1 PV)}
@@ -6028,7 +6797,7 @@
   \CampoMonstro{Progressão}{2--3 DV (Médio)}
   \CampoMonstro{Ajuste de Nível}{---}
   \vspace{2pt}
-  \noindent\textbf{Destruir o Mal (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 ponto de dano adicional contra um oponente maligno.\par
+  \noindent\textbf{Destruir o Mal (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente maligno.\par
   \noindent\textbf{Perícias:} Águias recebem +8 de bônus racial em testes de Observar.\par
 \end{BlocoMonstro}
 }
@@ -6257,7 +7026,7 @@
   \CampoMonstro{Progressão}{---}
   \CampoMonstro{Ajuste de Nível}{---}
   \vspace{2pt}
-  \noindent\textbf{Destruir o Bem (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 ponto de dano adicional contra um oponente bondoso.\par
+  \noindent\textbf{Destruir o Bem (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente bondoso.\par
   \noindent\textbf{Mente Aprimorada:} Por adquirir Inteligência 3 pelo modelo, não é mais irracional nem imune a efeitos de ação mental.\par
   \noindent\textbf{Veneno (Ext):} Ferimento, Fortitude CD 10, dano inicial e secundário 1d3 For. A CD para o teste de resistência é baseada em Constituição.\par
   \noindent\textbf{Teia (Ext):} Aranhas tecelãs podem arremessar uma teia até oito vezes por dia (como uma rede, alcance máximo 15 m, incremento de distância 3 m, eficaz contra alvos de até uma categoria de tamanho maior). Uma criatura enredada pode escapar com um teste de Arte da Fuga (CD 10) ou arrebentar a teia com um teste de Força (CD 14), ambos como ação padrão (bônus de +5 se tiver apoio para puxar). Cada seção de 1,5 m possui 4 PV e lençóis de teia têm RD 5/--- (Observar CD 20 para notar). Aranhas caçadoras têm +3 m de deslocamento terrestre, mas não arremessam teias como arma.\par
@@ -6446,7 +7215,7 @@
   \CampoMonstro{Progressão}{2--3 DV (Pequeno)}
   \CampoMonstro{Ajuste de Nível}{---}
   \vspace{2pt}
-  \noindent\textbf{Destruir o Mal (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 ponto de dano adicional contra um oponente maligno.\par
+  \noindent\textbf{Destruir o Mal (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente maligno.\par
   \noindent\textbf{Mente Aprimorada:} Por adquirir Inteligência 3 pelo modelo, não é mais irracional nem imune a efeitos de ação mental.\par
   \noindent\textbf{Glândulas Luminosas (Ext):} O besouro de fogo gigante possui duas glândulas, uma acima de cada olho, que produzem um brilho avermelhado. A luminosidade persiste por 1d6 dias após a remoção do besouro, iluminando uma área circular de 3 m de raio.\par
 \end{BlocoMonstro}
@@ -6537,7 +7306,7 @@
   \CampoMonstro{Progressão}{---}
   \CampoMonstro{Ajuste de Nível}{---}
   \vspace{2pt}
-  \noindent\textbf{Destruir o Mal (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 ponto de dano adicional contra um oponente maligno.\par
+  \noindent\textbf{Destruir o Mal (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente maligno.\par
   \noindent\textbf{Perícias:} Cachorros recebem +4 de bônus racial em testes de Saltar. *Cachorros recebem +4 de bônus racial em testes de Sobrevivência quando rastreiam pelo faro.\par
 \end{BlocoMonstro}
 }
@@ -6785,7 +7554,7 @@
   \CampoMonstro{Progressão}{---}
   \CampoMonstro{Ajuste de Nível}{---}
   \vspace{2pt}
-  \noindent\textbf{Destruir o Bem (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 ponto de dano adicional contra um oponente bondoso.\par
+  \noindent\textbf{Destruir o Bem (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente bondoso.\par
   \noindent\textbf{Mente Aprimorada:} Por adquirir Inteligência 3 pelo modelo, não é mais irracional nem imune a efeitos de ação mental.\par
   \noindent\textbf{Veneno (Ext):} Ferimento, Fortitude CD 10, dano inicial e secundário 1d3 Des. A CD para o teste de resistência é baseada em Constituição.\par
   \noindent\textbf{Perícias:} Centopeias monstruosas recebem +4 de bônus racial nos testes de Observar e +8 de bônus racial nos testes de Escalar e Esconder-se. Podem usar o modificador de Força ou de Destreza nos testes de Escalar, o que for maior, e sempre podem escolher 10 em Escalar, mesmo sob ameaça ou distração.\par
@@ -6970,7 +7739,7 @@
   \CampoMonstro{Progressão}{---}
   \CampoMonstro{Ajuste de Nível}{---}
   \vspace{2pt}
-  \noindent\textbf{Destruir o Bem (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 ponto de dano adicional contra um oponente bondoso.\par
+  \noindent\textbf{Destruir o Bem (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente bondoso.\par
   \noindent\textbf{Veneno (Ext):} Ferimento, Fortitude CD 10, dano inicial e secundário 1d6 pontos de Constituição. A CD do teste de resistência é baseada em Constituição.\par
   \noindent\textbf{Perícias:} Cobras recebem +4 de bônus racial em testes de Esconder-se, Observar e Ouvir, e +8 de bônus racial em testes de Equilíbrio e Escalar. Uma cobra pode sempre optar por ``escolher 10'' em testes de Escalar, mesmo apressada ou ameaçada, e usa o modificador de Força ou Destreza em Escalar, o que for maior. Uma cobra recebe +8 de bônus racial em qualquer teste de Natação para realizar alguma ação especial ou evitar um perigo, pode sempre optar por ``escolher 10'' em Natação mesmo distraída ou em perigo, e pode usar a ação de corrida enquanto nada em linha reta.\par
 \end{BlocoMonstro}
@@ -7000,7 +7769,7 @@
   \CampoMonstro{Progressão}{2 DV (Pequeno)}
   \CampoMonstro{Ajuste de Nível}{---}
   \vspace{2pt}
-  \noindent\textbf{Destruir o Mal (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 ponto de dano adicional contra um oponente maligno.\par
+  \noindent\textbf{Destruir o Mal (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente maligno.\par
   \noindent\textbf{Perícias:} Corujas recebem +8 de bônus racial em testes de Ouvir e +14 de bônus racial em testes de Furtividade. *Elas recebem +8 de bônus racial em testes de Observar em áreas de penumbra.\par
 \end{BlocoMonstro}
 }
@@ -7047,7 +7816,7 @@
   \CampoMonstro{Ataque Total}{Garras +4 corpo a corpo (1d2-5)}
   \CampoMonstro{Espaço/Alcance}{0,75 m/0 m}
   \CampoMonstro{Ataques Especiais}{Destruir o Bem (1/dia, +1 dano)}
-  \CampoMonstro{Qualidades Especiais}{Visão na penumbra, visão no escuro 18 m, resistência a fogo 5 e frio 5, resistência à magia 5}
+  \CampoMonstro{Qualidades Especiais}{Visão na penumbra, visão no escuro 18 m, resistência a fogo 5 e frio 5, resistência à magia 6}
   \CampoMonstro{Testes de Resistência}{Fort +2, Ref +4, Von +2}
   \CampoMonstro{Habilidades}{For 1, Des 15, Con 10, Int 3, Sab 14, Car 6}
   \CampoMonstro{Perícias}{Observar +7, Ouvir +5}
@@ -7060,7 +7829,7 @@
   \CampoMonstro{Progressão}{---}
   \CampoMonstro{Ajuste de Nível}{---}
   \vspace{2pt}
-  \noindent\textbf{Destruir o Bem (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 ponto de dano adicional contra um oponente bondoso.\par
+  \noindent\textbf{Destruir o Bem (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente bondoso.\par
 \end{BlocoMonstro}
 }
 
@@ -7378,7 +8147,7 @@
   \CampoMonstro{Progressão}{---}
   \CampoMonstro{Ajuste de Nível}{---}
   \vspace{2pt}
-  \noindent\textbf{Destruir o Bem (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 ponto de dano adicional contra um oponente bondoso.\par
+  \noindent\textbf{Destruir o Bem (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente bondoso.\par
   \noindent\textbf{Mente Aprimorada:} Por adquirir Inteligência 3 pelo modelo, não é mais irracional nem imune a efeitos de ação mental.\par
   \noindent\textbf{Constrição (Ext):} Um escorpião monstruoso causa automaticamente o dano de sua garra (1d3-1) quando vence um teste de agarrar.\par
   \noindent\textbf{Agarrar Aprimorado (Ext):} Para usar esta habilidade, um escorpião monstruoso deve atingir o oponente com um ataque de garra. Pode usar seu modificador de Força ou de Destreza nos testes de agarrar, o que for maior.\par
@@ -7411,7 +8180,7 @@
   \CampoMonstro{Progressão}{---}
   \CampoMonstro{Ajuste de Nível}{---}
   \vspace{2pt}
-  \noindent\textbf{Destruir o Bem (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 ponto de dano adicional contra um oponente bondoso.\par
+  \noindent\textbf{Destruir o Bem (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente bondoso.\par
   \noindent\textbf{Perícias:} Falcões recebem +8 de bônus racial em testes de Observar.\par
 \end{BlocoMonstro}
 }
@@ -7941,7 +8710,7 @@
   \CampoMonstro{Progressão}{2--3 DV (Pequeno)}
   \CampoMonstro{Ajuste de Nível}{---}
   \vspace{2pt}
-  \noindent\textbf{Destruir o Mal (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 ponto de dano adicional contra um oponente maligno.\par
+  \noindent\textbf{Destruir o Mal (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente maligno.\par
   \noindent\textbf{Perícias:} Macacos recebem +8 de bônus racial em testes de Equilíbrio e Escalar e podem sempre optar por ``escolher 10'' em testes de Escalar, mesmo apressados ou ameaçados. Eles usam seu modificador de Destreza em vez do modificador de Força em testes de Escalar.\par
 \end{BlocoMonstro}
 }
@@ -8129,7 +8898,7 @@
   \CampoMonstro{Progressão}{2--3 DV (Pequeno); 4--6 DV (Médio)}
   \CampoMonstro{Ajuste de Nível}{---}
   \vspace{2pt}
-  \noindent\textbf{Destruir o Bem (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 ponto de dano adicional contra um oponente bondoso.\par
+  \noindent\textbf{Destruir o Bem (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente bondoso.\par
   \noindent\textbf{Doença (Ext):} Febre do esgoto --- mordida, Fortitude CD 11, período de incubação 1d3 dias, dano 1d3 Des e 1d3 Con. A CD para o teste de resistência é baseada em Constituição.\par
   \noindent\textbf{Perícias:} Ratos atrozes recebem +8 de bônus racial nos testes de Natação e +8 de bônus racial nos testes de Escalar (sempre podem escolher 10 em Escalar, mesmo sob ameaça ou pressa). Usam seu modificador de Destreza nos testes de Escalar e Natação.\par
 \end{BlocoMonstro}
@@ -8219,7 +8988,7 @@
   \CampoMonstro{Progressão}{2 DV (Pequeno)}
   \CampoMonstro{Ajuste de Nível}{---}
   \vspace{2pt}
-  \noindent\textbf{Destruir o Mal (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 ponto de dano adicional contra um oponente maligno.\par
+  \noindent\textbf{Destruir o Mal (Sob):} Uma vez por dia, pode realizar um ataque corpo a corpo normal causando +1 pontos de dano adicional contra um oponente maligno.\par
   \noindent\textbf{Fúria (Ext):} Um texugo que sofra dano em combate entra em fúria selvagem no seu próximo turno, arranhando e mordendo loucamente até que ele ou seu oponente esteja morto. Ele recebe +4 em Força, +4 em Constituição e -2 na CA. A criatura não pode encerrar sua fúria voluntariamente.\par
   \noindent\textbf{Perícias:} Um texugo recebe +4 de bônus racial em testes de Arte da Fuga.\par
 \end{BlocoMonstro}
@@ -8662,6 +9431,35 @@
   \noindent\textbf{Dano de Força (Sob):} O toque de uma sombra causa 1d6 pontos de dano de Força a um inimigo vivo. Uma criatura reduzida a Força 0 por uma sombra morre. Trata-se de um efeito de energia negativa.\par
   \noindent\textbf{Criar Cria (Sob):} Qualquer humanoide reduzido a Força 0 por uma sombra torna-se uma sombra sob o controle de seu assassino em 1d4 rodadas.\par
   \noindent\textbf{Perícias:} Sombras recebem +2 de bônus racial em Observar e Ouvir e +4 de bônus racial em Procurar. *Recebe +4 de bônus racial em Esconder-se em áreas de penumbra; em áreas muito iluminadas, sofre penalidade de -4 em Esconder-se.\par
+\end{BlocoMonstro}
+}
+
+\DefinirMonstro{stirge}{%
+\begin{BlocoMonstro}{Stirge}{Besta Mágica Miúda}
+  \CampoMonstro{Dados de Vida}{1d10 (5 PV)}
+  \CampoMonstro{Iniciativa}{+4}
+  \CampoMonstro{Deslocamento}{3 m (2 quadrados), voo 12 m (média)}
+  \CampoMonstro{Classe de Armadura}{16 (+2 tamanho, +4 Des), toque 16, surpresa 12}
+  \CampoMonstro{Base de Ataque/Agarrar}{+1/--11 (+1 quando agarrado)}
+  \CampoMonstro{Ataque}{Toque +7 corpo a corpo (agarrar)}
+  \CampoMonstro{Ataque Total}{Toque +7 corpo a corpo (agarrar)}
+  \CampoMonstro{Espaço/Alcance}{0,75 m/0 m}
+  \CampoMonstro{Ataques Especiais}{Agarrar-se, drenar sangue}
+  \CampoMonstro{Qualidades Especiais}{Visão no escuro 18 m, visão na penumbra}
+  \CampoMonstro{Testes de Resistência}{Fort +2, Ref +6, Von +1}
+  \CampoMonstro{Habilidades}{For 3, Des 19, Con 10, Int 1, Sab 12, Car 6}
+  \CampoMonstro{Perícias}{Esconder-se +14, Observar +4, Ouvir +4}
+  \CampoMonstro{Talentos}{Acuidade com Arma\textsuperscript{B}, Prontidão}
+  \CampoMonstro{Ambiente}{Pântanos quentes}
+  \CampoMonstro{Organização}{Colônia (2--4), bando (5--8) ou nuvem (9--14)}
+  \CampoMonstro{Nível de Desafio}{1/2}
+  \CampoMonstro{Tesouro}{Nenhum}
+  \CampoMonstro{Tendência}{Sempre Neutro}
+  \CampoMonstro{Progressão}{---}
+  \CampoMonstro{Ajuste de Nível}{---}
+  \vspace{2pt}
+  \noindent\textbf{Agarrar-se (Ext):} Se um stirge acertar um ataque de toque corpo a corpo (somente contra criaturas Pequenas ou maiores), usa suas oito pinças para se prender ao corpo do oponente, ficando efetivamente em agarrar. Enquanto preso, perde o bônus de Destreza na CA (CA 12), mas possui +12 de bônus racial em testes de Agarrar (já incluído acima). Para removê-lo agarrando, o oponente precisa imobilizá-lo.\par
+  \noindent\textbf{Drenar Sangue (Ext):} Causa 1d4 pontos de dano de Constituição em qualquer rodada em que comece seu turno preso à vítima. Após drenar 4 pontos de Constituição (ou se a vítima morrer), solta-se e voa embora para digerir a refeição.\par
 \end{BlocoMonstro}
 }
 
