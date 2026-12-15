@@ -40,7 +40,7 @@
   bookmarks=true,
   bookmarksnumbered=false,
   bookmarksopen=true,
-  bookmarksopenlevel=1,
+  bookmarksopenlevel=2,
   pdftitle={Montaria Especial --- Paladino (D\&D 3.5)},
   pdfauthor={D\&D 3.5}
 ]{hyperref}
@@ -109,7 +109,7 @@
 
 \newcommand{\Subsecao}[1]{%
   \par\vspace{10pt}%
-  \needspace{12\baselineskip}%
+  \Needspace{14\baselineskip}%
   \stepcounter{subsection}%
   \setcounter{subsubsection}{0}%
   \phantomsection
@@ -130,7 +130,7 @@
     \nopagebreak[4]%
   \else
     \par\vspace{8pt}%
-    \needspace{11\baselineskip}%
+    \Needspace{12\baselineskip}%
   \fi
   \stepcounter{subsubsection}%
   \phantomsection
@@ -208,8 +208,21 @@
 \pagenumbering{arabic}
 \pagestyle{fancy}
 
-\SecaoPrincipal{Tabela de Evolução}
+\SecaoPrincipal{Montarias}
 
+\noindent\textbf{Montaria Especial (SM):} Ao atingir o 5\textordmasculine{} nível, o paladino recebe os serviços de uma montaria incomumente inteligente, forte e leal para auxiliá-lo em sua cruzada contra o mal. Essa montaria normalmente é um cavalo de guerra pesado (para um paladino Médio) ou um pônei de guerra (para um paladino Pequeno).
+
+Uma vez por dia, como uma ação de rodada completa, um paladino pode invocar magicamente sua montaria dos reinos celestiais onde ela reside. Esta habilidade equivale a uma magia de nível igual a um terço do nível de classe do paladino. A montaria aparece imediatamente adjacente ao paladino e permanece por 2 horas por nível de paladino; ela pode ser dispensada a qualquer momento como uma ação livre. A montaria é a mesma criatura sempre que é invocada, embora o paladino possa liberar uma montaria específica de serviço (se ela tiver envelhecido demais para acompanhar sua cruzada, por exemplo). Toda vez que a montaria é invocada, aparece com os pontos de vida completos, independentemente de qualquer dano que possa ter sofrido anteriormente. A montaria também aparece vestindo ou carregando qualquer equipamento que tinha quando foi dispensada pela última vez (incluindo armadura de montaria, sela, alforjes e similares). Invocar uma montaria é um efeito de conjuração (convocação).
+
+Se a montaria do paladino morrer, ela desaparece imediatamente, deixando para trás todo o equipamento que carregava. O paladino não pode invocar outra montaria durante trinta dias ou até adquirir um nível de paladino, o que ocorrer primeiro, mesmo que a montaria seja de alguma forma trazida de volta dos mortos. Durante esse período de trinta dias, o paladino sofre -1 de penalidade nas jogadas de ataque e de dano com armas.
+
+\vspace{4pt}
+\noindent{\normalsize\bfseries\color{CorDestaque}A Montaria do Paladino}\par
+\vspace{2pt}
+A montaria do paladino é superior a uma montaria normal de sua espécie e possui poderes especiais, conforme descrito abaixo. A montaria padrão para um paladino Médio é um cavalo de guerra pesado, e a montaria padrão para um paladino Pequeno é um pônei de guerra. O Mestre pode trabalhar com o jogador para selecionar outro tipo de montaria, como um cachorro de montaria (para um paladino halfling) ou um tubarão Grande (para um paladino em uma campanha aquática). A montaria do paladino é tratada como uma besta mágica, não como um animal, para todos os efeitos que dependam de seu tipo (embora conserve os Dados de Vida, bônus base de ataque, testes de resistência, pontos de perícia e talentos de um animal).
+
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
 \begingroup
 \footnotesize
 \setlength{\tabcolsep}{5pt}
@@ -227,70 +240,196 @@
 \bottomrule
 \end{tabularx}
 \endgroup
+\end{minipage}
+\par\vspace{6pt}
 
-\SecaoPrincipal{5\textordmasculine{} Nível}
+\noindent\textbf{Estatísticas Básicas da Montaria do Paladino:} Use as estatísticas básicas para uma criatura da espécie da montaria, conforme descritas nas fichas a seguir, mas faça alterações para levar em conta os atributos e características resumidos na tabela acima e descritos abaixo.
+
+\noindent\textbf{DV Adicional:} Dados de Vida (d8) adicionais, cada qual recebendo o modificador de Constituição normalmente. Dados de Vida adicionais melhoram o bônus base de ataque e os bônus base de testes de resistência da montaria. O bônus base de ataque de uma montaria especial é igual ao de um clérigo de nível equivalente aos DV da montaria. Uma montaria possui testes de resistência de Fortitude e Reflexos bons (considere-a um personagem cujo nível equivale aos DV do animal). A montaria ganha pontos de perícia e talentos adicionais pelos DV adicionais normalmente, como na progressão de Dados de Vida de um monstro.
+
+\noindent\textbf{Armadura Natural:} O número na tabela é um aumento no bônus de armadura natural existente da montaria. Ele representa a resistência sobrenatural da montaria de um paladino.
+
+\noindent\textbf{Força:} Adicione esse valor à pontuação de Força da montaria.
+
+\noindent\textbf{Int.:} A pontuação de Inteligência da montaria.
+
+\noindent\textbf{Vínculo Empático (Sob):} O paladino possui um vínculo empático com sua montaria até uma distância máxima de 1,5 km. O paladino não pode enxergar através dos olhos da montaria, mas eles podem se comunicar empaticamente. Note que mesmo montarias inteligentes percebem o mundo de modo diferente dos humanos, portanto mal-entendidos são sempre possíveis. Por causa desse vínculo empático, o paladino possui a mesma conexão com um item ou local que sua montaria possui, exatamente como ocorre entre um mestre e seu familiar.
+
+\noindent\textbf{Evasão Aprimorada (Ext):} Quando submetida a um ataque que normalmente permita um teste de resistência de Reflexos para reduzir o dano à metade, a montaria não sofre nenhum dano se obtiver sucesso no teste de resistência e sofre metade do dano se fracassar.
+
+\noindent\textbf{Partilhar Magias:} À escolha do paladino, qualquer magia (mas não habilidades similares à magia) conjurada sobre si mesmo também pode afetar sua montaria. A montaria deve estar a até 1,5 m do paladino no momento da conjuração para receber o benefício. Caso a magia ou efeito tenha duração diferente de instantânea, deixa de afetar a montaria se esta se afastar a mais de 1,5 m e não volta a afetá-la mesmo que retorne ao paladino antes que a duração expire. Além disso, o paladino pode conjurar uma magia com alvo ``Você'' sobre sua montaria (como uma magia de alcance toque) em vez de sobre si mesmo. Um paladino e sua montaria podem partilhar magias mesmo que as magias normalmente não afetem criaturas do tipo da montaria (besta mágica).
+
+\noindent\textbf{Partilhar Testes de Resistência:} Para cada um de seus testes de resistência, a montaria usa seu próprio bônus base de resistência ou o do paladino, o que for maior. A montaria aplica seus próprios modificadores de habilidade aos testes de resistência e não partilha quaisquer outros bônus em testes de resistência que o mestre possa possuir (de itens mágicos ou talentos, por exemplo).
+
+\noindent\textbf{Deslocamento Aprimorado (Ext):} O deslocamento da montaria aumenta em 3 m.
+
+\noindent\textbf{Comandar (SM):} Uma vez por dia a cada dois níveis de paladino de seu mestre, uma montaria pode usar esta habilidade para comandar qualquer outro animal normal aproximadamente da mesma espécie que ela (para cavalos de guerra e pôneis de guerra, essa categoria inclui burros, mulas e pôneis), desde que a criatura alvo possua menos Dados de Vida do que a montaria. Esta habilidade funciona como a magia \textit{comando}, mas a montaria deve obter sucesso em um teste de Concentração (CD 21) caso esteja sendo cavalgada no momento (em combate, por exemplo). Se o teste falhar, a habilidade não funciona naquela ocasião, mas ainda conta contra os usos diários da montaria. Cada alvo pode tentar um teste de resistência de Vontade (CD 10 + 1/2 do nível de paladino + modificador de Carisma do paladino) para anular o efeito.
+
+\noindent\textbf{Resistência à Magia (Ext):} A resistência à magia da montaria equivale ao nível de paladino de seu mestre + 5. Para afetar a montaria com uma magia, um conjurador precisa obter um resultado em um teste de nível de conjurador (1d20 + nível de conjurador) igual ou superior à resistência à magia da montaria.
 
 \Subsecao{Paladino Médio}
-
-\Subsubsecao{Terrestres e Aéreos}
-\ImprimirMonstro{camelo}
-\ImprimirMonstro{cavalo_de_guerra_leve}
 \ImprimirMonstro{cavalo_de_guerra_pesado}
 
 \Subsecao{Paladino Pequeno}
-
-\Subsubsecao{Terrestres e Aéreos}
-\ImprimirMonstro{aranha_monstruosa_media}
-\ImprimirMonstro{cachorro_de_montaria}
 \ImprimirMonstro{ponei_de_guerra}
 
-\Subsubsecao{Aquáticos}
+\SecaoPrincipal{Montarias Incomuns}
+
+Se os PJs empreenderem mais aventuras em áreas selvagens do que em masmorras, as montarias podem ser parte integrante do grupo, e paladinos podem desejar algo mais resistente do que seu típico cavalo de guerra pesado ou pônei de guerra.
+
+\noindent\textbf{Montarias Adequadas:} O Mestre tem a decisão final sobre o que é ou não uma montaria adequada. Em seu nível mais básico, uma montaria deve ter as seguintes características:
+\begin{itemize}[leftmargin=1.4em, itemsep=1.5pt, topsep=2pt]
+  \item Capacidade e disposição para carregar seu cavaleiro de maneira típica. (Um camelo é capaz e bem-disposto. Um tigre pode ser capaz, mas talvez não esteja disposto. Um gigante pode estar disposto, mas não é verdadeiramente capaz.)
+  \item Pelo menos uma categoria de tamanho maior do que o personagem. Além disso, uma montaria voadora não pode carregar mais do que uma carga leve em voo.
+  \item O Nível de Desafio da montaria não deve exceder o nível de personagem do cavaleiro menos 3. Se a montaria puder voar, seu Nível de Desafio não deve exceder o nível de personagem do cavaleiro menos 4.
+\end{itemize}
+
+Caso a montaria incomum seja para um paladino, ela pode adquirir habilidades especiais em um ritmo diferente do de um cavalo de guerra ou pônei de guerra. Além disso, algumas montarias especiais ficam disponíveis apenas para paladinos de níveis mais elevados (conforme organizadas nas seções a seguir).
+
+Consulte a tabela abaixo para determinar quando uma montaria incomum de paladino adquire habilidades especiais. Se a Inteligência natural ou a armadura natural da montaria for superior ao valor indicado na tabela, use a Inteligência natural ou a armadura natural da montaria. Se a montaria normalmente possui resistência à magia, não a perde antes de o paladino atingir o nível em que todas as montarias incomuns adquirem resistência à magia, e continua usando sua resistência à magia natural a partir daquele nível se esse valor for maior.
+
+As expressões na coluna da esquerda da tabela referem-se ao nível atual do paladino em relação ao nível em que determinado tipo de montaria torna-se disponível (equivalente a aplicar o redutor de nível efetivo indicado em cada nível ao consultar a tabela padrão da seção anterior). Por exemplo, o javali atroz torna-se disponível como montaria quando o paladino atinge o 7\textordmasculine{} nível, de modo que a linha ``Nível a Nível +2'' aplica-se quando o paladino está no 7\textordmasculine{}, 8\textordmasculine{} ou 9\textordmasculine{} nível; ao atingir o 10\textordmasculine{} nível, aplica-se a linha seguinte. Outro exemplo: um paladino halfling de 15\textordmasculine{} nível com um lagarto monitor (disponível no 6\textordmasculine{} nível) está em ``Nível +9'', recebendo +6 DV, +8 armadura natural, +3 de ajuste de Força e Inteligência 8.
+
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\rowcolors{2}{CorFundo}{white}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X >{\centering\arraybackslash}m{2.0cm} >{\centering\arraybackslash}m{2.4cm} >{\centering\arraybackslash}m{1.8cm} >{\centering\arraybackslash}m{1.5cm}@{}}
+\toprule
+\rowcolor{CorTitulo}\textbf{\color{white}Nível do Paladino por Disponibilidade da Montaria} & \textbf{\color{white}DV Adicional} & \textbf{\color{white}Armadura Natural} & \textbf{\color{white}Força} & \textbf{\color{white}Int.} \\
+\midrule
+Nível a Nível +2 & +2 & +4 & +1 & 6 \\
+Nível +3 a Nível +5 & +4 & +6 & +2 & 7 \\
+Nível +6 a Nível +9 & +6 & +8 & +3 & 8 \\
+Nível +10 ou superior & +8 & +10 & +4 & 9 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\par\vspace{6pt}
+
+\noindent\textbf{Treinando uma Montaria Incomum:} As regras da perícia Adestrar Animais indicam que bestas mágicas com Inteligência 1 ou 2 também podem ser treinadas usando essa perícia. Em outros casos, como insetos, o Mestre precisa estabelecer condições especiais caso permita que sejam usados como montarias.
+
+\noindent\textbf{Montarias Inteligentes:} Montarias com pontuação de Inteligência 5 ou superior assemelham-se mais a PdMs do que a montarias tradicionais. Por isso, personagens devem usar testes de Diplomacia para negociar o que a montaria fará ou não. Após chegarem a um acordo, ainda precisam treinar juntos (pelo tempo indicado em Adestrar Animais). Montarias inteligentes podem exigir cuidados especiais, como um serviçal dedicado, alimentação especial ou mesmo uma parcela do tesouro do grupo.
+
+\vspace{6pt}
+\noindent\begin{minipage}{\linewidth}
+\noindent{\normalsize\bfseries\color{CorDestaque}Capacidade de Carga --- Cavaleiro Médio}\par
+\vspace{3pt}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\rowcolors{2}{CorFundo}{white}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X >{\centering\arraybackslash}m{1.4cm} >{\centering\arraybackslash}m{3.4cm} >{\centering\arraybackslash}m{3.2cm}@{}}
+\toprule
+\rowcolor{CorTitulo}\textbf{\color{white}Montaria (Cavaleiro Médio)} & \textbf{\color{white}For} & \textbf{\color{white}Voo} & \textbf{\color{white}Carga} \\
+\midrule
+Camelo & 18 & Não & 450 kg \\
+Cavalo de Guerra Leve & 16 & Não & 345 kg \\
+Cavalo de Guerra Pesado & 18 & Não & 450 kg \\
+Cavalo de Guerra Pesado Celestial & 18 & Não & 450 kg \\
+Lobo Atroz & 25 & Não & 1.200 kg \\
+Hipogrifo\textsuperscript{1} & 18 & 30 m (média) / Não & 150 kg / 450 kg \\
+Aranha Monstruosa Grande & 15 & Não & 300 kg \\
+Tubarão Grande\textsuperscript{2} & 17 & Não & 260 kg \\
+Unicórnio\textsuperscript{3} & 20 & Não & 600 kg \\
+Javali Atroz & 27 & Não & 1.560 kg \\
+Carcaju Atroz & 22 & Não & 780 kg \\
+Águia Gigante & 18 & 24 m (média) & 100 kg \\
+Coruja Gigante & 18 & 21 m (média) & 100 kg \\
+Pégaso\textsuperscript{1} & 18 & 36 m (média) / Não & 150 kg / 450 kg \\
+Rinoceronte & 26 & Não & 1.380 kg \\
+Leão Marinho\textsuperscript{2} & 19 & Não & 350 kg \\
+Leão Atroz & 25 & Não & 1.200 kg \\
+Grifo & 18 & 24 m (média) & 100 kg \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+
+\vspace{10pt}
+\noindent\begin{minipage}{\linewidth}
+\noindent{\normalsize\bfseries\color{CorDestaque}Capacidade de Carga --- Cavaleiro Pequeno}\par
+\vspace{3pt}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\rowcolors{2}{CorFundo}{white}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X >{\centering\arraybackslash}m{1.4cm} >{\centering\arraybackslash}m{3.4cm} >{\centering\arraybackslash}m{3.2cm}@{}}
+\toprule
+\rowcolor{CorTitulo}\textbf{\color{white}Montaria (Cavaleiro Pequeno)} & \textbf{\color{white}For} & \textbf{\color{white}Voo} & \textbf{\color{white}Carga} \\
+\midrule
+Aranha Monstruosa Média & 11 & Não & 57,5 kg \\
+Golfinho\textsuperscript{2} & 11 & Não & 57,5 kg \\
+Cachorro de Montaria & 15 & Não & 150 kg \\
+Tubarão Médio\textsuperscript{2} & 13 & Não & 75 kg \\
+Pônei de Guerra & 15 & Não & 150 kg \\
+Pônei de Guerra Celestial & 15 & Não & 150 kg \\
+Morcego Atroz & 17 & 12 m (boa) & 86 kg \\
+Texugo Atroz & 14 & Não & 131 kg \\
+Arminho Atroz & 14 & Não & 131 kg \\
+Lagarto Monitor & 17 & Não & 195 kg \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\par\vspace{4pt}
+\noindent{\footnotesize \textsuperscript{1} Criaturas capazes de voar e se deslocar no solo utilizam o primeiro valor de carga em voo e o segundo em deslocamento terrestre.\par
+\textsuperscript{2} Somente personagens aquáticos.\par
+\textsuperscript{3} Tradicionalmente, unicórnios aceitam apenas cavaleiras humanas ou elfas.\par
+\textbf{Carga:} Peso da carga mais pesada que a montaria pode carregar --- o limite de carga leve para uma montaria voadora, ou a carga máxima (limite de carga pesada) para uma criatura terrestre.}
+\end{minipage}
+
+\Subsecao{5\textordmasculine{} Nível}
+
+\Subsubsecao{Paladino Médio}
+\ImprimirMonstro{camelo}
+\ImprimirMonstro{cavalo_de_guerra_leve}
+
+\Subsubsecao{Paladino Pequeno}
+\ImprimirMonstro{aranha_monstruosa_media}
+\ImprimirMonstro{cachorro_de_montaria}
 \ImprimirMonstro{golfinho}
 \ImprimirMonstro{tubarao_medio}
 
-\SecaoPrincipal{6\textordmasculine{} Nível ou Superior (Nível Efetivo -1)}
+\Subsecao{6\textordmasculine{} Nível ou Superior (Nível Efetivo -1)}
 
-\Subsecao{Paladino Médio}
-
-\Subsubsecao{Terrestres e Aéreos}
+\Subsubsecao{Paladino Médio}
 \ImprimirMonstro{aranha_monstruosa_grande}
 \ImprimirMonstro{montaria_cavalo_de_guerra_pesado_celestial}
 \ImprimirMonstro{hipogrifo}
 \ImprimirMonstro{lobo_atroz}
+\ImprimirMonstro{tubarao_grande}
 \ImprimirMonstro{unicornio}
 
-\Subsubsecao{Aquáticos}
-\ImprimirMonstro{tubarao_grande}
-
-\Subsecao{Paladino Pequeno}
-
-\Subsubsecao{Terrestres e Aéreos}
+\Subsubsecao{Paladino Pequeno}
 \ImprimirMonstro{arminho_atroz}
 \ImprimirMonstro{lagarto_monitor}
 \ImprimirMonstro{morcego_atroz}
 \ImprimirMonstro{montaria_ponei_de_guerra_celestial}
 \ImprimirMonstro{texugo_atroz}
 
-\SecaoPrincipal{7\textordmasculine{} Nível ou Superior (Nível Efetivo -2)}
+\Subsecao{7\textordmasculine{} Nível ou Superior (Nível Efetivo -2)}
 
-\Subsecao{Paladino Médio}
-
-\Subsubsecao{Terrestres e Aéreos}
+\Subsubsecao{Paladino Médio}
+\ImprimirMonstro{aguia_gigante}
 \ImprimirMonstro{carcaju_atroz}
 \ImprimirMonstro{coruja_gigante}
 \ImprimirMonstro{javali_atroz}
+\ImprimirMonstro{leao_marinho}
 \ImprimirMonstro{pegaso}
 \ImprimirMonstro{rinoceronte}
-\ImprimirMonstro{aguia_gigante}
 
-\Subsubsecao{Aquáticos}
-\ImprimirMonstro{leao_marinho}
+\Subsecao{8\textordmasculine{} Nível ou Superior (Nível Efetivo -3)}
 
-\SecaoPrincipal{8\textordmasculine{} Nível ou Superior (Nível Efetivo -3)}
-
-\Subsecao{Paladino Médio}
-
-\Subsubsecao{Terrestres e Aéreos}
+\Subsubsecao{Paladino Médio}
 \ImprimirMonstro{grifo}
 \ImprimirMonstro{leao_atroz}
 
