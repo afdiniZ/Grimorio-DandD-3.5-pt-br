@@ -1,26 +1,45 @@
-\NovaEscola{Expulsar ou Fascinar Mortos-Vivos}
+\providecommand{\grimEnergia}{ambas}
+\ifnum\pdfstrcmp{\grimEnergia}{positiva}=0
+\NovaEscola{Expulsar Mortos-Vivos}
 
-\noindent\textbf{Regras Gerais (Sob):} Expulsar ou fascinar mortos-vivos é uma habilidade sobrenatural executada como ação padrão (não provoca ataques de oportunidade) que exige apresentar o símbolo sagrado e conta como um ataque. Pode ser usada 3 + modificador de Carisma vezes por dia (aumentável pelo talento Expulsão Adicional). Afeta primeiro os mortos-vivos mais próximos dentro de 18 m que não tenham cobertura total (exige linha de efeito, mas não linha de visão). Ter 5 ou mais graduações em Conhecimento (Religião) concede +2 de sinergia nos testes de expulsão.
+\noindent\textbf{Regras Gerais (Sob):} Expulsar mortos-vivos é uma habilidade sobrenatural executada como ação padrão (não provoca ataques de oportunidade) que exige apresentar o símbolo sagrado e conta como um ataque. Pode ser usada 3 + modificador de Carisma vezes por dia (aumentável pelo talento Expulsão Adicional). Afeta primeiro os mortos-vivos mais próximos dentro de 18 m que não tenham cobertura total (exige linha de efeito, mas não linha de visão). Ter 5 ou mais graduações em Conhecimento (Religião) concede +2 de sinergia nos testes de expulsão.
 
 \noindent\textbf{Resolução em Dois Passos:} (1) \textbf{Teste de Expulsão:} role 1d20 + mod. Carisma e consulte a tabela abaixo para saber o máximo de Dados de Vida que cada morto-vivo pode ter para ser afetado (some a \textit{resistência à expulsão} do morto-vivo aos DV dele). (2) \textbf{Dano de Expulsão:} role 2d6 + nível efetivo de clérigo + mod. Carisma para obter o total acumulado de Dados de Vida afetados nesta tentativa (mortos-vivos já expulsos na área podem ser ignorados).
+\else\ifnum\pdfstrcmp{\grimEnergia}{negativa}=0
+\NovaEscola{Fascinar e Comandar Mortos-Vivos}
+
+\noindent\textbf{Regras Gerais (Sob):} Fascinar ou comandar mortos-vivos é uma habilidade sobrenatural executada como ação padrão (não provoca ataques de oportunidade) que exige apresentar o símbolo profano e conta como um ataque. Pode ser usada 3 + modificador de Carisma vezes por dia (aumentável pelo talento Expulsão Adicional). Afeta primeiro os mortos-vivos mais próximos dentro de 18 m que não tenham cobertura total (exige linha de efeito, mas não linha de visão). Ter 5 ou mais graduações em Conhecimento (Religião) concede +2 de sinergia nos testes de fascinação.
+
+\noindent\textbf{Resolução em Dois Passos:} (1) \textbf{Teste de Fascinação:} role 1d20 + mod. Carisma e consulte a tabela abaixo para saber o máximo de Dados de Vida que cada morto-vivo pode ter para ser afetado (some a \textit{resistência à expulsão} do morto-vivo aos DV dele). (2) \textbf{Dano de Fascinação:} role 2d6 + nível efetivo de clérigo + mod. Carisma para obter o total acumulado de Dados de Vida afetados nesta tentativa (mortos-vivos já fascinados ou comandados na área podem ser ignorados).
+\else
+\NovaEscola{Expulsar ou Fascinar Mortos-Vivos}
+
+\noindent\textbf{Regras Gerais (Sob):} Expulsar ou fascinar mortos-vivos é uma habilidade sobrenatural executada como ação padrão (não provoca ataques de oportunidade) que exige apresentar o símbolo sagrado ou profano e conta como um ataque. Pode ser usada 3 + modificador de Carisma vezes por dia (aumentável pelo talento Expulsão Adicional). Afeta primeiro os mortos-vivos mais próximos dentro de 18 m que não tenham cobertura total (exige linha de efeito, mas não linha de visão). Ter 5 ou mais graduações em Conhecimento (Religião) concede +2 de sinergia nos testes de expulsão.
+
+\noindent\textbf{Resolução em Dois Passos:} (1) \textbf{Teste de Expulsão:} role 1d20 + mod. Carisma e consulte a tabela abaixo para saber o máximo de Dados de Vida que cada morto-vivo pode ter para ser afetado (some a \textit{resistência à expulsão} do morto-vivo aos DV dele). (2) \textbf{Dano de Expulsão:} role 2d6 + nível efetivo de clérigo + mod. Carisma para obter o total acumulado de Dados de Vida afetados nesta tentativa (mortos-vivos já expulsos na área podem ser ignorados).
+\fi\fi
 
 \vspace{4pt}
 \noindent\begin{minipage}{\linewidth}
 \begingroup
 \footnotesize
 \setlength{\tabcolsep}{6pt}
-\renewcommand{\arraystretch}{1.15}
+\renewcommand{\arraystretch}{1.14}
 \rowcolors{2}{CorFundo}{white}
-\noindent\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{3.0cm} >{\centering\arraybackslash}X | >{\centering\arraybackslash}p{3.0cm} >{\centering\arraybackslash}X}
+\noindent\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{4.2cm} >{\centering\arraybackslash}X}
 \toprule
 \rowcolor{CorTitulo}
-\textbf{\color{white}Resultado do Teste} & \textbf{\color{white}DV Máximo Afetado} & \textbf{\color{white}Resultado do Teste} & \textbf{\color{white}DV Máximo Afetado} \\
+\textbf{\color{white}Resultado do Teste} & \textbf{\color{white}DV Máximo Afetado} \\
 \midrule
-0 ou menos & Nível efetivo $-4$ & 13--15 & Nível efetivo $+1$ \\
-1--3 & Nível efetivo $-3$ & 16--18 & Nível efetivo $+2$ \\
-4--6 & Nível efetivo $-2$ & 19--21 & Nível efetivo $+3$ \\
-7--9 & Nível efetivo $-1$ & 22 ou mais & Nível efetivo $+4$ \\
-10--12 & Nível efetivo & --- & --- \\
+0 ou menos & Nível efetivo $-4$ \\
+1--3 & Nível efetivo $-3$ \\
+4--6 & Nível efetivo $-2$ \\
+7--9 & Nível efetivo $-1$ \\
+10--12 & Nível efetivo \\
+13--15 & Nível efetivo $+1$ \\
+16--18 & Nível efetivo $+2$ \\
+19--21 & Nível efetivo $+3$ \\
+22 ou mais & Nível efetivo $+4$ \\
 \bottomrule
 \end{tabularx}
 \endgroup
@@ -28,7 +47,11 @@
 \par\vspace{5pt}
 
 \begingroup\small\setlength{\parskip}{2pt}
+\ifnum\pdfstrcmp{\grimEnergia}{negativa}=0\else
 \noindent\textbf{Energia Positiva --- Expulsar e Destruir:} Mortos-vivos expulsos fogem pelo meio mais rápido durante 10 rodadas (1 minuto); se não puderem fugir, ficam encolhidos (ataques contra eles recebem +2). Se o conjurador se aproximar a até 3 m deles, o efeito de expulsão se quebra (ataques à distância a mais de 3 m e ataques de aliados não quebram o efeito). Se o nível efetivo de clérigo for igual ou superior ao dobro dos DV do morto-vivo, o morto-vivo é \textbf{destruído} em vez de expulso.\par
+\fi
+\ifnum\pdfstrcmp{\grimEnergia}{positiva}=0\else
 \noindent\textbf{Energia Negativa --- Fascinar, Comandar, Dissipar e Fortalecer:} Mortos-vivos fascinados ficam encolhidos por 10 rodadas (+2 nas jogadas de ataque contra eles). Se o nível efetivo de clérigo for igual ou superior ao dobro dos DV do morto-vivo, ele é \textbf{comandado} (obedece a ordens mentais dadas como ação padrão; o total de DV comandados simultaneamente não pode exceder o nível efetivo de clérigo). O conjurador também pode gastar um uso para \textbf{dissipar expulsão} (igualando ou superando o teste de expulsão original e rolando o dano de expulsão para liberar os DV) ou para \textbf{fortalecer mortos-vivos} (por 10 rodadas, o resultado de DV máximo da tabela substitui os DV efetivos dos mortos-vivos contra expulsão, se for maior).\par
+\fi
 \endgroup
 \vspace{4pt}

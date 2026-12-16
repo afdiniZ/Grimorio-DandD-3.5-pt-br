@@ -33,21 +33,38 @@
   \par\vspace{3pt}\nopagebreak[4]%
   \noindent{\footnotesize\bfseries\color{CorDestaque}Tabela de Referência --- Dureza e Pontos de Vida de Materiais e Objetos}\par\nopagebreak[4]%
   \vspace{1.5pt}\nopagebreak[4]%
-  {\scriptsize\setlength{\tabcolsep}{4pt}%
-  \begin{tabularx}{\linewidth}{l c c | X c c}
+  {\scriptsize\setlength{\tabcolsep}{5pt}%
+  \begin{tabularx}{\linewidth}{X c c}
   \toprule
-  \rowcolor{CorFundo}\textbf{Substância} & \textbf{Dureza} & \textbf{PV / 2,5 cm} & \textbf{Objeto / Barreira Comum} & \textbf{Dureza} & \textbf{PV (CD Quebrar)} \\
+  \rowcolor{CorFundo}\textbf{Substância} & \textbf{Dureza} & \textbf{PV / 2,5 cm} \\
   \midrule
-  Papel / Tecido & 0 & 2 & Porta de madeira simples (2,5 cm) & 5 & 10 (CD 13) \\
-  \rowcolor{CorFundo}Corda & 0 & 2 & Porta de madeira boa (3,7 cm) & 5 & 15 (CD 18) \\
-  Vidro & 1 & 1 & Porta de madeira forte (5 cm) & 5 & 20 (CD 23) \\
-  \rowcolor{CorFundo}Gelo & 0 & 3 & Porta de ferro (5 cm) & 10 & 60 (CD 28) \\
-  Couro / Pele & 2 & 5 & Parede de alvenaria (30 cm) & 8 & 90 (CD 35) \\
-  \rowcolor{CorFundo}Madeira & 5 & 10 & Parede de pedra lavrada (90 cm) & 8 & 540 (CD 50) \\
-  Pedra / Alvenaria & 8 & 15 & Parede de ferro (7,5 cm) & 10 & 90 (CD 30) \\
-  \rowcolor{CorFundo}Ferro / Aço & 10 & 30 & Algemas / Corrente & 10 & 10 (CD 26) \\
-  Mitral & 15 & 30 & Escudo de madeira / aço (pesado) & 5 / 10 & 15 / 20 \\
-  \rowcolor{CorFundo}Adamante & 20 & 40 & Arma mágica (+1 de melhoria) & +2 / +1 & +10 PV / +1 \\
+  Papel / Tecido & 0 & 2 \\
+  \rowcolor{CorFundo}Corda & 0 & 2 \\
+  Vidro & 1 & 1 \\
+  \rowcolor{CorFundo}Gelo & 0 & 3 \\
+  Couro / Pele & 2 & 5 \\
+  \rowcolor{CorFundo}Madeira & 5 & 10 \\
+  Pedra / Alvenaria & 8 & 15 \\
+  \rowcolor{CorFundo}Ferro / Aço & 10 & 30 \\
+  Mitral & 15 & 30 \\
+  \rowcolor{CorFundo}Adamante & 20 & 40 \\
+  \bottomrule
+  \end{tabularx}%
+  \par\vspace{3pt}%
+  \begin{tabularx}{\linewidth}{X c c}
+  \toprule
+  \rowcolor{CorFundo}\textbf{Objeto / Barreira Comum} & \textbf{Dureza} & \textbf{PV (CD Quebrar)} \\
+  \midrule
+  Porta de madeira simples (2,5 cm) & 5 & 10 (CD 13) \\
+  \rowcolor{CorFundo}Porta de madeira boa (3,7 cm) & 5 & 15 (CD 18) \\
+  Porta de madeira forte (5 cm) & 5 & 20 (CD 23) \\
+  \rowcolor{CorFundo}Porta de ferro (5 cm) & 10 & 60 (CD 28) \\
+  Parede de alvenaria (30 cm) & 8 & 90 (CD 35) \\
+  \rowcolor{CorFundo}Parede de pedra lavrada (90 cm) & 8 & 540 (CD 50) \\
+  Parede de ferro (7,5 cm) & 10 & 90 (CD 30) \\
+  \rowcolor{CorFundo}Algemas / Corrente & 10 & 10 (CD 26) \\
+  Escudo de madeira / aço (pesado) & 5 / 10 & 15 / 20 \\
+  \rowcolor{CorFundo}Arma mágica (+1 de melhoria) & +2 / +1 & +10 PV / +1 \\
   \bottomrule
   \end{tabularx}%
   \par\vspace{1pt}\noindent\textit{Dano de energia (ácido/sônico: normal; eletricidade/fogo: metade; frio: 1/4) aplica-se antes da dureza; armas à distância causam metade do dano a objetos antes da dureza.}}%
@@ -9376,7 +9393,7 @@ O curso de ação sugerido deve ser formulado de modo a parecer razoável; orden
 }
 
 \DefinirMagia{palavra_do_caos}{%
-\begin{BlocoMagia}{Palavra do Caos}{Evocação [Caótica, Sônica]}
+\begin{BlocoMagia}{Palavra do Caos}{Evocação [Caos, Sônica]}
   \CampoMagia{Nível}{Caos 7, Clr 7}
   \CampoMagia{Componentes}{V}
   \CampoMagia{Tempo de Execução}{1 ação padrão}

@@ -1,10 +1,25 @@
+\providecommand{\grimEnergia}{ambas}
+\providecommand{\grimSemMau}{0}
+\providecommand{\grimDescProibidos}{}
 \NovoNivel{Progressão de Conjuração e Regras --- Clérigo}
 
 \begingroup\small\setlength{\parskip}{2.5pt}
 \noindent\textbf{Conjuração Divina Preparada (Sabedoria):} O clérigo tem acesso a toda a lista de magias de clérigo e prepara suas magias diárias durante 1 hora de oração em um horário fixo do dia (sem exigir descanso prévio; espaços vazios podem ser preenchidos depois em sessões mínimas de 15 minutos). Atributo mínimo: Sabedoria 10 + nível da magia. CD do teste de resistência: 10 + nível da magia + mod. Sabedoria.\par
 \noindent\textbf{Magias de Domínio (+1):} O ``+1'' em cada círculo (1\textordmasculine{} ao 9\textordmasculine{}) representa o espaço exclusivo para uma das duas magias de domínio daquele nível. Esse espaço é adicional às magias bônus por Sabedoria elevada e não pode ser usado para conjuração espontânea.\par
+\ifnum\pdfstrcmp{\grimEnergia}{positiva}=0
+\noindent\textbf{Conjuração Espontânea:} Por servir a uma divindade Boa e canalizar energia positiva, o clérigo pode ``perder'' qualquer magia preparada (exceto orações de nível 0 e magias de domínio) para conjurar espontaneamente qualquer magia de \textit{curar} de nível igual ou inferior.\par
+\else\ifnum\pdfstrcmp{\grimEnergia}{negativa}=0
+\noindent\textbf{Conjuração Espontânea:} Por servir a uma divindade Má e canalizar energia negativa, o clérigo pode ``perder'' qualquer magia preparada (exceto orações de nível 0 e magias de domínio) para conjurar espontaneamente qualquer magia de \textit{infligir} de nível igual ou inferior.\par
+\else\ifnum\grimSemMau=1
+\noindent\textbf{Conjuração Espontânea:} Um clérigo Bom (ou Neutro que canalize energia positiva) pode ``perder'' qualquer magia preparada (exceto orações de nível 0 e magias de domínio) para conjurar qualquer magia de \textit{curar} de nível igual ou inferior. Um clérigo Neutro que canalize energia negativa faz o mesmo para conjurar qualquer magia de \textit{infligir} de nível igual ou inferior (clérigos de St.\ Cuthbert não podem ser Maus).\par
+\else
 \noindent\textbf{Conjuração Espontânea:} Um clérigo Bom (ou Neutro que canalize energia positiva) pode ``perder'' qualquer magia preparada (exceto orações de nível 0 e magias de domínio) para conjurar qualquer magia de \textit{curar} de nível igual ou inferior. Um clérigo Mau (ou Neutro que canalize energia negativa) faz o mesmo para conjurar qualquer magia de \textit{infligir} de nível igual ou inferior.\par
-\noindent\textbf{Magias de Tendência:} Um clérigo não pode conjurar magias cujo descritor de tendência ([Bem], [Caos], [Mal] ou [Ordem]) seja oposto à sua própria tendência ou à de sua divindade.\par
+\fi\fi\fi
+\ifnum\pdfstrcmp{\grimDescProibidos}{}=0
+\noindent\textbf{Magias de Tendência:} Um clérigo não pode conjurar magias cujo descritor de tendência ([Bem], [Caos], [Mal] ou [Ordem]) seja oposto à sua própria tendência.\par
+\else
+\noindent\textbf{Magias de Tendência:} Magias com descritor \grimDescProibidos{} são proibidas pela tendência desta divindade e foram omitidas da lista abaixo. O clérigo também não pode conjurar magias cujo descritor de tendência ([Bem], [Caos], [Mal] ou [Ordem]) seja oposto à sua própria tendência.\par
+\fi
 \endgroup
 
 \vspace{4pt}
@@ -47,6 +62,7 @@
 \end{minipage}
 \par\vspace{6pt}
 
+\def\grimTipoConjuracao{divino_preparado}
 \input{dados/ref_magias_adicionais_concentracao}
 
 \input{dados/ref_expulsar_mortos_vivos}

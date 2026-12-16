@@ -1,4 +1,6 @@
 \providecommand{\grimMaxCirculo}{9}
+\providecommand{\grimEhMago}{0}
+\providecommand{\grimTipoConjuracao}{geral}
 \NovaEscola{Magias Adicionais por Valor de Habilidade}
 
 Para conjurar uma magia, o personagem precisa ter o valor do atributo-chave de conjuração igual ou superior a 10 + nível da magia. A CD dos testes de resistência contra suas magias é igual a 10 + nível da magia + modificador do atributo-chave. \ifnum\grimMaxCirculo>4 Magias de 0\textordmasculine{} nível nunca recebem espaços adicionais por atributo alto. \fi Quando a tabela da classe indicar ``0'' magias por dia em um círculo, o personagem só pode conjurar magias daquele círculo caso seu atributo-chave lhe conceda magias adicionais.
@@ -121,6 +123,14 @@ Clima criado por magia (como \textit{tempestade da vingança}) & CD do TR da mag
 \noindent\textbf{Identificar Magia (Int; Somente Treinado):} Ter 5 ou mais graduações em Conhecimento (Arcano) concede +2 de sinergia; usar \textit{ler magias} concede +2 de sinergia para decifrar escritas mágicas.
 
 \vspace{4pt}
+\ifnum\grimEhMago=1
+  \def\grimLinhasMagoIdentificar{%
+    15 + nível da magia & Aprender magia de grimório ou pergaminho & 8 horas / Novo nível* \\
+    15 + nível da magia & Preparar magia de grimório emprestado & Sem tempo extra / 1/dia \\
+  }%
+\else
+  \def\grimLinhasMagoIdentificar{}%
+\fi
 \noindent\begin{minipage}{\linewidth}
 \begingroup
 \footnotesize
@@ -135,8 +145,7 @@ Clima criado por magia (como \textit{tempestade da vingança}) & CD do TR da mag
 \midrule
 13 & Identificar um \textit{símbolo de proteção} usando \textit{ler magias} & Sem ação / --- \\
 15 + nível da magia & Identificar magia sendo conjurada (precisa ver/ouvir V ou G) & Sem ação / Não \\
-15 + nível da magia & Aprender magia de grimório ou pergaminho (apenas mago) & 8 horas / Novo nível* \\
-15 + nível da magia & Preparar magia de grimório emprestado (apenas mago) & Sem tempo extra / 1/dia \\
+\grimLinhasMagoIdentificar
 15 + nível da magia & Com \textit{detectar magia}, identificar a escola de uma aura (ou 15 + 1/2 NC se não for magia) & Sem ação / --- \\
 19 & Identificar um \textit{símbolo} usando \textit{ler magias} & Sem ação / --- \\
 20 + nível da magia & Identificar magia já ativa e em efeito (vendo ou detectando efeitos) & Sem ação / Não \\
@@ -149,8 +158,10 @@ Clima criado por magia (como \textit{tempestade da vingança}) & CD do TR da mag
 \bottomrule
 \end{tabularx}
 \endgroup
+\ifnum\grimEhMago=1
 \par\vspace{2pt}
 \noindent{\scriptsize *Ao falhar em aprender uma magia de pergaminho ou grimório, o mago só pode tentar novamente após adquirir pelo menos +1 graduação em Identificar Magia.}
+\fi
 \end{minipage}
 \par\vspace{5pt}
 
@@ -185,6 +196,14 @@ Clima criado por magia (como \textit{tempestade da vingança}) & CD do TR da mag
 \noindent\textbf{Testes de Resistência (TR):} Um \textbf{20 natural} é sempre sucesso automático e um \textbf{1 natural} é sempre falha automática. Ao falhar com 1 natural contra uma magia nociva, um item exposto do alvo também sofre o efeito (na ordem: escudo, armadura, elmo/chapéu mágico, item empunhado, capa, arma embainhada, braçadeiras, vestimenta, joia/anel, demais itens; itens carregados usam o TR do portador ou 2 + 1/2 NC do item, o que for maior). Qualquer criatura pode falhar voluntariamente em um TR (sem ação); criaturas inconscientes falham automaticamente contra magias inofensivas. Ao obter sucesso em um TR sem efeito visível, o alvo sente uma força hostil ou formigamento.\par
 \noindent\textbf{Resistência à Magia (RM):} Contra magias com \textit{Resistência à Magia: Sim}, o conjurador rola \textbf{1d20 + nível de conjurador}; o efeito funciona se o resultado for igual ou superior à RM do alvo (não há falha ou sucesso automático em 1 ou 20 natural). A RM não interfere nas próprias magias ou itens da criatura, e pode ser baixada voluntariamente por 1 rodada com uma \textbf{ação padrão} (sem provocar AdO).\par
 \noindent\textbf{Ataques de Toque:} Ignoram bônus de armadura, escudo e armadura natural na CA do alvo. Ao conjurar uma magia de toque corpo a corpo, o conjurador pode tocar 1 alvo como ação livre no mesmo turno (ou até 6 aliados voluntários com ação de rodada completa). Segurar a carga mantém a magia ativa até descarregar em um toque (inclusive acidental) ou conjurar outra magia.\par
-\noindent\textbf{Descanso, Preparação e Recuperação:} Conjuradores arcanos que preparam (Mago) exigem \textbf{8 horas de descanso} e \textbf{1 hora} de preparo; conjuradores divinos (Clérigo, Druida, Paladino, Ranger, Algoz) meditam ou oram por \textbf{1 hora} no horário fixo diário sem necessidade de sono prévio. É possível deixar espaços vagos para prepará-los mais tarde no mesmo dia (mínimo de \textbf{15 minutos} por sessão). Conjuradores espontâneos (Feiticeiro, Bardo, Assassino) exigem \textbf{8 horas de descanso} e \textbf{15 minutos} de concentração. Espaços gastos nas \textbf{últimas 8 horas} antes do preparo ou recuperação continuam contando contra o limite diário seguinte.\par
+\ifnum\pdfstrcmp{\grimTipoConjuracao}{arcano_preparado}=0
+\noindent\textbf{Descanso e Preparação:} Exige \textbf{8 horas de descanso} (cada interrupção acrescenta 1 hora de descanso) e \textbf{1 hora} de estudo do grimório para preparar todas as magias do dia (ou fração proporcional, mínimo de 15 minutos, para parte dos espaços). É possível deixar espaços vagos para preenchê-los mais tarde no mesmo dia (mínimo de \textbf{15 minutos} por sessão). Espaços gastos nas \textbf{últimas 8 horas} antes do preparo continuam contando contra o limite diário seguinte.\par
+\else\ifnum\pdfstrcmp{\grimTipoConjuracao}{divino_preparado}=0
+\noindent\textbf{Preparação e Oração/Meditação:} Exige \textbf{1 hora} diária de oração ou meditação no horário fixo do dia, sem necessidade de sono prévio. É possível deixar espaços vagos para prepará-los mais tarde no mesmo dia (mínimo de \textbf{15 minutos} por sessão). Espaços gastos nas \textbf{últimas 8 horas} antes do preparo continuam contando contra o limite diário seguinte.\par
+\else\ifnum\pdfstrcmp{\grimTipoConjuracao}{arcano_espontaneo}=0
+\noindent\textbf{Descanso e Recuperação:} Exige \textbf{8 horas de descanso} e \textbf{15 minutos} de concentração diária para recuperar os espaços gastos (sem necessidade de preparação prévia). Espaços gastos nas \textbf{últimas 8 horas} antes da recuperação continuam contando contra o limite diário seguinte.\par
+\else
+\noindent\textbf{Descanso, Preparação e Recuperação:} Conjuradores arcanos que preparam exigem \textbf{8 horas de descanso} e \textbf{1 hora} de preparo; conjuradores divinos meditam ou oram por \textbf{1 hora} no horário fixo diário sem necessidade de sono prévio; conjuradores espontâneos exigem \textbf{8 horas de descanso} e \textbf{15 minutos} de concentração. Espaços gastos nas \textbf{últimas 8 horas} antes do preparo ou recuperação continuam contando contra o limite diário seguinte.\par
+\fi\fi\fi
 \endgroup
 \vspace{4pt}
