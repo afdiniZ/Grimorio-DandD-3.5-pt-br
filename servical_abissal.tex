@@ -20,6 +20,7 @@
 \usepackage{needspace}
 \usepackage{fancyhdr}
 \usepackage{microtype}
+\usepackage{multicol}
 
 \definecolor{CorTitulo}{HTML}{871517}
 \definecolor{CorDestaque}{HTML}{5C0E10}
@@ -69,7 +70,9 @@
 \fancyhf{}
 \fancyhead[L]{\footnotesize\itshape\color{CorDestaque}Serviçal Abissal --- Algoz}
 \fancyhead[R]{\footnotesize\itshape\color{CorDestaque}\rightmark}
+\fancyfoot[L]{\scriptsize\hyperlink{sumario-doc}{$\leftarrow$ Sumário}}
 \fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\scriptsize\hyperlink{indice-doc}{Índice $\rightarrow$}}
 \renewcommand{\headrulewidth}{0.5pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{CorLinha}\leaders\hrule height \headrulewidth\hfill}}
 \renewcommand{\footrulewidth}{0pt}
@@ -132,6 +135,7 @@
     \par\vspace{5pt}%
     \needspace{9\baselineskip}%
   \fi
+  \ifx\grim@curmonlabel\@empty\else\phantomsection\expandafter\label\expandafter{\grim@curmonlabel}\gdef\grim@curmonlabel{}\fi%
   \noindent\colorbox{CorFundo}{%
     \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
       {\small\bfseries\color{CorTitulo}#1}\hfill{\footnotesize\itshape\color{CorDestaque}#2}%
@@ -152,10 +156,17 @@
 \newcommand{\DefinirMonstro}[2]{%
   \expandafter\long\expandafter\def\csname grim@monstro@#1\endcsname{#2}%
 }
+\newcommand{\grim@curmonlabel}{}
 \newcommand{\ImprimirMonstro}[1]{%
   \@ifundefined{grim@monstro@#1}{%
     \textbf{[Monstro não encontrado: #1]}%
   }{%
+    \@ifundefined{grim@monocc@#1}{%
+      \expandafter\gdef\csname grim@monocc@#1\endcsname{1}%
+    }{%
+      \expandafter\xdef\csname grim@monocc@#1\endcsname{\the\numexpr\csname grim@monocc@#1\endcsname+1\relax}%
+    }%
+    \xdef\grim@curmonlabel{mon:#1:\csname grim@monocc@#1\endcsname}%
     \@nameuse{grim@monstro@#1}%
   }%
 }
@@ -204,7 +215,7 @@ Um algoz pode ter apenas um serviçal abissal por vez. Se o serviçal do algoz m
 \renewcommand{\arraystretch}{1.25}
 \renewcommand{\tabularxcolumn}[1]{m{#1}}
 \rowcolors{2}{CorFundo}{white}
-\noindent\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}m{2.2cm} >{\centering\arraybackslash}m{1.6cm} >{\centering\arraybackslash}m{1.8cm} >{\centering\arraybackslash}m{1.2cm} >{\centering\arraybackslash}m{1.0cm} >{\raggedright\arraybackslash}X@{}}
+\noindent\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}m{2.2cm} >{\centering\arraybackslash}m{1.6cm} >{\centering\arraybackslash}m{1.8cm} >{\centering\arraybackslash}m{1.2cm} >{\centering\arraybackslash}m{1.0cm} >{\raggedright\arraybackslash}X}
 \toprule
 \rowcolor{CorTitulo}\textbf{\color{white}Nível de Personagem} & \textbf{\color{white}DV Adicional} & \textbf{\color{white}Armadura Natural} & \textbf{\color{white}Força} & \textbf{\color{white}Int.} & \textbf{\color{white}Especial} \\
 \midrule
@@ -242,7 +253,9 @@ Um algoz pode ter apenas um serviçal abissal por vez. Se o serviçal do algoz m
 
 \noindent\textbf{Resistência à Magia (Ext):} Se o nível de personagem do algoz for 19\textordmasculine{} ou superior, o serviçal adquire resistência à magia igual ao nível de personagem do algoz + 5. Para afetar o serviçal com uma magia, outro conjurador precisa obter um resultado em um teste de nível de conjurador (1d20 + nível de conjurador) igual ou superior à resistência à magia do serviçal.
 
-\vspace{8pt}
+\input{dados/ref_combate_montado}
+
+\Subsecao{Fichas de Serviçais Abissais}
 \ImprimirMonstro{algoz_cavalo_leve_abissal}
 \ImprimirMonstro{algoz_cavalo_pesado_abissal}
 \ImprimirMonstro{fam_corvo_abissal}
@@ -252,9 +265,9 @@ Um algoz pode ter apenas um serviçal abissal por vez. Se o serviçal do algoz m
 \ImprimirMonstro{algoz_rato_atroz_abissal}
 \ImprimirMonstro{fam_sapo_abissal}
 
-\SecaoPrincipal{Montarias Abissais (Livro do Mestre)}
+\SecaoPrincipal{Montarias Abissais Adicionais}
 
-As tabelas de Montarias Incomuns do \textit{Livro do Mestre} listam duas montarias abissais adicionais adequadas para cavaleiros malignos (como algozes), com suas capacidades de carga abaixo:
+As duas montarias abissais adicionais abaixo são adequadas para cavaleiros malignos (como algozes), com suas respectivas capacidades de carga:
 
 \vspace{4pt}
 \noindent\begin{minipage}{\linewidth}
@@ -264,7 +277,7 @@ As tabelas de Montarias Incomuns do \textit{Livro do Mestre} listam duas montari
 \renewcommand{\arraystretch}{1.2}
 \renewcommand{\tabularxcolumn}[1]{m{#1}}
 \rowcolors{2}{CorFundo}{white}
-\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X >{\centering\arraybackslash}m{2.8cm} >{\centering\arraybackslash}m{1.4cm} >{\centering\arraybackslash}m{1.8cm} >{\centering\arraybackslash}m{2.2cm}@{}}
+\noindent\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}m{2.8cm} >{\centering\arraybackslash}m{1.4cm} >{\centering\arraybackslash}m{1.8cm} >{\centering\arraybackslash}m{2.2cm}}
 \toprule
 \rowcolor{CorTitulo}\textbf{\color{white}Montaria} & \textbf{\color{white}Cavaleiro} & \textbf{\color{white}For} & \textbf{\color{white}Voo} & \textbf{\color{white}Carga} \\
 \midrule
@@ -288,5 +301,8 @@ Cachorro de Montaria Abissal & Pequeno & 15 & Não & 150 kg \\
 \vspace{6pt}
 \ImprimirMonstro{modelo_esqueleto}
 \ImprimirMonstro{modelo_zumbi}
+
+
+\input{dados/indices/idx_servical_abissal}
 
 \end{document}

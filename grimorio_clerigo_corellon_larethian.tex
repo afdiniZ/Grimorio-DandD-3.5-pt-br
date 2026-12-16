@@ -22,6 +22,7 @@
 \usepackage{titlesec}
 \usepackage{microtype}
 \usepackage{graphicx}
+\usepackage{multicol}
 
 \definecolor{CorTitulo}{HTML}{871517}
 \definecolor{CorDestaque}{HTML}{5C0E10}
@@ -77,7 +78,9 @@
 \fancyhf{}
 \fancyhead[L]{\footnotesize\itshape\color{CorDestaque}\leftmark}
 \fancyhead[R]{\footnotesize\itshape\color{CorDestaque}\rightmark}
+\fancyfoot[L]{\scriptsize\hyperlink{sumario-doc}{$\leftarrow$ Sumário}}
 \fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\scriptsize\hyperlink{indice-doc}{Índice $\rightarrow$}}
 \renewcommand{\headrulewidth}{0.5pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{CorLinha}\leaders\hrule height \headrulewidth\hfill}}
 \renewcommand{\footrulewidth}{0pt}
@@ -104,6 +107,7 @@
   \markboth{#1}{Sumário}%
   \phantomsection
   \bookmark[level=0, dest=\@currentHref]{#1}%
+  \hypertarget{sumario-doc}{}%
   \vspace*{-6pt}%
   \noindent{\Huge\bfseries\color{CorTitulo}#1}\par
   \vspace{4pt}%
@@ -209,6 +213,7 @@
     \par\vspace{6pt}%
     \needspace{6\baselineskip}%
   \fi
+  \ifx\grim@curmaglabel\@empty\else\phantomsection\expandafter\label\expandafter{\grim@curmaglabel}\gdef\grim@curmaglabel{}\fi%
   \noindent{\normalsize\bfseries\color{CorTitulo}#1}\par
   \nopagebreak[4]%
   \noindent{\small\itshape\color{CorDestaque}#2}\par
@@ -244,10 +249,17 @@
 \newcommand{\DefinirMagia}[2]{%
   \expandafter\long\expandafter\def\csname grim@magia@#1\endcsname{#2}%
 }
+\newcommand{\grim@curmaglabel}{}
 \newcommand{\ImprimirMagia}[1]{%
   \@ifundefined{grim@magia@#1}{%
     \textbf{[Magia não encontrada: #1]}%
   }{%
+    \@ifundefined{grim@mocc@#1}{%
+      \expandafter\gdef\csname grim@mocc@#1\endcsname{1}%
+    }{%
+      \expandafter\xdef\csname grim@mocc@#1\endcsname{\the\numexpr\csname grim@mocc@#1\endcsname+1\relax}%
+    }%
+    \xdef\grim@curmaglabel{mag:#1:\csname grim@mocc@#1\endcsname}%
     \@nameuse{grim@magia@#1}%
   }%
 }
@@ -324,6 +336,8 @@
 
 \NovoCapituloClasse{Clérigo --- Corellon Larethian}
 
+\input{dados/intro_clerigo}
+
 \NovoNivel{Domínios de Corellon Larethian}
 \DescricaoDeus{imagens/deuses/corellon-larethian.png}{Bem, Caos, Guerra, Proteção}{Corellon Larethian (cór-e-lon la-ré-ti-an), o deus dos elfos, é Caótico e Bom. Ele é conhecido como o Criador dos Elfos, o Protetor, o Protetor e Preservador da Vida e Soberano de Todos os Elfos. Ele é o criador e protetor da raça élfica e governa as coisas que os elfos mais estimam, como a magia, a música, as artes, os ofícios, a poesia e a guerra. É venerado pelos elfos, meio-elfos e bardos. Os domínios associados a Corellon são Caos, Bem, Proteção e Guerra. Sua arma predileta é a espada longa. Gruumsh é seu arquiinimigo e, devido à perícia de combate de Corellon, Gruumsh é chamado de ``Caolho''.}
 \ImprimirDominio{dominio_do_bem}
@@ -332,5 +346,8 @@
 \ImprimirDominio{dominio_da_protecao}
 
 \input{capitulos/clerigo_magias_0_9}
+
+
+\input{dados/indices/idx_grimorio_clerigo_corellon_larethian}
 
 \end{document}

@@ -1,0 +1,35 @@
+\Subsecao{Manobrabilidade Aérea}
+
+Criaturas voadoras obedecem às regras de movimento tridimensional abaixo conforme a categoria de manobrabilidade indicada no campo \textit{Deslocamento} de sua ficha.
+
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\rowcolors{2}{CorFundo}{white}
+\noindent\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}m{1.9cm} >{\centering\arraybackslash}m{2.1cm} >{\centering\arraybackslash}m{2.2cm} >{\centering\arraybackslash}m{2.1cm} >{\centering\arraybackslash}m{2.1cm}}
+\toprule
+\rowcolor{CorTitulo}\textbf{\color{white}Manobra} & \textbf{\color{white}Perfeita} & \textbf{\color{white}Boa} & \textbf{\color{white}Média} & \textbf{\color{white}Ruim} & \textbf{\color{white}Desajeitada} \\
+\midrule
+Velocidade mínima frontal & Nenhuma & Nenhuma & Metade & Metade & Metade \\
+Pairar no ar & Sim & Sim & Não & Não & Não \\
+Voar para trás & Sim & Sim & Não & Não & Não \\
+Inverter direção & Livre & $-1,5$ m & Não & Não & Não \\
+Curva em movimento & Qualquer & 90\textdegree{}/1,5 m & 45\textdegree{}/1,5 m & 45\textdegree{}/1,5 m & 45\textdegree{}/3 m \\
+Girar no lugar & Qualquer & +90\textdegree{}/$-1,5$ m & +45\textdegree{}/$-1,5$ m & Não & Não \\
+Curva máxima por quadrado & Qualquer & Qualquer & 90\textdegree{} & 45\textdegree{} & 45\textdegree{} \\
+Ângulo de subida & Qualquer & Qualquer & 60\textdegree{} & 45\textdegree{} & 45\textdegree{} \\
+Velocidade de subida & Normal & Metade & Metade & Metade & Metade \\
+Ângulo de descida & Qualquer & Qualquer & Qualquer & 45\textdegree{} & 45\textdegree{} \\
+Velocidade de descida & Dobro & Dobro & Dobro & Dobro & Dobro \\
+Voo nivelado (descida $\rightarrow$ subida) & 0 m & 0 m & 1,5 m & 3 m & 6 m \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\par\vspace{2pt}
+\noindent{\scriptsize \textbf{Perda de Sustentação (Estol):} Se uma criatura não mantiver a velocidade mínima frontal, precisa pousar ao final do deslocamento; se estiver alta demais, cai 45 m na primeira rodada. Se não atingir o solo, gasta o turno seguinte tentando se recuperar com Reflexos CD 20; em caso de falha, cai mais 90 m e tenta novamente no turno seguinte. Qualquer criatura voadora pode iniciar uma descida após subir sem precisar de voo nivelado intermediário.}
+\end{minipage}
+\par\vspace{6pt}

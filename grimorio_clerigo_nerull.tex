@@ -22,6 +22,7 @@
 \usepackage{titlesec}
 \usepackage{microtype}
 \usepackage{graphicx}
+\usepackage{multicol}
 
 \definecolor{CorTitulo}{HTML}{871517}
 \definecolor{CorDestaque}{HTML}{5C0E10}
@@ -77,7 +78,9 @@
 \fancyhf{}
 \fancyhead[L]{\footnotesize\itshape\color{CorDestaque}\leftmark}
 \fancyhead[R]{\footnotesize\itshape\color{CorDestaque}\rightmark}
+\fancyfoot[L]{\scriptsize\hyperlink{sumario-doc}{$\leftarrow$ Sumário}}
 \fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\scriptsize\hyperlink{indice-doc}{Índice $\rightarrow$}}
 \renewcommand{\headrulewidth}{0.5pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{CorLinha}\leaders\hrule height \headrulewidth\hfill}}
 \renewcommand{\footrulewidth}{0pt}
@@ -104,6 +107,7 @@
   \markboth{#1}{Sumário}%
   \phantomsection
   \bookmark[level=0, dest=\@currentHref]{#1}%
+  \hypertarget{sumario-doc}{}%
   \vspace*{-6pt}%
   \noindent{\Huge\bfseries\color{CorTitulo}#1}\par
   \vspace{4pt}%
@@ -209,6 +213,7 @@
     \par\vspace{6pt}%
     \needspace{6\baselineskip}%
   \fi
+  \ifx\grim@curmaglabel\@empty\else\phantomsection\expandafter\label\expandafter{\grim@curmaglabel}\gdef\grim@curmaglabel{}\fi%
   \noindent{\normalsize\bfseries\color{CorTitulo}#1}\par
   \nopagebreak[4]%
   \noindent{\small\itshape\color{CorDestaque}#2}\par
@@ -244,10 +249,17 @@
 \newcommand{\DefinirMagia}[2]{%
   \expandafter\long\expandafter\def\csname grim@magia@#1\endcsname{#2}%
 }
+\newcommand{\grim@curmaglabel}{}
 \newcommand{\ImprimirMagia}[1]{%
   \@ifundefined{grim@magia@#1}{%
     \textbf{[Magia não encontrada: #1]}%
   }{%
+    \@ifundefined{grim@mocc@#1}{%
+      \expandafter\gdef\csname grim@mocc@#1\endcsname{1}%
+    }{%
+      \expandafter\xdef\csname grim@mocc@#1\endcsname{\the\numexpr\csname grim@mocc@#1\endcsname+1\relax}%
+    }%
+    \xdef\grim@curmaglabel{mag:#1:\csname grim@mocc@#1\endcsname}%
     \@nameuse{grim@magia@#1}%
   }%
 }
@@ -324,6 +336,8 @@
 
 \NovoCapituloClasse{Clérigo --- Nerull}
 
+\input{dados/intro_clerigo}
+
 \NovoNivel{Domínios de Nerull}
 \DescricaoDeus{imagens/deuses/nerull.png}{Enganação, Mal, Morte}{Nerull (nê-rul), o deus da morte, é Neutro e Mau. Ele é conhecido como O Ceifador, O Inimigo de Todo o Bem, Aquele que Odeia a Vida, O Portador da Escuridão, Rei de Toda a Escuridão e O Ceifador da Carne. Nerull é o patrono daqueles que buscam o mal supremo para seu próprio prazer ou interesse. Os domínios associados a ele são Morte, Mal e Enganação. Seus adoradores, que incluem necromantes e ladinos malignos, o retratam como uma figura quase esquelética, vestindo uma túnica e portando sua arma predileta, uma foice longa.}
 \ImprimirDominio{dominio_da_enganacao}
@@ -331,5 +345,8 @@
 \ImprimirDominio{dominio_da_morte}
 
 \input{capitulos/clerigo_magias_0_9}
+
+
+\input{dados/indices/idx_grimorio_clerigo_nerull}
 
 \end{document}

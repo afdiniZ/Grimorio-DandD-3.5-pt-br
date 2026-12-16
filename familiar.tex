@@ -20,6 +20,7 @@
 \usepackage{needspace}
 \usepackage{fancyhdr}
 \usepackage{microtype}
+\usepackage{multicol}
 
 \definecolor{CorTitulo}{HTML}{871517}
 \definecolor{CorDestaque}{HTML}{5C0E10}
@@ -69,7 +70,9 @@
 \fancyhf{}
 \fancyhead[L]{\footnotesize\itshape\color{CorDestaque}Familiar --- Feiticeiro e Mago}
 \fancyhead[R]{\footnotesize\itshape\color{CorDestaque}\rightmark}
+\fancyfoot[L]{\scriptsize\hyperlink{sumario-doc}{$\leftarrow$ Sumário}}
 \fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\scriptsize\hyperlink{indice-doc}{Índice $\rightarrow$}}
 \renewcommand{\headrulewidth}{0.5pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{CorLinha}\leaders\hrule height \headrulewidth\hfill}}
 \renewcommand{\footrulewidth}{0pt}
@@ -150,6 +153,7 @@
     \par\vspace{5pt}%
     \needspace{9\baselineskip}%
   \fi
+  \ifx\grim@curmonlabel\@empty\else\phantomsection\expandafter\label\expandafter{\grim@curmonlabel}\gdef\grim@curmonlabel{}\fi%
   \noindent\colorbox{CorFundo}{%
     \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
       {\small\bfseries\color{CorTitulo}#1}\hfill{\footnotesize\itshape\color{CorDestaque}#2}%
@@ -170,10 +174,17 @@
 \newcommand{\DefinirMonstro}[2]{%
   \expandafter\long\expandafter\def\csname grim@monstro@#1\endcsname{#2}%
 }
+\newcommand{\grim@curmonlabel}{}
 \newcommand{\ImprimirMonstro}[1]{%
   \@ifundefined{grim@monstro@#1}{%
     \textbf{[Monstro não encontrado: #1]}%
   }{%
+    \@ifundefined{grim@monocc@#1}{%
+      \expandafter\gdef\csname grim@monocc@#1\endcsname{1}%
+    }{%
+      \expandafter\xdef\csname grim@monocc@#1\endcsname{\the\numexpr\csname grim@monocc@#1\endcsname+1\relax}%
+    }%
+    \xdef\grim@curmonlabel{mon:#1:\csname grim@monocc@#1\endcsname}%
     \@nameuse{grim@monstro@#1}%
   }%
 }
@@ -233,7 +244,7 @@ Os níveis de classes diferentes que concedam familiares (como feiticeiro e mago
 \small
 \renewcommand{\arraystretch}{1.2}
 \rowcolors{2}{CorFundo}{white}
-\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X@{}}
+\noindent\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X}
 \toprule
 \rowcolor{CorTitulo}\textbf{\color{white}Familiar} & \textbf{\color{white}Especial (para o mestre do familiar)} \\
 \midrule
@@ -280,7 +291,7 @@ Todos os familiares possuem habilidades especiais (ou concedem habilidades aos s
 \renewcommand{\arraystretch}{1.25}
 \renewcommand{\tabularxcolumn}[1]{m{#1}}
 \rowcolors{2}{CorFundo}{white}
-\noindent\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}m{2.5cm} >{\centering\arraybackslash}m{1.9cm} >{\centering\arraybackslash}m{1.1cm} >{\raggedright\arraybackslash}X@{}}
+\noindent\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}m{2.5cm} >{\centering\arraybackslash}m{1.9cm} >{\centering\arraybackslash}m{1.1cm} >{\raggedright\arraybackslash}X}
 \toprule
 \rowcolor{CorTitulo}\textbf{\color{white}Nível de Classe do Mestre} & \textbf{\color{white}Armadura Natural} & \textbf{\color{white}Int} & \textbf{\color{white}Especial} \\
 \midrule
@@ -322,8 +333,9 @@ Todos os familiares possuem habilidades especiais (ou concedem habilidades aos s
 
 \noindent\textbf{Vidência no Familiar (SM):} Se o mestre for de 13\textordmasculine{} nível ou superior, pode observar o familiar à distância (como se conjurasse a magia \textit{vidência}) uma vez por dia.
 
-\vspace{10pt}
+\input{dados/ref_manobrabilidade_aerea}
 
+\Subsecao{Fichas de Familiares Padrão}
 \ImprimirMonstro{arminho}
 \ImprimirMonstro{coruja}
 \ImprimirMonstro{corvo}
@@ -354,7 +366,7 @@ Poucos investimentos rendem maiores riquezas do que o tempo e o ouro gastos para
 \renewcommand{\arraystretch}{1.2}
 \renewcommand{\tabularxcolumn}[1]{m{#1}}
 \rowcolors{2}{CorFundo}{white}
-\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X >{\centering\arraybackslash}m{4.2cm} >{\centering\arraybackslash}m{4.4cm}@{}}
+\noindent\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}m{4.2cm} >{\centering\arraybackslash}m{4.4cm}}
 \toprule
 \rowcolor{CorTitulo}\textbf{\color{white}Familiar} & \textbf{\color{white}Tendência} & \textbf{\color{white}Nível de Conjurador Arcano} \\
 \midrule
@@ -383,7 +395,7 @@ A lista na tabela acima apresenta apenas alguns familiares aprimorados possívei
 \renewcommand{\arraystretch}{1.2}
 \renewcommand{\tabularxcolumn}[1]{m{#1}}
 \rowcolors{2}{CorFundo}{white}
-\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X >{\centering\arraybackslash}m{4.2cm} >{\centering\arraybackslash}m{4.4cm}@{}}
+\noindent\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}m{4.2cm} >{\centering\arraybackslash}m{4.4cm}}
 \toprule
 \rowcolor{CorTitulo}\textbf{\color{white}Familiar} & \textbf{\color{white}Tipo/Subtipo} & \textbf{\color{white}Nível de Conjurador Arcano} \\
 \midrule
@@ -444,5 +456,8 @@ Mephit do Gelo & Frio & 7\textordmasculine{} \\
 \ImprimirMonstro{mephit_gelo}
 \ImprimirMonstro{pseudodragao}
 \ImprimirMonstro{quasit}
+
+
+\input{dados/indices/idx_familiar}
 
 \end{document}

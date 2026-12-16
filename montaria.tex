@@ -20,6 +20,7 @@
 \usepackage{needspace}
 \usepackage{fancyhdr}
 \usepackage{microtype}
+\usepackage{multicol}
 
 \definecolor{CorTitulo}{HTML}{871517}
 \definecolor{CorDestaque}{HTML}{5C0E10}
@@ -69,7 +70,9 @@
 \fancyhf{}
 \fancyhead[L]{\footnotesize\itshape\color{CorDestaque}Montaria Especial --- Paladino}
 \fancyhead[R]{\footnotesize\itshape\color{CorDestaque}\rightmark}
+\fancyfoot[L]{\scriptsize\hyperlink{sumario-doc}{$\leftarrow$ Sumário}}
 \fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\scriptsize\hyperlink{indice-doc}{Índice $\rightarrow$}}
 \renewcommand{\headrulewidth}{0.5pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{CorLinha}\leaders\hrule height \headrulewidth\hfill}}
 \renewcommand{\footrulewidth}{0pt}
@@ -150,6 +153,7 @@
     \par\vspace{5pt}%
     \needspace{9\baselineskip}%
   \fi
+  \ifx\grim@curmonlabel\@empty\else\phantomsection\expandafter\label\expandafter{\grim@curmonlabel}\gdef\grim@curmonlabel{}\fi%
   \noindent\colorbox{CorFundo}{%
     \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
       {\small\bfseries\color{CorTitulo}#1}\hfill{\footnotesize\itshape\color{CorDestaque}#2}%
@@ -170,10 +174,17 @@
 \newcommand{\DefinirMonstro}[2]{%
   \expandafter\long\expandafter\def\csname grim@monstro@#1\endcsname{#2}%
 }
+\newcommand{\grim@curmonlabel}{}
 \newcommand{\ImprimirMonstro}[1]{%
   \@ifundefined{grim@monstro@#1}{%
     \textbf{[Monstro não encontrado: #1]}%
   }{%
+    \@ifundefined{grim@monocc@#1}{%
+      \expandafter\gdef\csname grim@monocc@#1\endcsname{1}%
+    }{%
+      \expandafter\xdef\csname grim@monocc@#1\endcsname{\the\numexpr\csname grim@monocc@#1\endcsname+1\relax}%
+    }%
+    \xdef\grim@curmonlabel{mon:#1:\csname grim@monocc@#1\endcsname}%
     \@nameuse{grim@monstro@#1}%
   }%
 }
@@ -229,7 +240,7 @@ A montaria do paladino é superior a uma montaria normal de sua espécie e possu
 \renewcommand{\arraystretch}{1.25}
 \renewcommand{\tabularxcolumn}[1]{m{#1}}
 \rowcolors{2}{CorFundo}{white}
-\noindent\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}m{1.7cm} >{\centering\arraybackslash}m{1.6cm} >{\centering\arraybackslash}m{1.8cm} >{\centering\arraybackslash}m{1.2cm} >{\centering\arraybackslash}m{1.0cm} >{\raggedright\arraybackslash}X@{}}
+\noindent\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}m{1.7cm} >{\centering\arraybackslash}m{1.6cm} >{\centering\arraybackslash}m{1.8cm} >{\centering\arraybackslash}m{1.2cm} >{\centering\arraybackslash}m{1.0cm} >{\raggedright\arraybackslash}X}
 \toprule
 \rowcolor{CorTitulo}\textbf{\color{white}Nível do Paladino} & \textbf{\color{white}DV Adicional} & \textbf{\color{white}Armadura Natural} & \textbf{\color{white}Força} & \textbf{\color{white}Int.} & \textbf{\color{white}Especial} \\
 \midrule
@@ -267,6 +278,10 @@ A montaria do paladino é superior a uma montaria normal de sua espécie e possu
 
 \noindent\textbf{Resistência à Magia (Ext):} A resistência à magia da montaria equivale ao nível de paladino de seu mestre + 5. Para afetar a montaria com uma magia, um conjurador precisa obter um resultado em um teste de nível de conjurador (1d20 + nível de conjurador) igual ou superior à resistência à magia da montaria.
 
+\input{dados/ref_combate_montado}
+
+\input{dados/ref_manobrabilidade_aerea}
+
 \Subsecao{Paladino Médio}
 \ImprimirMonstro{cavalo_de_guerra_pesado}
 
@@ -298,7 +313,7 @@ As expressões na coluna da esquerda da tabela referem-se ao nível atual do pal
 \renewcommand{\arraystretch}{1.2}
 \renewcommand{\tabularxcolumn}[1]{m{#1}}
 \rowcolors{2}{CorFundo}{white}
-\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X >{\centering\arraybackslash}m{2.0cm} >{\centering\arraybackslash}m{2.4cm} >{\centering\arraybackslash}m{1.8cm} >{\centering\arraybackslash}m{1.5cm}@{}}
+\noindent\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}m{2.0cm} >{\centering\arraybackslash}m{2.4cm} >{\centering\arraybackslash}m{1.8cm} >{\centering\arraybackslash}m{1.5cm}}
 \toprule
 \rowcolor{CorTitulo}\textbf{\color{white}Nível do Paladino por Disponibilidade da Montaria} & \textbf{\color{white}DV Adicional} & \textbf{\color{white}Armadura Natural} & \textbf{\color{white}Força} & \textbf{\color{white}Int.} \\
 \midrule
@@ -326,7 +341,7 @@ Nível +10 ou superior & +8 & +10 & +4 & 9 \\
 \renewcommand{\arraystretch}{1.15}
 \renewcommand{\tabularxcolumn}[1]{m{#1}}
 \rowcolors{2}{CorFundo}{white}
-\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X >{\centering\arraybackslash}m{1.4cm} >{\centering\arraybackslash}m{3.4cm} >{\centering\arraybackslash}m{3.2cm}@{}}
+\noindent\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}m{1.4cm} >{\centering\arraybackslash}m{3.4cm} >{\centering\arraybackslash}m{3.2cm}}
 \toprule
 \rowcolor{CorTitulo}\textbf{\color{white}Montaria (Cavaleiro Médio)} & \textbf{\color{white}For} & \textbf{\color{white}Voo} & \textbf{\color{white}Carga} \\
 \midrule
@@ -363,7 +378,7 @@ Grifo & 18 & 24 m (média) & 100 kg \\
 \renewcommand{\arraystretch}{1.15}
 \renewcommand{\tabularxcolumn}[1]{m{#1}}
 \rowcolors{2}{CorFundo}{white}
-\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X >{\centering\arraybackslash}m{1.4cm} >{\centering\arraybackslash}m{3.4cm} >{\centering\arraybackslash}m{3.2cm}@{}}
+\noindent\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}m{1.4cm} >{\centering\arraybackslash}m{3.4cm} >{\centering\arraybackslash}m{3.2cm}}
 \toprule
 \rowcolor{CorTitulo}\textbf{\color{white}Montaria (Cavaleiro Pequeno)} & \textbf{\color{white}For} & \textbf{\color{white}Voo} & \textbf{\color{white}Carga} \\
 \midrule
@@ -432,5 +447,8 @@ Lagarto Monitor & 17 & Não & 195 kg \\
 \Subsubsecao{Paladino Médio}
 \ImprimirMonstro{grifo}
 \ImprimirMonstro{leao_atroz}
+
+
+\input{dados/indices/idx_montaria}
 
 \end{document}

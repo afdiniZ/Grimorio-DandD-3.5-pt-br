@@ -1,0 +1,497 @@
+\documentclass[10pt,a4paper,oneside]{report}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \usepackage{textcomp}
+\else
+  \usepackage{fontspec}
+\fi
+
+\usepackage[brazilian]{babel}
+\usepackage[a4paper, left=1.9cm, right=1.9cm, top=2.1cm, bottom=2.1cm, headheight=20pt]{geometry}
+\usepackage[table,dvipsnames]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{multicol}
+
+\definecolor{CorTitulo}{HTML}{871517}
+\definecolor{CorDestaque}{HTML}{5C0E10}
+\definecolor{CorFundo}{HTML}{F7F3EC}
+\definecolor{CorLinha}{HTML}{D4C4AE}
+\definecolor{CorTexto}{HTML}{1E1B18}
+
+\usepackage[
+  unicode,
+  plainpages=false,
+  pageanchor=false,
+  pdfpagelabels=true,
+  colorlinks=true,
+  linktoc=all,
+  linkcolor=CorDestaque,
+  urlcolor=CorDestaque,
+  citecolor=CorDestaque,
+  bookmarks=true,
+  bookmarksnumbered=false,
+  bookmarksopen=true,
+  bookmarksopenlevel=2,
+  pdftitle={Liderança --- Parceiros Especiais (D\&D 3.5)},
+  pdfauthor={D\&D 3.5}
+]{hyperref}
+\usepackage{bookmark}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+\makeatletter
+\renewcommand*\l@section[2]{%
+  \addvspace{5pt}%
+  \begingroup
+    \bfseries\color{CorTitulo}%
+    \@dottedtocline{1}{0pt}{1.5em}{#1}{#2}%
+  \endgroup
+}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.6em}{2.0em}}
+\renewcommand*\l@subsubsection{\@dottedtocline{3}{3.0em}{2.2em}}
+\makeatother
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\color{CorTexto}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape\color{CorDestaque}Liderança --- Parceiros Especiais}
+\fancyhead[R]{\footnotesize\itshape\color{CorDestaque}\rightmark}
+\fancyfoot[L]{\scriptsize\hyperlink{sumario-doc}{$\leftarrow$ Sumário}}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\scriptsize\hyperlink{indice-doc}{Índice $\rightarrow$}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{CorLinha}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+\makeatletter
+\newif\ifdoc@firstsec
+\doc@firstsectrue
+\newif\ifdoc@afterhdr
+
+\newcommand{\SecaoPrincipal}[1]{%
+  \ifdoc@firstsec
+    \doc@firstsecfalse
+  \else
+    \clearpage
+  \fi
+  \stepcounter{section}%
+  \setcounter{subsection}{0}%
+  \setcounter{subsubsection}{0}%
+  \phantomsection
+  \addcontentsline{dtoc}{section}{#1}%
+  \bookmark[level=0, dest=\@currentHref]{#1}%
+  \markright{#1}%
+  \noindent{\Large\bfseries\color{CorTitulo}#1}\par
+  \nopagebreak[4]%
+  \vspace{2pt}%
+  {\color{CorTitulo}\hrule height 1.2pt}\par
+  \nopagebreak[4]%
+  \vspace{8pt}\nopagebreak[4]%
+}
+
+\newcommand{\Subsecao}[1]{%
+  \par\vspace{10pt}%
+  \Needspace{14\baselineskip}%
+  \stepcounter{subsection}%
+  \setcounter{subsubsection}{0}%
+  \phantomsection
+  \addcontentsline{dtoc}{subsection}{#1}%
+  \bookmark[level=1, dest=\@currentHref]{#1}%
+  \noindent{\large\bfseries\color{CorDestaque}#1}\par
+  \nopagebreak[4]%
+  \vspace{1.5pt}%
+  {\color{CorLinha}\hrule height 0.7pt}\par
+  \nopagebreak[4]%
+  \vspace{5pt}\nopagebreak[4]%
+  \doc@afterhdrtrue
+}
+
+\newenvironment{BlocoMonstro}[2]{%
+  \ifdoc@afterhdr
+    \doc@afterhdrfalse
+    \nopagebreak[4]%
+  \else
+    \par\vspace{5pt}%
+    \needspace{9\baselineskip}%
+  \fi
+  \ifx\grim@curmonlabel\@empty\else\phantomsection\expandafter\label\expandafter{\grim@curmonlabel}\gdef\grim@curmonlabel{}\fi%
+  \noindent\colorbox{CorFundo}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      {\small\bfseries\color{CorTitulo}#1}\hfill{\footnotesize\itshape\color{CorDestaque}#2}%
+    }%
+  }\par\nopagebreak[4]\vspace{2pt}\nopagebreak[4]%
+  \begingroup\footnotesize\setlength{\parskip}{1.8pt}%
+}{%
+  \endgroup
+  \par\vspace{3pt}%
+  {\color{CorLinha}\hrule height 0.35pt}%
+  \vspace{2pt}%
+}
+
+\newcommand{\CampoMonstro}[2]{%
+  \noindent\textbf{#1:} #2\par\nopagebreak[2]%
+}
+
+\newcommand{\DefinirMonstro}[2]{%
+  \expandafter\long\expandafter\def\csname grim@monstro@#1\endcsname{#2}%
+}
+\newcommand{\grim@curmonlabel}{}
+\newcommand{\ImprimirMonstro}[1]{%
+  \@ifundefined{grim@monstro@#1}{%
+    \textbf{[Monstro não encontrado: #1]}%
+  }{%
+    \@ifundefined{grim@monocc@#1}{%
+      \expandafter\gdef\csname grim@monocc@#1\endcsname{1}%
+    }{%
+      \expandafter\xdef\csname grim@monocc@#1\endcsname{\the\numexpr\csname grim@monocc@#1\endcsname+1\relax}%
+    }%
+    \xdef\grim@curmonlabel{mon:#1:\csname grim@monocc@#1\endcsname}%
+    \@nameuse{grim@monstro@#1}%
+  }%
+}
+\makeatother
+
+\input{dados/monstros}
+
+\begin{document}
+
+\pagenumbering{roman}
+\pagestyle{empty}
+\thispagestyle{empty}
+\phantomsection
+\hypertarget{sumario-doc}{}
+\bookmark[level=0, dest=sumario-doc]{Sumário}
+\vspace*{-6pt}
+\noindent{\Huge\bfseries\color{CorTitulo}Liderança}\par
+\vspace{4pt}
+{\color{CorTitulo}\hrule height 1.5pt}
+\vspace{10pt}
+\noindent{\Large\bfseries\color{CorTitulo}Sumário}\par
+\vspace{4pt}
+\begingroup
+  \setlength{\parskip}{1.5pt}
+  \small
+  \makeatletter
+  \@starttoc{dtoc}
+  \makeatother
+\endgroup
+
+\clearpage
+\pagenumbering{arabic}
+\pagestyle{fancy}
+
+\SecaoPrincipal{Liderança}
+
+À medida que os personagens dos jogadores (PJs) progridem em níveis, eles também acumulam reputação. Aqueles que demonstram talento, grande poder, um caminho para o sucesso ou mesmo apenas uma postura amigável podem descobrir que PdMs desejam segui-los. Um personagem de 6\textordmasculine{} nível ou superior pode começar a atrair parceiros e seguidores adquirindo o talento \textbf{Liderança}.
+
+Um personagem pode tentar atrair um parceiro de determinada raça, classe e tendência. A tendência do parceiro não pode ser oposta à tendência do líder em nenhum dos eixos (ordem versus caos ou bem versus mal), e o líder sofre uma penalidade no valor de Liderança se recrutar um parceiro de tendência diferente da sua. O Mestre determina os detalhes do parceiro. O equipamento do parceiro é o mesmo de um PdM do seu nível.
+
+\textbf{Liderança [Geral]:} Você é o tipo de pessoa que os outros desejam seguir e já se esforçou para recrutar parceiros e seguidores.
+
+\textbf{Pré-requisito:} 6\textordmasculine{} nível de personagem.
+
+\textbf{Benefício:} Possuir este talento permite atrair companheiros leais (parceiros) e seguidores devotados, subordinados que o auxiliam. Consulte a tabela a seguir para determinar o nível do parceiro e quantos seguidores o personagem pode recrutar.
+
+\textbf{Especial:} Converse com o Mestre antes de selecionar este talento e trabalhe em conjunto com ele para definir um parceiro e seguidores apropriados ao seu personagem.
+
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{2.5cm} >{\centering\arraybackslash}p{2.0cm} >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X}
+\toprule
+\rowcolor{CorTitulo}
+\textcolor{white}{\textbf{Valor de}} &
+\textcolor{white}{\textbf{Nível do}} &
+\multicolumn{6}{c}{\textcolor{white}{\textbf{Número de Seguidores por Nível}}} \\
+\rowcolor{CorTitulo}
+\textcolor{white}{\textbf{Liderança}} &
+\textcolor{white}{\textbf{Parceiro}} &
+\textcolor{white}{\textbf{1\textordmasculine{}}} &
+\textcolor{white}{\textbf{2\textordmasculine{}}} &
+\textcolor{white}{\textbf{3\textordmasculine{}}} &
+\textcolor{white}{\textbf{4\textordmasculine{}}} &
+\textcolor{white}{\textbf{5\textordmasculine{}}} &
+\textcolor{white}{\textbf{6\textordmasculine{}}} \\
+\midrule
+1 ou menos & --- & --- & --- & --- & --- & --- & --- \\
+\rowcolor{CorFundo}
+2 & 1\textordmasculine{} & --- & --- & --- & --- & --- & --- \\
+3 & 2\textordmasculine{} & --- & --- & --- & --- & --- & --- \\
+\rowcolor{CorFundo}
+4 & 3\textordmasculine{} & --- & --- & --- & --- & --- & --- \\
+5 & 3\textordmasculine{} & --- & --- & --- & --- & --- & --- \\
+\rowcolor{CorFundo}
+6 & 4\textordmasculine{} & --- & --- & --- & --- & --- & --- \\
+7 & 5\textordmasculine{} & --- & --- & --- & --- & --- & --- \\
+\rowcolor{CorFundo}
+8 & 5\textordmasculine{} & --- & --- & --- & --- & --- & --- \\
+9 & 6\textordmasculine{} & --- & --- & --- & --- & --- & --- \\
+\rowcolor{CorFundo}
+10 & 7\textordmasculine{} & 5 & --- & --- & --- & --- & --- \\
+11 & 7\textordmasculine{} & 6 & --- & --- & --- & --- & --- \\
+\rowcolor{CorFundo}
+12 & 8\textordmasculine{} & 8 & --- & --- & --- & --- & --- \\
+13 & 9\textordmasculine{} & 10 & 1 & --- & --- & --- & --- \\
+\rowcolor{CorFundo}
+14 & 10\textordmasculine{} & 15 & 1 & --- & --- & --- & --- \\
+15 & 10\textordmasculine{} & 20 & 2 & 1 & --- & --- & --- \\
+\rowcolor{CorFundo}
+16 & 11\textordmasculine{} & 25 & 2 & 1 & --- & --- & --- \\
+17 & 12\textordmasculine{} & 30 & 3 & 1 & 1 & --- & --- \\
+\rowcolor{CorFundo}
+18 & 12\textordmasculine{} & 35 & 3 & 1 & 1 & --- & --- \\
+19 & 13\textordmasculine{} & 40 & 4 & 2 & 1 & 1 & --- \\
+\rowcolor{CorFundo}
+20 & 14\textordmasculine{} & 50 & 5 & 3 & 2 & 1 & --- \\
+21 & 15\textordmasculine{} & 60 & 6 & 3 & 2 & 1 & 1 \\
+\rowcolor{CorFundo}
+22 & 15\textordmasculine{} & 75 & 7 & 4 & 2 & 2 & 1 \\
+23 & 16\textordmasculine{} & 90 & 9 & 5 & 3 & 2 & 1 \\
+\rowcolor{CorFundo}
+24 & 17\textordmasculine{} & 110 & 11 & 6 & 3 & 2 & 1 \\
+25 ou mais & 17\textordmasculine{} & 135 & 13 & 7 & 4 & 2 & 2 \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\vspace{6pt}
+
+\textbf{Valor de Liderança:} O valor base de Liderança de um personagem é igual ao seu nível de personagem somado ao seu modificador de Carisma. Para contemplar modificadores de Carisma negativos, a tabela inclui valores de Liderança muito baixos, mas o personagem ainda precisa ter no mínimo o 6\textordmasculine{} nível para adquirir o talento Liderança. Fatores externos podem afetar o valor de Liderança de um personagem, conforme detalhado a seguir.
+
+\textbf{Nível do Parceiro:} O personagem pode atrair um parceiro de nível igual ou inferior a este valor. Independentemente do valor de Liderança, um personagem só pode recrutar um parceiro que esteja dois ou mais níveis abaixo do seu próprio nível de personagem. Por exemplo, um paladino de 6\textordmasculine{} nível com bônus de Carisma +3 ainda só pode recrutar um parceiro de 4\textordmasculine{} nível ou inferior. O parceiro deve ser equipado com equipamento apropriado para o seu nível (como um PdM).
+
+\textbf{Número de Seguidores por Nível:} O personagem pode liderar até o número indicado de seguidores de cada nível. Por exemplo, um personagem com valor de Liderança 14 pode liderar até quinze seguidores de 1\textordmasculine{} nível e um seguidor de 2\textordmasculine{} nível.
+
+\textbf{Modificadores de Liderança:} Diversos fatores podem afetar o valor de Liderança de um personagem, fazendo-o variar em relação ao valor base (nível de personagem + modificador de Carisma). A reputação do líder (do ponto de vista do parceiro ou do seguidor que ele está tentando atrair) aumenta ou diminui seu valor de Liderança:
+
+\vspace{3pt}
+\noindent\begin{minipage}{\linewidth}
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{X >{\centering\arraybackslash}p{2.4cm}}
+\toprule
+\rowcolor{CorTitulo}
+\textcolor{white}{\textbf{Reputação do Líder}} &
+\textcolor{white}{\textbf{Modificador}} \\
+\midrule
+Grande renome & +2 \\
+\rowcolor{CorFundo}
+Justiça e generosidade & +1 \\
+Poder especial & +1 \\
+\rowcolor{CorFundo}
+Fracasso & --1 \\
+Arrogância & --1 \\
+\rowcolor{CorFundo}
+Crueldade & --2 \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\vspace{5pt}
+
+Outros modificadores podem se aplicar quando o personagem tenta atrair um parceiro:
+
+\vspace{3pt}
+\noindent\begin{minipage}{\linewidth}
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{X >{\centering\arraybackslash}p{2.4cm}}
+\toprule
+\rowcolor{CorTitulo}
+\textcolor{white}{\textbf{Ao Atrair um Parceiro (O Líder...)}} &
+\textcolor{white}{\textbf{Modificador}} \\
+\midrule
+Possui um familiar, uma montaria especial ou um companheiro animal & --2 \\
+\rowcolor{CorFundo}
+Recruta um parceiro de tendência diferente & --1 \\
+Causou a morte de um parceiro & --2\textsuperscript{*} \\
+\bottomrule
+\end{tabularx}
+\par\vspace{2pt}
+\raggedright\scriptsize
+\textsuperscript{*} Cumulativo por parceiro morto.
+\end{minipage}
+\vspace{5pt}
+
+Seguidores possuem prioridades diferentes das dos parceiros. Quando o personagem tenta atrair um novo seguidor, utilize todos os modificadores aplicáveis a seguir:
+
+\vspace{3pt}
+\noindent\begin{minipage}{\linewidth}
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{X >{\centering\arraybackslash}p{2.4cm}}
+\toprule
+\rowcolor{CorTitulo}
+\textcolor{white}{\textbf{Ao Atrair Seguidores (O Líder...)}} &
+\textcolor{white}{\textbf{Modificador}} \\
+\midrule
+Possui uma fortaleza, base de operações, sede de guilda ou similar & +2 \\
+\rowcolor{CorFundo}
+Viaja muito & --1 \\
+Causou a morte de outros seguidores & --1 \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\vspace{6pt}
+
+\textbf{Parceiros:} Os parceiros são servidores leais que seguem um determinado personagem (ou, às vezes, um grupo). Um parceiro atua como ajudante geral, guarda-costas, companheiro ou alguém para proteger a retaguarda do personagem. Embora tecnicamente subservientes, costumam ser valiosos demais para tarefas triviais. Não há limitações de classe, raça ou gênero para os parceiros de um personagem. Parceiros maltratados tornam-se desleais e acabam partindo ou buscando vingança; parceiros leais tornam-se amigos de confiança. Ao contrário de aliados comuns, parceiros assumem um papel subserviente e, na maior parte do tempo, obedecem às ordens do líder.
+
+\emph{Pontos de Experiência:} Parceiros recebem pontos de experiência, mas não na mesma proporção que os personagens dos jogadores. Para determinar a premiação de XP de um parceiro: (1) não inclua o parceiro como membro do grupo ao calcular o XP dos PJs (em um grupo com quatro PJs e um parceiro, cada PJ recebe 1/4 do XP total); (2) divida o nível do parceiro pelo nível do PJ ao qual ele está associado; (3) multiplique esse resultado pelo total de XP recebido pelo PJ e some esse valor ao total de XP do parceiro. Por exemplo, um parceiro de 4\textordmasculine{} nível associado a um PJ de 6\textordmasculine{} nível ganha 2/3 do XP recebido pelo PJ. Se um parceiro acumular XP suficiente para atingir um nível apenas um ponto abaixo do nível de personagem do PJ associado, ele não avança de nível --- seu novo total de XP fica 1 ponto abaixo do necessário para o próximo nível (regra especialmente relevante caso o PJ perca níveis).
+
+\emph{Tesouros:} Embora outros acordos possam ser feitos, parceiros normalmente recebem apenas meia cota de qualquer tesouro obtido pelo grupo. A maneira mais simples de calcular meia cota é dividir o tesouro como se o parceiro recebesse uma cota integral, entregar-lhe apenas metade dela e repartir o restante entre os PJs (por exemplo, 1.000 PO divididas entre quatro PJs e um parceiro resultam em 200 PO por cota; o parceiro recebe 100 PO e os 100 PO restantes são divididos igualmente entre os quatro PJs, 25 PO para cada).
+
+\textbf{Seguidores:} Seguidores são semelhantes a parceiros, exceto por serem normalmente PdMs de nível baixo (geralmente cinco ou mais níveis abaixo do líder), raramente eficazes em combate, mas úteis como batedores, espiões, mensageiros, ajudantes ou guardas. Seguidores não ganham experiência nem avançam de nível. Contudo, sempre que o personagem com o talento Liderança sobe de nível, ele consulta a tabela de Liderança para verificar se atraiu mais seguidores, alguns dos quais podem ser de nível mais elevado que os existentes (não se consulta a tabela para determinar se o parceiro subiu de nível, pois parceiros ganham experiência própria). Seguidores não exigem parte do tesouro, embora dependam do líder para equipamento e sustento.
+
+\textbf{Substituindo Parceiros e Seguidores:} Se um líder perde um parceiro ou seguidores, normalmente pode substituí-los de acordo com seu valor atual de Liderança, levando 1d4 meses para recrutar substitutos. Se o líder for culpado pela morte do parceiro ou dos seguidores, o recrutamento leva mais tempo --- até um ano inteiro --- e o líder também adquire reputação de fracasso, reduzindo seu valor de Liderança.
+
+\Subsecao{Valor do Equipamento dos Parceiros (PdMs)}
+
+Um parceiro recrutado por meio do talento Liderança inicia com equipamento de valor apropriado ao seu nível de personagem, conforme a tabela de equipamento padrão para PdMs abaixo:
+
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\rowcolors{2}{CorFundo}{white}
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}m{2.4cm} >{\centering\arraybackslash}X | >{\centering\arraybackslash}m{2.4cm} >{\centering\arraybackslash}X}
+\toprule
+\rowcolor{CorTitulo}
+\textcolor{white}{\textbf{Nível do PdM}} & \textcolor{white}{\textbf{Valor do Equipamento}} & \textcolor{white}{\textbf{Nível do PdM}} & \textcolor{white}{\textbf{Valor do Equipamento}} \\
+\midrule
+1\textordmasculine{} & 900 PO & 11\textordmasculine{} & 21.000 PO \\
+2\textordmasculine{} & 2.000 PO & 12\textordmasculine{} & 27.000 PO \\
+3\textordmasculine{} & 2.500 PO & 13\textordmasculine{} & 35.000 PO \\
+4\textordmasculine{} & 3.300 PO & 14\textordmasculine{} & 45.000 PO \\
+5\textordmasculine{} & 4.300 PO & 15\textordmasculine{} & 59.000 PO \\
+6\textordmasculine{} & 5.600 PO & 16\textordmasculine{} & 77.000 PO \\
+7\textordmasculine{} & 7.200 PO & 17\textordmasculine{} & 100.000 PO \\
+8\textordmasculine{} & 9.400 PO & 18\textordmasculine{} & 130.000 PO \\
+9\textordmasculine{} & 12.000 PO & 19\textordmasculine{} & 170.000 PO \\
+10\textordmasculine{} & 16.000 PO & 20\textordmasculine{} & 220.000 PO \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\vspace{6pt}
+
+\SecaoPrincipal{Parceiros Especiais}
+
+Com a permissão do Mestre, um líder pode procurar um parceiro especial que não pertença às raças padrão de personagens jogadores (as raças comuns). Para criaturas com níveis de classe, como um homem-lagarto, calcule seu nível de acordo com as regras de monstros como personagens. Por exemplo, um líder com valor de Liderança 8 pode ter um guerreiro humano de 5\textordmasculine{} nível como parceiro, ou um homem-lagarto com 2 níveis de guerreiro, ou um bugbear com 1 nível de guerreiro. Para criaturas mais incomuns, some no mínimo +3 ao Nível de Desafio da criatura para determinar seu nível efetivo; quanto mais habilidades especiais a criatura possuir, maior deve ser esse acréscimo. A tabela abaixo apresenta exemplos de parceiros especiais. Lembre-se de que parceiros especiais malignos podem ter objetivos próprios.
+
+O \textbf{Nível Efetivo de Personagem (NEP)} de uma criatura determina quão poderosa ela é como personagem ou parceiro. Utilize os Dados de Vida da criatura somados ao seu Ajuste de Nível (conforme o \emph{Livro dos Monstros}) para obter o NEP. Por exemplo, um ettin --- criatura de 10 DV com ajuste de nível +5 --- equivale a um personagem ou parceiro de 15\textordmasculine{} nível. Se um modelo for adicionado à criatura, some também o ajuste de nível do modelo: o modelo criatura abissal possui ajuste de nível +2, portanto um ettin abissal seria um parceiro de 17\textordmasculine{} nível.
+
+O Mestre deve avaliar cuidadosamente quaisquer ataques ou qualidades especiais de um parceiro em potencial, podendo proibi-lo ou aplicar ajustes pontuais para adequá-lo à campanha. Se uma criatura do \emph{Livro dos Monstros} não possui ajuste de nível, isso indica que ela não é recomendada como personagem jogador ou parceiro (como a dríade, presa à sua árvore e com mobilidade muito limitada). Criaturas irracionais ou com Inteligência baixa também não são parceiros adequados.
+
+\textbf{Liderança e Montarias:} Um personagem pode usar o talento Liderança para atrair um parceiro que sirva como montaria. Este talento não pode atrair uma montaria com Inteligência inferior a 4. Se o personagem já possui uma montaria especial, um familiar ou um companheiro animal, ele sofre uma penalidade de --2 no seu valor de Liderança.
+
+\textbf{Montarias Parceiras de Paladino:} A critério do Mestre, um paladino ou outro personagem com a característica de classe montaria especial pode combinar a montaria especial com o talento Liderança. As qualidades especiais concedidas (como vínculo empático e partilhar magias) tornam a criatura significativamente mais poderosa e acrescentam no mínimo +2 de ajuste de nível ao NEP da montaria parceira.
+
+\textbf{Parceiros Contingentes:} Quando o número de jogadores na mesa varia de sessão para sessão, o Mestre pode trabalhar com os jogadores para permitir parceiros contingentes. Nessa regra opcional, o jogador que escolhe Liderança seleciona também um talento alternativo (que não pode servir como pré-requisito para nenhum outro talento; Iniciativa Aprimorada é uma boa opção). Quando o número de jogadores presentes estiver abaixo do limite definido pelo Mestre (por exemplo, menos de cinco), os personagens com Liderança podem utilizar seus parceiros; quando o grupo estiver completo (cinco ou mais jogadores), os parceiros não participam e os personagens recebem os benefícios do talento alternativo naquela sessão.
+
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}m{3.5cm} >{\centering\arraybackslash}m{2.8cm}}
+\toprule
+\rowcolor{CorTitulo}
+\textcolor{white}{\textbf{Criatura}} &
+\textcolor{white}{\textbf{Tendência}} &
+\textcolor{white}{\textbf{Nível Equivalente}} \\
+\midrule
+Cão Teleportador & Leal e Bom & 6\textordmasculine{} \\
+\rowcolor{CorFundo}
+Lammasu & Leal e Bom & 12\textordmasculine{} \\
+Homem-Urso (Licantropo) & Leal e Bom & 10\textordmasculine{} \\
+\rowcolor{CorFundo}
+Avoral (Guardinal) & Neutro e Bom & 15\textordmasculine{} \\
+Bralani (Eladrin) & Caótico e Bom & 11\textordmasculine{} \\
+\rowcolor{CorFundo}
+Pégaso & Caótico e Bom & 6\textordmasculine{} \\
+Unicórnio\textsuperscript{1} & Caótico e Bom & 8\textordmasculine{} \\
+\rowcolor{CorFundo}
+Grifo & Neutro & 10\textordmasculine{} \\
+Dragonado\textsuperscript{2} & Neutro & 10\textordmasculine{} \\
+\rowcolor{CorFundo}
+Sátiro & Caótico e Neutro & 7\textordmasculine{} \\
+Cão Infernal & Leal e Mau & 7\textordmasculine{} \\
+\rowcolor{CorFundo}
+Pantera Deslocadora & Leal e Mau & 10\textordmasculine{} \\
+Diabrete & Leal e Mau & 7\textordmasculine{} \\
+\rowcolor{CorFundo}
+Dragão Verde Jovem\textsuperscript{3} & Leal e Mau & 16\textordmasculine{} \\
+Erinyes (Diabo) & Leal e Mau & 16\textordmasculine{} \\
+\rowcolor{CorFundo}
+Quasit & Caótico e Mau & 8\textordmasculine{} \\
+Ettin & Caótico e Mau & 15\textordmasculine{} \\
+\bottomrule
+\end{tabularx}
+\par\vspace{3pt}
+\raggedright\scriptsize
+\textsuperscript{1} O líder deve ser uma donzela humana, elfa ou meio-elfa.\\
+\textsuperscript{2} O líder é imune ao rugido do dragonado.\\
+\textsuperscript{3} O dragão envelhece, mas não adquire XP.
+\end{minipage}
+\vspace{6pt}
+
+\input{dados/ref_manobrabilidade_aerea}
+
+\Subsecao{6\textordmasculine{} Nível Equivalente}
+\ImprimirMonstro{cao_teleportador}
+\ImprimirMonstro{pegaso}
+
+\Subsecao{7\textordmasculine{} Nível Equivalente}
+\ImprimirMonstro{cao_infernal}
+\ImprimirMonstro{diabrete}
+\ImprimirMonstro{satiro}
+
+\Subsecao{8\textordmasculine{} Nível Equivalente}
+\ImprimirMonstro{quasit}
+\ImprimirMonstro{unicornio}
+
+\Subsecao{10\textordmasculine{} Nível Equivalente}
+\ImprimirMonstro{dragonado}
+\ImprimirMonstro{grifo}
+\ImprimirMonstro{homem_urso_humano}
+\ImprimirMonstro{homem_urso_urso}
+\ImprimirMonstro{homem_urso_hibrido}
+\ImprimirMonstro{pantera_deslocadora}
+
+\Subsecao{11\textordmasculine{} Nível Equivalente}
+\ImprimirMonstro{bralani}
+
+\Subsecao{12\textordmasculine{} Nível Equivalente}
+\ImprimirMonstro{lammasu}
+
+\Subsecao{15\textordmasculine{} Nível Equivalente}
+\ImprimirMonstro{avoral}
+\ImprimirMonstro{ettin}
+
+\Subsecao{16\textordmasculine{} Nível Equivalente}
+\ImprimirMonstro{dragao_verde_jovem}
+\ImprimirMonstro{erinyes}
+
+
+\input{dados/indices/idx_lideranca}
+
+\end{document}

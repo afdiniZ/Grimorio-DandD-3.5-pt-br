@@ -1,0 +1,190 @@
+\providecommand{\grimMaxCirculo}{9}
+\NovaEscola{Magias Adicionais por Valor de Habilidade}
+
+Para conjurar uma magia, o personagem precisa ter o valor do atributo-chave de conjuração igual ou superior a 10 + nível da magia. A CD dos testes de resistência contra suas magias é igual a 10 + nível da magia + modificador do atributo-chave. \ifnum\grimMaxCirculo>4 Magias de 0\textordmasculine{} nível nunca recebem espaços adicionais por atributo alto. \fi Quando a tabela da classe indicar ``0'' magias por dia em um círculo, o personagem só pode conjurar magias daquele círculo caso seu atributo-chave lhe conceda magias adicionais.
+
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\rowcolors{2}{CorFundo}{white}
+\ifnum\grimMaxCirculo=4
+\noindent\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{1.6cm} >{\centering\arraybackslash}p{1.2cm} *{4}{>{\centering\arraybackslash}X}}
+\toprule
+\rowcolor{CorTitulo}
+\textbf{\color{white}Atributo} & \textbf{\color{white}Mod.} & \textbf{\color{white}1\textordmasculine{}} & \textbf{\color{white}2\textordmasculine{}} & \textbf{\color{white}3\textordmasculine{}} & \textbf{\color{white}4\textordmasculine{}} \\
+\midrule
+10--11 & +0 & --- & --- & --- & --- \\
+12--13 & +1 & 1 & --- & --- & --- \\
+14--15 & +2 & 1 & 1 & --- & --- \\
+16--17 & +3 & 1 & 1 & 1 & --- \\
+18--19 & +4 & 1 & 1 & 1 & 1 \\
+20--21 & +5 & 2 & 1 & 1 & 1 \\
+22--23 & +6 & 2 & 2 & 1 & 1 \\
+24--25 & +7 & 2 & 2 & 2 & 1 \\
+26--27 & +8 & 2 & 2 & 2 & 2 \\
+28--29 & +9 & 3 & 2 & 2 & 2 \\
+30--31 & +10 & 3 & 3 & 2 & 2 \\
+32--33 & +11 & 3 & 3 & 3 & 2 \\
+34--35 & +12 & 3 & 3 & 3 & 3 \\
+36--37 & +13 & 4 & 3 & 3 & 3 \\
+\bottomrule
+\end{tabularx}
+\else\ifnum\grimMaxCirculo=6
+\noindent\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{1.5cm} >{\centering\arraybackslash}p{1.1cm} *{6}{>{\centering\arraybackslash}X}}
+\toprule
+\rowcolor{CorTitulo}
+\textbf{\color{white}Atributo} & \textbf{\color{white}Mod.} & \textbf{\color{white}1\textordmasculine{}} & \textbf{\color{white}2\textordmasculine{}} & \textbf{\color{white}3\textordmasculine{}} & \textbf{\color{white}4\textordmasculine{}} & \textbf{\color{white}5\textordmasculine{}} & \textbf{\color{white}6\textordmasculine{}} \\
+\midrule
+10--11 & +0 & --- & --- & --- & --- & --- & --- \\
+12--13 & +1 & 1 & --- & --- & --- & --- & --- \\
+14--15 & +2 & 1 & 1 & --- & --- & --- & --- \\
+16--17 & +3 & 1 & 1 & 1 & --- & --- & --- \\
+18--19 & +4 & 1 & 1 & 1 & 1 & --- & --- \\
+20--21 & +5 & 2 & 1 & 1 & 1 & 1 & --- \\
+22--23 & +6 & 2 & 2 & 1 & 1 & 1 & 1 \\
+24--25 & +7 & 2 & 2 & 2 & 1 & 1 & 1 \\
+26--27 & +8 & 2 & 2 & 2 & 2 & 1 & 1 \\
+28--29 & +9 & 3 & 2 & 2 & 2 & 2 & 1 \\
+30--31 & +10 & 3 & 3 & 2 & 2 & 2 & 2 \\
+32--33 & +11 & 3 & 3 & 3 & 2 & 2 & 2 \\
+34--35 & +12 & 3 & 3 & 3 & 3 & 2 & 2 \\
+36--37 & +13 & 4 & 3 & 3 & 3 & 3 & 2 \\
+\bottomrule
+\end{tabularx}
+\else
+\noindent\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{1.3cm} >{\centering\arraybackslash}p{1.0cm} >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X}
+\toprule
+\rowcolor{CorTitulo}
+\textbf{\color{white}Atributo} & \textbf{\color{white}Mod.} & \textbf{\color{white}1\textordmasculine{}} & \textbf{\color{white}2\textordmasculine{}} & \textbf{\color{white}3\textordmasculine{}} & \textbf{\color{white}4\textordmasculine{}} & \textbf{\color{white}5\textordmasculine{}} & \textbf{\color{white}6\textordmasculine{}} & \textbf{\color{white}7\textordmasculine{}} & \textbf{\color{white}8\textordmasculine{}} & \textbf{\color{white}9\textordmasculine{}} \\
+\midrule
+10--11 & +0 & --- & --- & --- & --- & --- & --- & --- & --- & --- \\
+12--13 & +1 & 1 & --- & --- & --- & --- & --- & --- & --- & --- \\
+14--15 & +2 & 1 & 1 & --- & --- & --- & --- & --- & --- & --- \\
+16--17 & +3 & 1 & 1 & 1 & --- & --- & --- & --- & --- & --- \\
+18--19 & +4 & 1 & 1 & 1 & 1 & --- & --- & --- & --- & --- \\
+20--21 & +5 & 2 & 1 & 1 & 1 & 1 & --- & --- & --- & --- \\
+22--23 & +6 & 2 & 2 & 1 & 1 & 1 & 1 & --- & --- & --- \\
+24--25 & +7 & 2 & 2 & 2 & 1 & 1 & 1 & 1 & --- & --- \\
+26--27 & +8 & 2 & 2 & 2 & 2 & 1 & 1 & 1 & 1 & --- \\
+28--29 & +9 & 3 & 2 & 2 & 2 & 2 & 1 & 1 & 1 & 1 \\
+30--31 & +10 & 3 & 3 & 2 & 2 & 2 & 2 & 1 & 1 & 1 \\
+32--33 & +11 & 3 & 3 & 3 & 2 & 2 & 2 & 2 & 1 & 1 \\
+34--35 & +12 & 3 & 3 & 3 & 3 & 2 & 2 & 2 & 2 & 1 \\
+36--37 & +13 & 4 & 3 & 3 & 3 & 3 & 2 & 2 & 2 & 2 \\
+\bottomrule
+\end{tabularx}
+\fi\fi
+\endgroup
+\end{minipage}
+\par\vspace{6pt}
+
+\NovaEscola{Testes de Concentração durante a Conjuração}
+
+Sempre que o conjurador puder ser distraído enquanto conjura, mantém concentração ou direciona uma magia (ou usa habilidade similar à magia), deve vencer um teste de Concentração (Con) contra a CD abaixo ou a magia fracassa e é perdida. Se houver mais de uma distração simultânea, faz-se um teste para cada uma.
+
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.16}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\rowcolors{2}{CorFundo}{white}
+\noindent\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}m{4.6cm}}
+\toprule
+\rowcolor{CorTitulo}
+\textbf{\color{white}Situação / Distração} & \textbf{\color{white}CD de Concentração} \\
+\midrule
+Conjurar na defensiva (evitar ataques de oportunidade) & 15 + nível da magia \\
+Sofrer dano durante a conjuração (ataque preparado, AdO ou conjuração de 1+ rodada) & 10 + dano sofrido + nível da magia \\
+Sofrer dano contínuo (como \textit{flecha ácida de Melf}) & 10 + metade do último dano + nível da magia \\
+Afetado por magia que não causa dano (ex.: \textit{dissipar}, \textit{névoa fétida}) & CD do TR da magia distrativa + nível da magia \\
+Movimento vigoroso (montaria em movimento, carroça, barco em água agitada) & 10 + nível da magia \\
+Movimento violento (montaria a galope, corredeiras, convés em tempestade) & 15 + nível da magia \\
+Movimento extraordinariamente violento (\textit{terremoto}) & 20 + nível da magia \\
+Enredado & 15 + nível da magia \\
+Agarrado ou imobilizado (apenas magias sem componente gestual e com material em mãos) & 20 + nível da magia \\
+Clima: vento forte com chuva cegante ou granizo fino & 5 + nível da magia \\
+Clima: vento carregando granizo, poeira ou detritos & 10 + nível da magia \\
+Clima criado por magia (como \textit{tempestade da vingança}) & CD do TR da magia climática + nível da magia \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\par\vspace{6pt}
+
+\NovaEscola{Identificar Magia (CDs) e Contramágica}
+
+\noindent\textbf{Identificar Magia (Int; Somente Treinado):} Ter 5 ou mais graduações em Conhecimento (Arcano) concede +2 de sinergia; usar \textit{ler magias} concede +2 de sinergia para decifrar escritas mágicas.
+
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\rowcolors{2}{CorFundo}{white}
+\noindent\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}m{2.6cm} >{\raggedright\arraybackslash}X >{\centering\arraybackslash}m{2.8cm}}
+\toprule
+\rowcolor{CorTitulo}
+\textbf{\color{white}CD} & \textbf{\color{white}Tarefa de Identificar Magia} & \textbf{\color{white}Ação / Repetição} \\
+\midrule
+13 & Identificar um \textit{símbolo de proteção} usando \textit{ler magias} & Sem ação / --- \\
+15 + nível da magia & Identificar magia sendo conjurada (precisa ver/ouvir V ou G) & Sem ação / Não \\
+15 + nível da magia & Aprender magia de grimório ou pergaminho (apenas mago) & 8 horas / Novo nível* \\
+15 + nível da magia & Preparar magia de grimório emprestado (apenas mago) & Sem tempo extra / 1/dia \\
+15 + nível da magia & Com \textit{detectar magia}, identificar a escola de uma aura (ou 15 + 1/2 NC se não for magia) & Sem ação / --- \\
+19 & Identificar um \textit{símbolo} usando \textit{ler magias} & Sem ação / --- \\
+20 + nível da magia & Identificar magia já ativa e em efeito (vendo ou detectando efeitos) & Sem ação / Não \\
+20 + nível da magia & Identificar material criado ou moldado por magia (ex.: \textit{muralha de ferro}) & Sem ação / Não \\
+20 + nível da magia & Decifrar magia escrita (pergaminho/grimório) sem \textit{ler magias} & Rodada completa / 1/dia \\
+20 & Traçar diagrama para \textit{âncora dimensional} sobre \textit{círculo mágico} (rolado pelo Mestre) & 10 minutos / Não \\
+25 + nível da magia & Após rolar um TR contra magia que o teve como alvo, identificar qual era & Sem ação / Não \\
+25 & Identificar uma poção & 1 minuto / Não \\
+30 ou mais & Compreender um efeito mágico estranho ou único & Variável / Não \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\par\vspace{2pt}
+\noindent{\scriptsize *Ao falhar em aprender uma magia de pergaminho ou grimório, o mago só pode tentar novamente após adquirir pelo menos +1 graduação em Identificar Magia.}
+\end{minipage}
+\par\vspace{5pt}
+
+\begingroup\small\setlength{\parskip}{2pt}
+\noindent\textbf{Contramágica:} Prepare sua ação padrão tendo o conjurador inimigo como alvo. Quando ele iniciar a conjuração, faça um teste de Identificar Magia (CD 15 + nível da magia) como ação livre. Se identificar a magia e puder conjurar exatamente a mesma magia (ignorando talentos metamágicos) --- ou uma magia especificamente oposta indicada na descrição (como \textit{lentidão} contra \textit{velocidade}) --- dentro do alcance, ambas as magias anulam-se automaticamente. Alternativamente, \textit{dissipar magia} pode ser usada como contramágica sem precisar identificar a magia inimiga (exigindo teste de dissipação).\par
+\endgroup
+
+\NovaEscola{Alcances, Áreas de Efeito e Acúmulo Mágico}
+
+\begingroup\small\setlength{\parskip}{2.2pt}
+\noindent\textbf{Alcances e Toque:} \textit{Curto} = 7,5 m + 1,5 m/2 níveis; \textit{Médio} = 30 m + 3 m/nível; \textit{Longo} = 120 m + 12 m/nível. Ataques de toque e raios que causam dano ameaçam sucesso decisivo em 20 natural ($\times$2 de dano). Magias de toque único permitem segurar a carga indefinidamente até acertar um alvo ou conjurar outra magia; magias de múltiplos toques exigem tocar todos os alvos na mesma rodada. Redirecionar um efeito móvel (ex.: \textit{esfera flamejante}) exige ação de movimento sem provocar AdO; dissipar uma magia ``(D)'' exige ação padrão sem provocar AdO (encerrar concentração é livre).\par
+\noindent\textbf{Áreas e Linha de Efeito:} Medem-se a partir de uma interseção de grade. \textit{Explosão}: irradia instantaneamente do ponto de origem e não dobra esquinas (bloqueada por cobertura total). \textit{Emanação}: como explosão, mas continua irradiando pela duração. \textit{Dispersão}: espalha-se dobrando esquinas e contornando barreiras. \textit{Cone}: quarto de círculo a partir de um vértice do espaço do conjurador. \textit{Cilindro}: desce de um círculo horizontal ignorando obstáculos internos. \textit{Linha}: estende-se em linha reta até o alcance ou barreira sólida. Toda magia exige \textit{linha de efeito} desobstruída (bloqueada por barreiras sólidas, salvo abertura de ao menos 30$\times$30 cm, mas não bloqueada por névoa ou escuridão).\par
+\noindent\textbf{Combinação e Acúmulo de Efeitos:} Bônus do mesmo tipo não se acumulam (aplica-se apenas o maior), com exceção de bônus de esquiva, raciais, a maioria dos bônus de circunstância e bônus sem nome; penalidades do mesmo tipo também aplicam apenas a pior. Duas instâncias da mesma magia não se acumulam (prevalece a mais forte, ou a mais recente no caso de metamorfoses), mas ambas continuam contando suas durações; magias instantâneas acumulam normalmente. Sob controles mentais conflitantes de dois conjuradores, resolve-se com teste resistido de Carisma.\par
+\endgroup
+\vspace{4pt}
+
+\NovaEscola{Escolas e Subescolas de Magia}
+
+\begingroup\small\setlength{\parskip}{2.2pt}
+\noindent\textbf{Abjuração:} Barreiras de abjuração que impedem a passagem de certas criaturas não podem ser forçadas contra elas (pressionar encerra a magia). Duas abjurações ativas a até 3 m por 24 h ou mais reduzem em $-4$ a CD de Procurar para encontrá-las.\par
+\noindent\textbf{Conjuração:} Criaturas/objetos conjurados não podem surgir dentro de outros objetos nem suspensos no ar. \textit{Invocação}: ao encerrar, ser dissipada ou cair a 0 PV ou menos, a criatura invocada desaparece sem morrer de verdade (leva 24 h para se reformar), todas as magias que ela conjurou terminam, e ela não pode usar habilidades inatas de invocação nem efeitos que custem XP. \textit{Convocação}: duração instantânea (não pode ser dissipada) e a criatura convocada morre de fato se for morta. \textit{Criação}: instantânea é permanente e não mágica; com duração desaparece ao término. \textit{Teletransporte}: viagem instantânea pelo Plano Astral (bloqueada por tudo que bloqueie viagem astral).\par
+\noindent\textbf{Adivinhação (Vidência):} Cria sensor invisível que compartilha sentidos do conjurador (inclusive \textit{visão no escuro} e \textit{ver o invisível}, mas não emanações como \textit{detectar o mal}) e pode ser dissipado; criaturas com Int 12+ podem notá-lo com teste de Inteligência CD 20. Folhas de chumbo e abjurações adequadas bloqueiam o sensor.\par
+\noindent\textbf{Encantamento:} Todas são de ação mental. \textit{Feitiço} altera a atitude do alvo em relação ao conjurador; \textit{Compulsão} força ações ou altera o funcionamento da mente.\par
+\noindent\textbf{Ilusão:} \textit{Ficção} cria sensação falsa idêntica para todos (CA = 10 + mod. tamanho; sem efeito físico real nem fala inteligível salvo indicação); \textit{Engano} altera qualidades sensoriais de um alvo (como \textit{invisibilidade}); \textit{Padrão} (ação mental) cria imagem visível que afeta a mente; \textit{Fantasma} (ação mental) existe apenas na mente do alvo (terceiros não veem); \textit{Sombra} é parcialmente real e pode causar dano real. Criaturas só recebem TR de Vontade para desacreditar ao estudar ou interagir com a ilusão; provas concretas dispensam TR; alertar aliados após desacreditar concede +4 no TR deles.\par
+\noindent\textbf{Descritores Principais:} Magias de \textit{Ação Mental} afetam apenas criaturas com Inteligência 1 ou superior; magias \textit{Dependentes de Idioma} falham se o alvo não ouvir ou não compreender o idioma do conjurador.\par
+\endgroup
+\vspace{4pt}
+
+\NovaEscola{Resolução de Magia, Resistência à Magia e Preparação}
+
+\begingroup\small\setlength{\parskip}{2.2pt}
+\noindent\textbf{Testes de Resistência (TR):} Um \textbf{20 natural} é sempre sucesso automático e um \textbf{1 natural} é sempre falha automática. Ao falhar com 1 natural contra uma magia nociva, um item exposto do alvo também sofre o efeito (na ordem: escudo, armadura, elmo/chapéu mágico, item empunhado, capa, arma embainhada, braçadeiras, vestimenta, joia/anel, demais itens; itens carregados usam o TR do portador ou 2 + 1/2 NC do item, o que for maior). Qualquer criatura pode falhar voluntariamente em um TR (sem ação); criaturas inconscientes falham automaticamente contra magias inofensivas. Ao obter sucesso em um TR sem efeito visível, o alvo sente uma força hostil ou formigamento.\par
+\noindent\textbf{Resistência à Magia (RM):} Contra magias com \textit{Resistência à Magia: Sim}, o conjurador rola \textbf{1d20 + nível de conjurador}; o efeito funciona se o resultado for igual ou superior à RM do alvo (não há falha ou sucesso automático em 1 ou 20 natural). A RM não interfere nas próprias magias ou itens da criatura, e pode ser baixada voluntariamente por 1 rodada com uma \textbf{ação padrão} (sem provocar AdO).\par
+\noindent\textbf{Ataques de Toque:} Ignoram bônus de armadura, escudo e armadura natural na CA do alvo. Ao conjurar uma magia de toque corpo a corpo, o conjurador pode tocar 1 alvo como ação livre no mesmo turno (ou até 6 aliados voluntários com ação de rodada completa). Segurar a carga mantém a magia ativa até descarregar em um toque (inclusive acidental) ou conjurar outra magia.\par
+\noindent\textbf{Descanso, Preparação e Recuperação:} Conjuradores arcanos que preparam (Mago) exigem \textbf{8 horas de descanso} e \textbf{1 hora} de preparo; conjuradores divinos (Clérigo, Druida, Paladino, Ranger, Algoz) meditam ou oram por \textbf{1 hora} no horário fixo diário sem necessidade de sono prévio. É possível deixar espaços vagos para prepará-los mais tarde no mesmo dia (mínimo de \textbf{15 minutos} por sessão). Conjuradores espontâneos (Feiticeiro, Bardo, Assassino) exigem \textbf{8 horas de descanso} e \textbf{15 minutos} de concentração. Espaços gastos nas \textbf{últimas 8 horas} antes do preparo ou recuperação continuam contando contra o limite diário seguinte.\par
+\endgroup
+\vspace{4pt}

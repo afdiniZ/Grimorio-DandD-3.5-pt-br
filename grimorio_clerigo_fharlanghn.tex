@@ -22,6 +22,7 @@
 \usepackage{titlesec}
 \usepackage{microtype}
 \usepackage{graphicx}
+\usepackage{multicol}
 
 \definecolor{CorTitulo}{HTML}{871517}
 \definecolor{CorDestaque}{HTML}{5C0E10}
@@ -77,7 +78,9 @@
 \fancyhf{}
 \fancyhead[L]{\footnotesize\itshape\color{CorDestaque}\leftmark}
 \fancyhead[R]{\footnotesize\itshape\color{CorDestaque}\rightmark}
+\fancyfoot[L]{\scriptsize\hyperlink{sumario-doc}{$\leftarrow$ Sumário}}
 \fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\scriptsize\hyperlink{indice-doc}{Índice $\rightarrow$}}
 \renewcommand{\headrulewidth}{0.5pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{CorLinha}\leaders\hrule height \headrulewidth\hfill}}
 \renewcommand{\footrulewidth}{0pt}
@@ -104,6 +107,7 @@
   \markboth{#1}{Sumário}%
   \phantomsection
   \bookmark[level=0, dest=\@currentHref]{#1}%
+  \hypertarget{sumario-doc}{}%
   \vspace*{-6pt}%
   \noindent{\Huge\bfseries\color{CorTitulo}#1}\par
   \vspace{4pt}%
@@ -209,6 +213,7 @@
     \par\vspace{6pt}%
     \needspace{6\baselineskip}%
   \fi
+  \ifx\grim@curmaglabel\@empty\else\phantomsection\expandafter\label\expandafter{\grim@curmaglabel}\gdef\grim@curmaglabel{}\fi%
   \noindent{\normalsize\bfseries\color{CorTitulo}#1}\par
   \nopagebreak[4]%
   \noindent{\small\itshape\color{CorDestaque}#2}\par
@@ -244,10 +249,17 @@
 \newcommand{\DefinirMagia}[2]{%
   \expandafter\long\expandafter\def\csname grim@magia@#1\endcsname{#2}%
 }
+\newcommand{\grim@curmaglabel}{}
 \newcommand{\ImprimirMagia}[1]{%
   \@ifundefined{grim@magia@#1}{%
     \textbf{[Magia não encontrada: #1]}%
   }{%
+    \@ifundefined{grim@mocc@#1}{%
+      \expandafter\gdef\csname grim@mocc@#1\endcsname{1}%
+    }{%
+      \expandafter\xdef\csname grim@mocc@#1\endcsname{\the\numexpr\csname grim@mocc@#1\endcsname+1\relax}%
+    }%
+    \xdef\grim@curmaglabel{mag:#1:\csname grim@mocc@#1\endcsname}%
     \@nameuse{grim@magia@#1}%
   }%
 }
@@ -324,6 +336,8 @@
 
 \NovoCapituloClasse{Clérigo --- Fharlanghn}
 
+\input{dados/intro_clerigo}
+
 \NovoNivel{Domínios de Fharlanghn}
 \DescricaoDeus{imagens/deuses/fharlanghn.png}{Proteção, Sorte, Viagem}{Fharlanghn (far-lan-gun), o deus das estradas, é Neutro. Seu título é O Morador do Horizonte. Os altares de Fharlanghn são comuns na beira das estradas mais transitadas, pois ele é o deus das viagens, das estradas, das distâncias e do horizonte. Os bardos, os aventureiros viajantes e os mercadores veneram essa divindade. Os domínios associados a Fharlanghn são Sorte, Proteção e Viagem. Sua arma predileta é o bordão.}
 \ImprimirDominio{dominio_da_protecao}
@@ -331,5 +345,8 @@
 \ImprimirDominio{dominio_da_viagem}
 
 \input{capitulos/clerigo_magias_0_9}
+
+
+\input{dados/indices/idx_grimorio_clerigo_fharlanghn}
 
 \end{document}

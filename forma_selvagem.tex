@@ -20,6 +20,7 @@
 \usepackage{needspace}
 \usepackage{fancyhdr}
 \usepackage{microtype}
+\usepackage{multicol}
 
 \definecolor{CorTitulo}{HTML}{871517}
 \definecolor{CorDestaque}{HTML}{5C0E10}
@@ -69,7 +70,9 @@
 \fancyhf{}
 \fancyhead[L]{\footnotesize\itshape\color{CorDestaque}Forma Selvagem --- Druida}
 \fancyhead[R]{\footnotesize\itshape\color{CorDestaque}\rightmark}
+\fancyfoot[L]{\scriptsize\hyperlink{sumario-doc}{$\leftarrow$ Sumário}}
 \fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\scriptsize\hyperlink{indice-doc}{Índice $\rightarrow$}}
 \renewcommand{\headrulewidth}{0.5pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{CorLinha}\leaders\hrule height \headrulewidth\hfill}}
 \renewcommand{\footrulewidth}{0pt}
@@ -150,6 +153,7 @@
     \par\vspace{5pt}%
     \needspace{9\baselineskip}%
   \fi
+  \ifx\grim@curmonlabel\@empty\else\phantomsection\expandafter\label\expandafter{\grim@curmonlabel}\gdef\grim@curmonlabel{}\fi%
   \noindent\colorbox{CorFundo}{%
     \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
       {\small\bfseries\color{CorTitulo}#1}\hfill{\footnotesize\itshape\color{CorDestaque}#2}%
@@ -170,10 +174,17 @@
 \newcommand{\DefinirMonstro}[2]{%
   \expandafter\long\expandafter\def\csname grim@monstro@#1\endcsname{#2}%
 }
+\newcommand{\grim@curmonlabel}{}
 \newcommand{\ImprimirMonstro}[1]{%
   \@ifundefined{grim@monstro@#1}{%
     \textbf{[Monstro não encontrado: #1]}%
   }{%
+    \@ifundefined{grim@monocc@#1}{%
+      \expandafter\gdef\csname grim@monocc@#1\endcsname{1}%
+    }{%
+      \expandafter\xdef\csname grim@monocc@#1\endcsname{\the\numexpr\csname grim@monocc@#1\endcsname+1\relax}%
+    }%
+    \xdef\grim@curmonlabel{mon:#1:\csname grim@monocc@#1\endcsname}%
     \@nameuse{grim@monstro@#1}%
   }%
 }
@@ -236,7 +247,7 @@ A partir do 18\textordmasculine{} nível, o druida torna-se capaz de assumir a f
 \renewcommand{\arraystretch}{1.2}
 \renewcommand{\tabularxcolumn}[1]{m{#1}}
 \rowcolors{2}{CorFundo}{white}
-\noindent\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}m{1.8cm} >{\centering\arraybackslash}m{2.7cm} >{\centering\arraybackslash}m{2.3cm} >{\raggedright\arraybackslash}X@{}}
+\noindent\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}m{1.8cm} >{\centering\arraybackslash}m{2.7cm} >{\centering\arraybackslash}m{2.3cm} >{\raggedright\arraybackslash}X}
 \toprule
 \rowcolor{CorTitulo}\textbf{\color{white}Nível de Druida} & \textbf{\color{white}Usos/Dia (Animal/Planta)} & \textbf{\color{white}Usos/Dia (Elemental)} & \textbf{\color{white}Formas e Tamanhos Liberados (DV $\leq$ Nível de Druida)} \\
 \midrule
@@ -272,6 +283,10 @@ Uma criatura com esta qualidade especial tem a habilidade de assumir uma ou mais
   \item A criatura conserva qualquer habilidade de conjuração que possuía em sua forma original, embora precise ser capaz de falar de forma inteligível para conjurar magias com componentes verbais e possuir mãos semelhantes às humanas para conjurar magias com componentes gestuais.
   \item A criatura fica efetivamente camuflada como uma criatura de sua nova forma e recebe +10 de bônus em testes de Disfarces caso utilize esta habilidade para criar um disfarce.
 \end{itemize}
+
+\input{dados/ref_manobrabilidade_aerea}
+
+\input{dados/ref_capacidade_carga}
 
 \SecaoPrincipal{5\textordmasculine{} Nível}
 
@@ -417,5 +432,8 @@ Uma criatura com esta qualidade especial tem a habilidade de assumir uma ou mais
 \ImprimirMonstro{elemental_ar_enorme}
 \ImprimirMonstro{elemental_fogo_enorme}
 \ImprimirMonstro{elemental_terra_enorme}
+
+
+\input{dados/indices/idx_forma_selvagem}
 
 \end{document}
