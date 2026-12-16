@@ -1,0 +1,292 @@
+\documentclass[10pt,a4paper,oneside]{report}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \usepackage{textcomp}
+\else
+  \usepackage{fontspec}
+\fi
+
+\usepackage[brazilian]{babel}
+\usepackage[a4paper, left=1.9cm, right=1.9cm, top=2.1cm, bottom=2.1cm, headheight=20pt]{geometry}
+\usepackage[table,dvipsnames]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+\definecolor{CorTitulo}{HTML}{871517}
+\definecolor{CorDestaque}{HTML}{5C0E10}
+\definecolor{CorFundo}{HTML}{F7F3EC}
+\definecolor{CorLinha}{HTML}{D4C4AE}
+\definecolor{CorTexto}{HTML}{1E1B18}
+
+\usepackage[
+  unicode,
+  plainpages=false,
+  pageanchor=false,
+  pdfpagelabels=true,
+  colorlinks=true,
+  linktoc=all,
+  linkcolor=CorDestaque,
+  urlcolor=CorDestaque,
+  citecolor=CorDestaque,
+  bookmarks=true,
+  bookmarksnumbered=false,
+  bookmarksopen=true,
+  bookmarksopenlevel=2,
+  pdftitle={Serviçal Abissal --- Algoz (D\&D 3.5)},
+  pdfauthor={D\&D 3.5}
+]{hyperref}
+\usepackage{bookmark}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+\makeatletter
+\renewcommand*\l@section[2]{%
+  \addvspace{5pt}%
+  \begingroup
+    \bfseries\color{CorTitulo}%
+    \@dottedtocline{1}{0pt}{1.5em}{#1}{#2}%
+  \endgroup
+}
+\renewcommand*\l@subsection{\@dottedtocline{2}{1.6em}{2.0em}}
+\renewcommand*\l@subsubsection{\@dottedtocline{3}{3.0em}{2.2em}}
+\makeatother
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\color{CorTexto}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape\color{CorDestaque}Serviçal Abissal --- Algoz}
+\fancyhead[R]{\footnotesize\itshape\color{CorDestaque}\rightmark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{CorLinha}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+\makeatletter
+\newif\ifdoc@firstsec
+\doc@firstsectrue
+\newif\ifdoc@afterhdr
+
+\newcommand{\SecaoPrincipal}[1]{%
+  \ifdoc@firstsec
+    \doc@firstsecfalse
+  \else
+    \clearpage
+  \fi
+  \stepcounter{section}%
+  \setcounter{subsection}{0}%
+  \setcounter{subsubsection}{0}%
+  \phantomsection
+  \addcontentsline{dtoc}{section}{#1}%
+  \bookmark[level=0, dest=\@currentHref]{#1}%
+  \markright{#1}%
+  \noindent{\Large\bfseries\color{CorTitulo}#1}\par
+  \nopagebreak[4]%
+  \vspace{2pt}%
+  {\color{CorTitulo}\hrule height 1.2pt}\par
+  \nopagebreak[4]%
+  \vspace{8pt}\nopagebreak[4]%
+}
+
+\newcommand{\Subsecao}[1]{%
+  \par\vspace{10pt}%
+  \Needspace{14\baselineskip}%
+  \stepcounter{subsection}%
+  \setcounter{subsubsection}{0}%
+  \phantomsection
+  \addcontentsline{dtoc}{subsection}{#1}%
+  \bookmark[level=1, dest=\@currentHref]{#1}%
+  \noindent{\large\bfseries\color{CorDestaque}#1}\par
+  \nopagebreak[4]%
+  \vspace{1.5pt}%
+  {\color{CorLinha}\hrule height 0.7pt}\par
+  \nopagebreak[4]%
+  \vspace{5pt}\nopagebreak[4]%
+  \doc@afterhdrtrue
+}
+
+\newenvironment{BlocoMonstro}[2]{%
+  \ifdoc@afterhdr
+    \doc@afterhdrfalse
+    \nopagebreak[4]%
+  \else
+    \par\vspace{5pt}%
+    \needspace{9\baselineskip}%
+  \fi
+  \noindent\colorbox{CorFundo}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      {\small\bfseries\color{CorTitulo}#1}\hfill{\footnotesize\itshape\color{CorDestaque}#2}%
+    }%
+  }\par\nopagebreak[4]\vspace{2pt}\nopagebreak[4]%
+  \begingroup\footnotesize\setlength{\parskip}{1.8pt}%
+}{%
+  \endgroup
+  \par\vspace{3pt}%
+  {\color{CorLinha}\hrule height 0.35pt}%
+  \vspace{2pt}%
+}
+
+\newcommand{\CampoMonstro}[2]{%
+  \noindent\textbf{#1:} #2\par\nopagebreak[2]%
+}
+
+\newcommand{\DefinirMonstro}[2]{%
+  \expandafter\long\expandafter\def\csname grim@monstro@#1\endcsname{#2}%
+}
+\newcommand{\ImprimirMonstro}[1]{%
+  \@ifundefined{grim@monstro@#1}{%
+    \textbf{[Monstro não encontrado: #1]}%
+  }{%
+    \@nameuse{grim@monstro@#1}%
+  }%
+}
+\makeatother
+
+\input{dados/monstros}
+
+\begin{document}
+
+\pagenumbering{roman}
+\pagestyle{empty}
+\thispagestyle{empty}
+\phantomsection
+\hypertarget{sumario-doc}{}
+\bookmark[level=0, dest=sumario-doc]{Sumário}
+\vspace*{-6pt}
+\noindent{\Huge\bfseries\color{CorTitulo}Serviçal Abissal --- Algoz}\par
+\vspace{4pt}
+{\color{CorTitulo}\hrule height 1.5pt}
+\vspace{10pt}
+\noindent{\Large\bfseries\color{CorTitulo}Sumário}\par
+\vspace{4pt}
+\begingroup
+  \setlength{\parskip}{1.5pt}
+  \small
+  \makeatletter
+  \@starttoc{dtoc}
+  \makeatother
+\endgroup
+
+\clearpage
+\pagenumbering{arabic}
+\pagestyle{fancy}
+
+\SecaoPrincipal{Serviçal Abissal}
+
+Ao atingir o 5\textordmasculine{} nível de algoz (ou em qualquer nível subsequente), um algoz pode invocar uma das seguintes criaturas abissais para servi-lo: cavalo (leve ou pesado), corvo, gato, morcego, pônei, rato atroz ou sapo. Essa criatura pode ser usada como guardião (como um morcego), ajudante (como um gato) ou montaria (como um cavalo). O serviçal do algoz adquire ainda Dados de Vida e habilidades especiais com base no nível de personagem do algoz (veja a tabela abaixo).
+
+Um algoz pode ter apenas um serviçal abissal por vez. Se o serviçal do algoz morrer, ele poderá invocar outro após um ano e um dia. O novo serviçal abissal possui todas as habilidades acumuladas correspondentes a um serviçal do nível atual do algoz.
+
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.25}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\rowcolors{2}{CorFundo}{white}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\centering\arraybackslash}m{2.2cm} >{\centering\arraybackslash}m{1.6cm} >{\centering\arraybackslash}m{1.8cm} >{\centering\arraybackslash}m{1.2cm} >{\centering\arraybackslash}m{1.0cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\rowcolor{CorTitulo}\textbf{\color{white}Nível de Personagem} & \textbf{\color{white}DV Adicional} & \textbf{\color{white}Armadura Natural} & \textbf{\color{white}Força} & \textbf{\color{white}Int.} & \textbf{\color{white}Especial} \\
+\midrule
+12\textordmasculine{} ou menos & +2 & +1 & +1 & 6 & Vínculo empático, evasão aprimorada, partilhar testes de resistência, partilhar magias \\
+13\textordmasculine{}--15\textordmasculine{} & +4 & +3 & +2 & 7 & Falar com o algoz \\
+16\textordmasculine{}--18\textordmasculine{} & +6 & +5 & +3 & 8 & Laço de sangue \\
+19\textordmasculine{}--20\textordmasculine{} & +8 & +7 & +4 & 9 & Resistência à Magia \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\par\vspace{6pt}
+
+\noindent\textbf{Nível de Personagem:} O nível total de personagem do algoz (seus níveis de algoz somados aos seus níveis em classes anteriores).
+
+\noindent\textbf{DV Adicional:} Dados de Vida (d8) adicionais, cada qual recebendo o modificador de Constituição normalmente. Dados de Vida adicionais melhoram o bônus base de ataque e os bônus base de testes de resistência do serviçal normalmente.
+
+\noindent\textbf{Armadura Natural:} O valor indicado é um aumento no bônus de armadura natural existente do serviçal.
+
+\noindent\textbf{Força:} Adicione esse valor à pontuação de Força do serviçal.
+
+\noindent\textbf{Int.:} A pontuação de Inteligência do serviçal. (Um serviçal abissal é mais astuto do que animais normais de sua espécie.)
+
+\noindent\textbf{Vínculo Empático (Sob):} O algoz possui um vínculo empático com seu serviçal até uma distância máxima de 1,5 km. O algoz não pode enxergar através dos olhos do serviçal, mas eles podem se comunicar empaticamente. Devido à natureza limitada do vínculo, apenas conteúdos emocionais gerais (como medo, fome, felicidade, curiosidade) podem ser transmitidos. Note que a baixa Inteligência do serviçal abissal de um algoz de nível baixo limita o que a criatura consegue compreender ou comunicar, e mesmo serviçais inteligentes percebem o mundo de modo diferente dos humanos, portanto mal-entendidos são sempre possíveis. Por causa do vínculo empático entre o serviçal e o algoz, o algoz possui a mesma conexão com um local ou item que seu serviçal possui.
+
+\noindent\textbf{Evasão Aprimorada (Ext):} Se o serviçal for submetido a um ataque que normalmente permita um teste de resistência de Reflexos para reduzir o dano à metade, ele não sofre nenhum dano se obtiver sucesso no teste de resistência e apenas metade do dano em caso de falha.
+
+\noindent\textbf{Partilhar Testes de Resistência:} Para cada um de seus testes de resistência, o serviçal usa seu próprio bônus base de resistência ou o do algoz, o que for maior. O serviçal aplica seus próprios modificadores de habilidade aos testes de resistência e não partilha quaisquer outros bônus em testes de resistência que o algoz possa possuir (de itens mágicos ou talentos, por exemplo).
+
+\noindent\textbf{Partilhar Magias:} À escolha do algoz, qualquer magia (mas não habilidades similares à magia) conjurada sobre si mesmo também pode afetar seu serviçal. O serviçal deve estar a até 1,5 m do algoz no momento da conjuração para receber o benefício. Caso a magia tenha duração diferente de instantânea, deixa de afetar o serviçal se este se afastar a mais de 1,5 m e não volta a afetá-lo mesmo que retorne ao algoz antes que a duração expire. Além disso, o algoz pode conjurar uma magia com alvo ``Você'' sobre seu serviçal (como uma magia de alcance toque) em vez de sobre si mesmo. Um algoz e seu serviçal podem partilhar magias mesmo que as magias normalmente não afetem criaturas do tipo do serviçal (besta mágica).
+
+\noindent\textbf{Falar com o Algoz (Ext):} Se o nível de personagem do algoz for 13\textordmasculine{} ou superior, o algoz e o serviçal podem se comunicar verbalmente como se estivessem usando um idioma em comum. Outras criaturas não compreendem essa comunicação sem auxílio mágico.
+
+\noindent\textbf{Laço de Sangue (Ext):} Se o nível de personagem do algoz for 16\textordmasculine{} ou superior, o serviçal recebe +2 de bônus em todas as jogadas de ataque, testes de perícia/habilidade e testes de resistência caso testemunhe o algoz sendo ameaçado ou ferido. Esse bônus dura enquanto a ameaça for imediata e aparente.
+
+\noindent\textbf{Resistência à Magia (Ext):} Se o nível de personagem do algoz for 19\textordmasculine{} ou superior, o serviçal adquire resistência à magia igual ao nível de personagem do algoz + 5. Para afetar o serviçal com uma magia, outro conjurador precisa obter um resultado em um teste de nível de conjurador (1d20 + nível de conjurador) igual ou superior à resistência à magia do serviçal.
+
+\vspace{8pt}
+\ImprimirMonstro{algoz_cavalo_leve_abissal}
+\ImprimirMonstro{algoz_cavalo_pesado_abissal}
+\ImprimirMonstro{fam_corvo_abissal}
+\ImprimirMonstro{fam_gato_abissal}
+\ImprimirMonstro{fam_morcego_abissal}
+\ImprimirMonstro{algoz_ponei_abissal}
+\ImprimirMonstro{algoz_rato_atroz_abissal}
+\ImprimirMonstro{fam_sapo_abissal}
+
+\SecaoPrincipal{Montarias Abissais (Livro do Mestre)}
+
+As tabelas de Montarias Incomuns do \textit{Livro do Mestre} listam duas montarias abissais adicionais adequadas para cavaleiros malignos (como algozes), com suas capacidades de carga abaixo:
+
+\vspace{4pt}
+\noindent\begin{minipage}{\linewidth}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\rowcolors{2}{CorFundo}{white}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X >{\centering\arraybackslash}m{2.8cm} >{\centering\arraybackslash}m{1.4cm} >{\centering\arraybackslash}m{1.8cm} >{\centering\arraybackslash}m{2.2cm}@{}}
+\toprule
+\rowcolor{CorTitulo}\textbf{\color{white}Montaria} & \textbf{\color{white}Cavaleiro} & \textbf{\color{white}For} & \textbf{\color{white}Voo} & \textbf{\color{white}Carga} \\
+\midrule
+Cavalo de Guerra Leve Abissal & Médio & 16 & Não & 345 kg \\
+Cachorro de Montaria Abissal & Pequeno & 15 & Não & 150 kg \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+
+\Subsecao{Cavaleiro Médio}
+\ImprimirMonstro{algoz_cavalo_de_guerra_leve_abissal}
+
+\Subsecao{Cavaleiro Pequeno}
+\ImprimirMonstro{algoz_cachorro_de_montaria_abissal}
+
+\SecaoPrincipal{Companheiro Morto-Vivo (Paladino Caído)}
+
+\noindent\textbf{Paladino Caído (9--10 níveis de Paladino):} Além do serviçal abissal, um algoz que possua 9 ou 10 níveis de paladino caído adquire (ao atingir o 5\textordmasculine{} nível de algoz) um esqueleto ou zumbi de tamanho Médio como companheiro. Essa criatura não pode ser expulsa nem fascinada e recebe todos os bônus especiais de um serviçal abissal (conforme a tabela na página 1) à medida que o algoz avança de nível.
+
+\vspace{6pt}
+\ImprimirMonstro{modelo_esqueleto}
+\ImprimirMonstro{modelo_zumbi}
+
+\end{document}

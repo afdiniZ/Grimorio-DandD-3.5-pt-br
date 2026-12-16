@@ -26,7 +26,7 @@
   \CampoMagia{Teste de Resistência}{Nenhum}
   \CampoMagia{Resistência à Magia}{Não}
   \SeparadorMagia
-  Essa transmutação faz com que uma arma acerte inimigos malignos com verdadeira precisão. A arma é tratada como se tivesse +1 de bônus de melhoria para ultrapassar a Redução de Dano de criatura malignas ou para atacar criaturas incorpóreas malignas (embora esta magia não conceda nenhum bônus de melhoria). Além disso, a arma é considerada sagrada, possuindo efeitos especiais contra cenas criaturas, particularmente contra seres planares malignos (esse efeito neutraliza e se sobrepõe a qualquer outra tendência que a arma possui). As flechas ou virotes individuais podem ser transmutados, mas as armas de projétil (como os arcos) transmutadas não conferem os benefícios aos projéteis que disparam.
+  Essa transmutação faz com que uma arma acerte inimigos malignos com verdadeira precisão. A arma é tratada como se tivesse +1 de bônus de melhoria para ultrapassar a Redução de Dano de criatura malignas ou para atacar criaturas incorpóreas malignas (embora esta magia não conceda nenhum bônus de melhoria). Além disso, a arma é considerada sagrada, possuindo efeitos especiais contra certas criaturas, particularmente contra seres planares malignos (esse efeito neutraliza e se sobrepõe a qualquer outra tendência que a arma possui). As flechas ou virotes individuais podem ser transmutados, mas as armas de projétil (como os arcos) transmutadas não conferem os benefícios aos projéteis que disparam.
 
   Além disso, todas as avaliações de sucessos decisivos contra inimigos maus são automaticamente bem-sucedidas (portanto, toda ameaça é um sucesso decisivo). Esta transmutação não pode afetar armas que já tenham efeitos mágicos relacionados a sucessos decisivos, como uma arma afiada ou uma espada vorpal.
 \end{BlocoMagia}
@@ -12589,5 +12589,129 @@ Se a duração da magia terminar enquanto o conjurador ainda estiver no ar, o ef
   \CampoMagia{Duração}{1 hora/nível (D)}
   \SeparadorMagia
   Conjurando zona de silêncio o personagem manipula as ondas sonoras em sua volta. Dessa forma ele e quem estiver dentro da área da magia podem conversar normalmente, entretanto ninguém de fora poderá ouvir suas vozes e nem outros barulhos, incluindo efeitos de magia dependente de idioma ou sônicos (como \textit{comando} e \textit{grito}). Esse efeito é centrado no conjurador e se move com ele. Qualquer um que entre na área imediatamente se torna alvo desse efeito, mas os que a deixam não são mais afetados. Observe, no entanto, que um sucesso em um teste de Observar para ler lábios pode ainda assim revelar o que está sendo dito dentro da zona de silêncio.
+\end{BlocoMagia}
+}
+
+\DefinirMagia{corromper_arma}{%
+\begin{BlocoMagia}{Corromper Arma}{Transmutação}
+  \CampoMagia{Nível}{Algoz 1}
+  \CampoMagia{Componentes}{V, G}
+  \CampoMagia{Tempo de Execução}{1 ação padrão}
+  \CampoMagia{Alcance}{Toque}
+  \CampoMagia{Alvo}{Arma tocada}
+  \CampoMagia{Duração}{1 minuto/nível}
+  \CampoMagia{Teste de Resistência}{Nenhum}
+  \CampoMagia{Resistência à Magia}{Não}
+  \SeparadorMagia
+  Esta transmutação é o oposto da magia de paladino \textit{abençoar arma} e faz com que uma arma acerte inimigos bons com verdadeira precisão. A arma é tratada como se possuísse +1 de bônus de melhoria para superar a Redução de Dano de criaturas boas ou para atingir criaturas incorpóreas boas (embora esta magia não conceda um bônus de melhoria real). Além disso, a arma torna-se maligna, o que significa que pode superar a Redução de Dano de certas criaturas, particularmente extraplanares bons (esse efeito anula e se sobrepõe a qualquer outra tendência que a arma possa possuir). Flechas ou virotes individuais podem ser transmutados, mas armas de projétil afetadas (como arcos) não conferem o benefício aos projéteis que disparam.
+
+  Além disso, todas as jogadas de confirmação de sucessos decisivos contra inimigos bons são automaticamente bem-sucedidas (portanto, toda ameaça é um sucesso decisivo). Este último efeito não se aplica a nenhuma arma que já possua um efeito mágico relacionado a sucessos decisivos, como uma arma afiada ou uma espada vorpal.
+\end{BlocoMagia}
+}
+
+\DefinirMagia{invocar_criaturas_i_algoz}{%
+\begin{BlocoMagia}{Invocar Criaturas I (Apenas Criaturas Malignas)}{Conjuração (Invocação) [Mal; veja texto]}
+  \CampoMagia{Nível}{Algoz 1}
+  \CampoMagia{Componentes}{V, G, FD}
+  \CampoMagia{Tempo de Execução}{1 rodada}
+  \CampoMagia{Alcance}{Curto (7,5 m + 1,5 m/2 níveis)}
+  \CampoMagia{Efeito}{Uma criatura maligna invocada}
+  \CampoMagia{Duração}{1 rodada/nível (D)}
+  \CampoMagia{Teste de Resistência}{Nenhum}
+  \CampoMagia{Resistência à Magia}{Não}
+  \SeparadorMagia
+  Esta magia invoca uma criatura extraplanar maligna da lista de 1\textordmasculine{} nível apresentada abaixo. Ela aparece no local escolhido dentro do alcance e age imediatamente no turno do conjurador, atacando seus oponentes com o melhor de suas habilidades. Se o algoz puder se comunicar com a criatura, pode ordenar que não ataque, ataque um inimigo específico ou execute outras tarefas. O algoz escolhe qual criatura invocar e pode mudar sua escolha sempre que conjurar a magia.
+
+  Nenhuma criatura pode ser invocada em um ambiente incapaz de suportá-la (criaturas aquáticas exigem um ambiente aquático). Uma criatura invocada não pode invocar ou conjurar outras criaturas, não pode usar efeitos de \textit{teletransporte} ou \textit{viagem planar} e não pode conjurar magias ou habilidades similares à magia que exijam componentes materiais caros ou custo de XP. Quando esta magia é usada para invocar uma criatura com o subtipo Ordem, Caos ou Mal, ela adquire esses mesmos descritores.
+  \SecaoMonstrosMagia{Estatísticas das Criaturas Malignas --- Invocar Criaturas I}
+  \ImprimirMonstro{sm_rato_atroz_abissal}
+  \ImprimirMonstro{sm_corvo_abissal}
+  \ImprimirMonstro{sm_centopeia_monstruosa_media_abissal}
+  \ImprimirMonstro{sm_escorpiao_monstruoso_pequeno_abissal}
+  \ImprimirMonstro{sm_falcao_abissal}
+  \ImprimirMonstro{sm_aranha_monstruosa_pequena_abissal}
+  \ImprimirMonstro{sm_polvo_abissal}
+  \ImprimirMonstro{sm_cobra_vibora_pequena_abissal}
+\end{BlocoMagia}
+}
+
+\DefinirMagia{invocar_criaturas_ii_algoz}{%
+\begin{BlocoMagia}{Invocar Criaturas II (Apenas Criaturas Malignas)}{Conjuração (Invocação) [Mal; veja texto]}
+  \CampoMagia{Nível}{Algoz 2}
+  \CampoMagia{Componentes}{V, G, FD}
+  \CampoMagia{Tempo de Execução}{1 rodada}
+  \CampoMagia{Alcance}{Curto (7,5 m + 1,5 m/2 níveis)}
+  \CampoMagia{Efeito}{Uma ou mais criaturas malignas invocadas, todas a menos de 9 m entre si}
+  \CampoMagia{Duração}{1 rodada/nível (D)}
+  \CampoMagia{Teste de Resistência}{Nenhum}
+  \CampoMagia{Resistência à Magia}{Não}
+  \SeparadorMagia
+  Esta magia invoca uma criatura extraplanar maligna da lista de 2\textordmasculine{} nível apresentada abaixo ou 1d3 criaturas do mesmo tipo da lista maligna de 1\textordmasculine{} nível. As criaturas aparecem nos locais escolhidos dentro do alcance (todas a até 9 m entre si) e agem imediatamente no turno do conjurador, atacando seus oponentes com o melhor de suas habilidades. Se o algoz puder se comunicar com uma criatura invocada, pode ordenar que não ataque, ataque um inimigo específico ou execute outras tarefas.
+
+  Nenhuma criatura pode ser invocada em um ambiente incapaz de suportá-la (criaturas aquáticas exigem um ambiente aquático). Uma criatura invocada não pode invocar ou conjurar outras criaturas, não pode usar efeitos de \textit{teletransporte} ou \textit{viagem planar} e não pode conjurar magias ou habilidades similares à magia que exijam componentes materiais caros ou custo de XP. Quando esta magia é usada para invocar uma criatura com o subtipo Ordem, Caos ou Mal, ela adquire esses mesmos descritores.
+  \SecaoMonstrosMagia{Estatísticas das Criaturas Malignas --- Invocar Criaturas II}
+  \ImprimirMonstro{lemure}
+  \ImprimirMonstro{sm_lula_abissal}
+  \ImprimirMonstro{sm_lobo_abissal}
+  \ImprimirMonstro{sm_centopeia_monstruosa_grande_abissal}
+  \ImprimirMonstro{sm_escorpiao_monstruoso_medio_abissal}
+  \ImprimirMonstro{sm_tubarao_medio_abissal}
+  \ImprimirMonstro{sm_aranha_monstruosa_media_abissal}
+  \ImprimirMonstro{sm_cobra_vibora_media_abissal}
+\end{BlocoMagia}
+}
+
+\DefinirMagia{invocar_criaturas_iii_algoz}{%
+\begin{BlocoMagia}{Invocar Criaturas III (Apenas Criaturas Malignas)}{Conjuração (Invocação) [Mal; veja texto]}
+  \CampoMagia{Nível}{Algoz 3}
+  \CampoMagia{Componentes}{V, G, FD}
+  \CampoMagia{Tempo de Execução}{1 rodada}
+  \CampoMagia{Alcance}{Curto (7,5 m + 1,5 m/2 níveis)}
+  \CampoMagia{Efeito}{Uma ou mais criaturas malignas invocadas, todas a menos de 9 m entre si}
+  \CampoMagia{Duração}{1 rodada/nível (D)}
+  \CampoMagia{Teste de Resistência}{Nenhum}
+  \CampoMagia{Resistência à Magia}{Não}
+  \SeparadorMagia
+  Esta magia invoca uma criatura extraplanar maligna da lista de 3\textordmasculine{} nível apresentada abaixo, 1d3 criaturas do mesmo tipo da lista maligna de 2\textordmasculine{} nível ou 1d4+1 criaturas do mesmo tipo da lista maligna de 1\textordmasculine{} nível. As criaturas aparecem nos locais escolhidos dentro do alcance (todas a até 9 m entre si) e agem imediatamente no turno do conjurador, atacando seus oponentes com o melhor de suas habilidades. Se o algoz puder se comunicar com uma criatura invocada, pode ordenar que não ataque, ataque um inimigo específico ou execute outras tarefas.
+
+  Nenhuma criatura pode ser invocada em um ambiente incapaz de suportá-la (criaturas aquáticas exigem um ambiente aquático). Uma criatura invocada não pode invocar ou conjurar outras criaturas, não pode usar efeitos de \textit{teletransporte} ou \textit{viagem planar} e não pode conjurar magias ou habilidades similares à magia que exijam componentes materiais caros ou custo de XP. Quando esta magia é usada para invocar uma criatura com o subtipo Ordem, Caos, Fogo ou Mal, ela adquire esses mesmos descritores.
+  \SecaoMonstrosMagia{Estatísticas das Criaturas Malignas --- Invocar Criaturas III}
+  \ImprimirMonstro{sm_gorila_abissal}
+  \ImprimirMonstro{sm_arminho_atroz_abissal}
+  \ImprimirMonstro{cao_infernal}
+  \ImprimirMonstro{sm_cobra_constritora_abissal}
+  \ImprimirMonstro{sm_javali_abissal}
+  \ImprimirMonstro{sm_morcego_atroz_abissal}
+  \ImprimirMonstro{sm_centopeia_monstruosa_enorme_abissal}
+  \ImprimirMonstro{sm_crocodilo_abissal}
+  \ImprimirMonstro{dretch}
+  \ImprimirMonstro{sm_cobra_vibora_grande_abissal}
+  \ImprimirMonstro{sm_carcaju_abissal}
+\end{BlocoMagia}
+}
+
+\DefinirMagia{invocar_criaturas_iv_algoz}{%
+\begin{BlocoMagia}{Invocar Criaturas IV (Apenas Criaturas Malignas)}{Conjuração (Invocação) [Mal; veja texto]}
+  \CampoMagia{Nível}{Algoz 4}
+  \CampoMagia{Componentes}{V, G, FD}
+  \CampoMagia{Tempo de Execução}{1 rodada}
+  \CampoMagia{Alcance}{Curto (7,5 m + 1,5 m/2 níveis)}
+  \CampoMagia{Efeito}{Uma ou mais criaturas malignas invocadas, todas a menos de 9 m entre si}
+  \CampoMagia{Duração}{1 rodada/nível (D)}
+  \CampoMagia{Teste de Resistência}{Nenhum}
+  \CampoMagia{Resistência à Magia}{Não}
+  \SeparadorMagia
+  Esta magia invoca uma criatura extraplanar maligna da lista de 4\textordmasculine{} nível apresentada abaixo, 1d3 criaturas do mesmo tipo da lista maligna de 3\textordmasculine{} nível ou 1d4+1 criaturas do mesmo tipo de qualquer lista maligna de nível inferior (1\textordmasculine{} ou 2\textordmasculine{} nível). As criaturas aparecem nos locais escolhidos dentro do alcance (todas a até 9 m entre si) e agem imediatamente no turno do conjurador, atacando seus oponentes com o melhor de suas habilidades. Se o algoz puder se comunicar com uma criatura invocada, pode ordenar que não ataque, ataque um inimigo específico ou execute outras tarefas.
+
+  Nenhuma criatura pode ser invocada em um ambiente incapaz de suportá-la (criaturas aquáticas exigem um ambiente aquático). Uma criatura invocada não pode invocar ou conjurar outras criaturas, não pode usar efeitos de \textit{teletransporte} ou \textit{viagem planar} e não pode conjurar magias ou habilidades similares à magia que exijam componentes materiais caros ou custo de XP. Quando esta magia é usada para invocar uma criatura com o subtipo Ordem, Caos ou Mal, ela adquire esses mesmos descritores.
+  \SecaoMonstrosMagia{Estatísticas das Criaturas Malignas --- Invocar Criaturas IV}
+  \ImprimirMonstro{sm_lobo_atroz_abissal}
+  \ImprimirMonstro{sm_vespa_gigante_abissal}
+  \ImprimirMonstro{sm_louva_a_deus_gigante_abissal}
+  \ImprimirMonstro{sm_tubarao_grande_abissal}
+  \ImprimirMonstro{cao_yeth}
+  \ImprimirMonstro{sm_aranha_monstruosa_grande_abissal}
+  \ImprimirMonstro{sm_cobra_vibora_enorme_abissal}
+  \ImprimirMonstro{uivante}
 \end{BlocoMagia}
 }
