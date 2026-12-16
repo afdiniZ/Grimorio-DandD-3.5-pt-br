@@ -12,21 +12,21 @@
   \par\vspace{3pt}\nopagebreak[4]%
   \noindent{\footnotesize\bfseries\color{CorDestaque}Tabela de Referência --- Efeitos do Vento}\par\nopagebreak[4]%
   \vspace{1.5pt}\nopagebreak[4]%
-  {\scriptsize\setlength{\tabcolsep}{3.5pt}%
-  \begin{tabularx}{\linewidth}{l c c c c X}
+  {\scriptsize\setlength{\tabcolsep}{3pt}%
+  \begin{tabularx}{\linewidth}{l c c X c}
   \toprule
-  \rowcolor{CorFundo}\textbf{Força do Vento} & \textbf{Velocidade} & \textbf{Atq.\ Dist.} & \textbf{Detido} & \textbf{Levado} & \textbf{Fortitude / Efeitos Adicionais} \\
+  \rowcolor{CorFundo}\textbf{Força do Vento} & \textbf{Velocidade} & \textbf{Atq.\ Dist.} & \textbf{Efeito por Tamanho / Chamas / Ouvir} & \textbf{CD Fort} \\
   \midrule
-  Leve & 0--16 km/h & --- & --- & --- & Sem efeito mecânico. \\
-  \rowcolor{CorFundo}Moderado & 17--32 km/h & --- & --- & --- & 50\% de apagar velas; dispersa névoas em 4 rod. \\
-  Forte & 33--48 km/h & $-2$ & Ínfimo & --- & Apaga chamas desprotegidas; dispersa névoas em 1 rod. \\
-  \rowcolor{CorFundo}Severo & 49--80 km/h & $-4$ & Miúdo & Ínfimo & CD 10; apaga chamas; $-4$ em Ouvir. \\
-  Vendaval & 81--120 km/h & Impossível* & Médio & Pequeno & CD 15; derruba árvores pequenas; $-8$ em Ouvir. \\
-  \rowcolor{CorFundo}Furacão & 121--280 km/h & Impossível* & Enorme & Médio & CD 18; arranca árvores; Ouvir impossível. \\
-  Tornado & 281+ km/h & Impossível & Imenso & Grande & CD 20; suga criaturas ($+$1d10 rod., 6d6/rod.); Ouvir impossível. \\
+  Leve & 0--15 km/h & --- & Sem efeito mecânico. & --- \\
+  \rowcolor{CorFundo}Moderado & 16--32 km/h & --- & 50\% apaga velas; dispersa névoas em 4 rod. & --- \\
+  Forte & 33--48 km/h & $-2$ & Miúdo ou menor: derrubado. Apaga chamas livres; $-2$ Ouvir; dispersa névoas em 1 rod. & 10 \\
+  \rowcolor{CorFundo}Severo & 49--80 km/h & $-4$ & Miúdo ou menor: levado; Peq.: derrubado; Méd.: detido. 50\% apaga prot.; $-4$ Ouvir. & 15 \\
+  Vendaval & 81--120 km/h & Imp.* & Peq. ou menor: levado; Méd.: derrubado; Gr./En.: detido. 75\% apaga prot.; $-8$ Ouvir. & 18 \\
+  \rowcolor{CorFundo}Furacão & 121--280 km/h & Imp.* & Méd. ou menor: levado; Gr.: derrubado; En.: detido. Apaga todas as chamas; Ouvir imp. & 20 \\
+  Tornado & 281--480 km/h & Imp. & Gr. ou menor: levado/sugado (1d10 rod., 6d6/rod.); En.: derr.; Im./Col.: detido. Ouvir imp. & 30 \\
   \bottomrule
   \end{tabularx}%
-  \par\vspace{1pt}\noindent\textit{*Armas de cerco sofrem $-4$ em vendaval e $-8$ em furacão. Detido: não avança contra o vento (voadores recuam 1d6$\times$1,5 m). Levado: solo cai e rola 1d4$\times$3 m (1d4 não-letal/3 m); voador recua 2d6$\times$3 m (2d6 não-letal).}}%
+  \par\vspace{1pt}\noindent\textit{*Armas de cerco sofrem $-4$ em vendaval e $-8$ em furacão (impossível em tornado). Criaturas voando contam como uma categoria menor. Detido: não avança (voador recua 1d6$\times$1,5 m). Derrubado: cai no chão (voador recua 1d6$\times$3 m). Levado: cai e rola 1d4$\times$3 m sofrendo 1d4 não-letal/3 m (voador recua 2d6$\times$3 m sofrendo 2d6 não-letal).}}%
   \par\vspace{2pt}%
 }
 \providecommand{\TabelaDurezaMagia}{%
@@ -199,7 +199,7 @@ Diversas conjurações desta magia sobre o mesmo assunto feitas pelo mesmo perso
 
 \DefinirMagia{agilidade_do_gato}{%
 \begin{BlocoMagia}{Agilidade do Gato}{Transmutação}
-  \CampoMagia{Nível}{Brd 2, Drd 2, Rgr 2, Fet/Mag 2}
+  \CampoMagia{Nível}{Ass 2, Brd 2, Drd 2, Rgr 2, Fet/Mag 2}
   \CampoMagia{Componentes}{V, G, M}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
@@ -386,7 +386,7 @@ Quando a transformação ocorre, o equipamento do personagem continua vestido ou
 
 \DefinirMagia{alterar_se}{%
 \begin{BlocoMagia}{Alterar-se}{Transmutação}
-  \CampoMagia{Nível}{Brd 2, Fet/Mag 2}
+  \CampoMagia{Nível}{Ass 2, Brd 2, Fet/Mag 2}
   \CampoMagia{Componentes}{V, G}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Pessoal}
@@ -403,7 +403,7 @@ Quando a transformação ocorre, o equipamento do personagem continua vestido ou
 
   O conjurador não recebe nenhum ataque ou qualidade especial extraordinário que não esteja relacionado com as qualidades físicas, como visão no escuro, visão na penumbra, percepção às cegas, cura acelerada, regeneração, faro, etc. O conjurador não recebe nenhum ataque ou qualidade especial sobrenatural ou similar a magia da nova forma. O tipo e subtipo do conjurador permanecem os mesmos, independente da transformação. É impossível assumir a forma de qualquer criatura que pertença a um modelo, mesmo que o modelo não altere o tipo ou subtipo da criatura.
 
-  É possível alterar livremente as qualidades físicas especificas da nova forma (como cor e textura de cabelo ou cor da pele) dentro das opções normais para aquele tipo de criatura. As características físicas significantes da nova forma (como altura, peso e sexo) também estio sob controle do conjurador, mas devem estar dentro dos limites da nova forma. O personagem estará efetivamente disfarçado como um membro comum da raça de sua nova forma. Se usar esta magia para criar um disfarce, o personagem recebe +10 de bônus nos testes de Disfarces.
+  É possível alterar livremente as qualidades físicas específicas da nova forma (como cor e textura de cabelo ou cor da pele) dentro das opções normais para aquele tipo de criatura. As características físicas significantes da nova forma (como altura, peso e sexo) também estio sob controle do conjurador, mas devem estar dentro dos limites da nova forma. O personagem estará efetivamente disfarçado como um membro comum da raça de sua nova forma. Se usar esta magia para criar um disfarce, o personagem recebe +10 de bônus nos testes de Disfarces.
 
   Quando a mudança ocorre, seu equipamento (se houver), continua vestido ou carregado pela nova forma (se ela for capaz de vestir ou carregar o item), ou se funde na nova forma e se torna temporariamente ineficaz. Quando voltar para sua forma verdadeira, quaisquer objetos previamente fundidos na nova forma reaparecerão no mesmo local do corpo do personagem que ocupavam previamente, tornando-se novamente funcionais. Quaisquer novos itens que ele vestiu ou apanhou enquanto assumia a nova forma, mas é incapaz de carregar na forma normal, cairão no chão e aqueles que o personagem consegue vestir ou carregar com uma parte do corpo (boca, mãos ou similares) em ambas as formas estarão no mesmo lugar quando ele retornar para sua forma verdadeira. Qualquer parte do corpo ou pedaço do equipamento que for separado do personagem reverterá à forma verdadeira.
   \SecaoEfeitosMagia
@@ -778,7 +778,7 @@ Ao concluir a tarefa, basta a criatura informar o conjurador para ser enviada in
 
   Esta magia não afeta criaturas do tipo planta (como Entes), assim como também não afeta material vegetal morto (como uma túnica de algodão ou uma corda de cânhamo).
 
-  \textit{Constrição:} Como alternativa, é possível imbuir um grau de mobilidade a todas as plantas dentro do alcance, permitindo que elas se entrelacem nas criaturas na área afetada. Este uso da magia duplica o efeito da magia contrição. A Resistência à Magia não impede que as criaturas sejam enredadas. Esse efeito permanece ativo durante uma hora por nível de conjurador.
+  \textit{Constrição:} Como alternativa, é possível imbuir um grau de mobilidade a todas as plantas dentro do alcance, permitindo que elas se entrelacem nas criaturas na área afetada. Este uso da magia duplica o efeito da magia \RefMagia{constricao}{constrição}. A Resistência à Magia não impede que as criaturas sejam enredadas. Esse efeito permanece ativo durante uma hora por nível de conjurador.
   \SecaoEfeitosMagia
   \EfeitoMagia{Enredado}{Movimento dificultado (ou impedido se preso a objeto imóvel ou retido por força oposta); desloca-se à metade da velocidade, não pode correr nem realizar investida, sofre -2 de penalidade em todas as jogadas de ataque e -4 de penalidade na Destreza. Para conjurar uma magia enquanto enredada, precisa vencer um teste de Concentração (CD 15 + nível da magia) ou perde a magia.}
   \EfeitoMagia{Resistência à Magia (Ext)}{Para afetar a criatura com uma magia ou habilidade similar a magia (que permita RM), o conjurador deve vencer um teste de nível de conjurador (1d20 + nível de conjurador >= RM). Não afeta habilidades extraordinárias nem sobrenaturais, nem impede os próprios efeitos da criatura. Reduzir voluntariamente a RM exige ação padrão (sem provocar AdO) até o início do próximo turno. Múltiplas RMs não se acumulam (prevalece a maior) e verifica-se apenas uma vez por conjuração.}
@@ -857,7 +857,7 @@ Ao concluir a tarefa, basta a criatura informar o conjurador para ser enviada in
   \SeparadorMagia
   \textit{Aprisionar a alma} absorve a força vital de uma criatura (e seu corpo material) para o interior de uma gema.
 
-  A gema mantém a entidade aprisionada indefinidamente ou até ser quebrada e a força vital ser liberada, o que permite a materialização de seu corpo. Se a criatura aprisionada for um uma criatura poderosa de outro plano (o que poderia significar um personagem aprisionado por um habitante de outro plano quando ele não estiver no Plano Material), pode-se exigir o cumprimento de uma tarefa em troca da liberdade. Caso contrário, a criatura somente conseguirá partir depois que a gema for quebrada.
+  A gema mantém a entidade aprisionada indefinidamente ou até ser quebrada e a força vital ser liberada, o que permite a materialização de seu corpo. Se a criatura aprisionada for uma criatura poderosa de outro plano (o que poderia significar um personagem aprisionado por um habitante de outro plano quando ele não estiver no Plano Material), pode-se exigir o cumprimento de uma tarefa em troca da liberdade. Caso contrário, a criatura somente conseguirá partir depois que a gema for quebrada.
 
   Dependendo da versão selecionada, a magia pode ser ativada de duas formas.
 
@@ -960,9 +960,9 @@ Ao concluir a tarefa, basta a criatura informar o conjurador para ser enviada in
   \CampoMagia{Teste de Resistência}{Nenhum}
   \CampoMagia{Resistência à Magia}{Sim}
   \SeparadorMagia
-  Uma arma feita de energia surge e ataca os oponentes a distância, da forma que o conjurador direcioná-la, causando 1d8 pontos de dano de energia por golpe, +1 ponto a cada três níveis de conjurador (máximo +5 no 15\textdegree{} nível). A arma assume a forma da arma predileta da divindade do conjurador ou de uma arma com algum significado ou simbolismo espiritual para ele (veja abaixo) e possui a mesma margem de ameaça e multiplicador de sucesso decisivo da arma real Ela ataca o oponente escolhido, realizando um ataque na rodada da conjuração e outro a cada rodada subseqüente em seu turno. Ela utiliza o bônus base de ataque do conjurador (permitindo ataques múltiplos nas rodadas seguintes) mais o modificador de Sabedoria como bônus de ataque. Ela é considerada uma magia e não uma arma, portanto afeta as criaturas que possuem Redução de Dano. Como um efeito de energia, ela consegue atingir criaturas incorpóreas sem a chance de falha normalmente associada à elas. Ela sempre ataca a partir da direção do personagem e não recebe ou concede bônus de flanquear a outro combatente. Os talentos do conjurador (como Foco em Arma) ou ações de combate (como Investida) não têm efeito na arma. Se a arma ultrapassar o alcance da magia, a linha de visão do conjurador ou não receber comandos, ela retornará para o lado do personagem e ficará flutuando.
+  Uma arma feita de energia surge e ataca os oponentes a distância, da forma que o conjurador direcioná-la, causando 1d8 pontos de dano de energia por golpe, +1 ponto a cada três níveis de conjurador (máximo +5 no 15\textordmasculine{} nível). A arma assume a forma da arma predileta da divindade do conjurador ou de uma arma com algum significado ou simbolismo espiritual para ele (veja abaixo) e possui a mesma margem de ameaça e multiplicador de sucesso decisivo da arma real Ela ataca o oponente escolhido, realizando um ataque na rodada da conjuração e outro a cada rodada subseqüente em seu turno. Ela utiliza o bônus base de ataque do conjurador (permitindo ataques múltiplos nas rodadas seguintes) mais o modificador de Sabedoria como bônus de ataque. Ela é considerada uma magia e não uma arma, portanto afeta as criaturas que possuem Redução de Dano. Como um efeito de energia, ela consegue atingir criaturas incorpóreas sem a chance de falha normalmente associada à elas. Ela sempre ataca a partir da direção do personagem e não recebe ou concede bônus de flanquear a outro combatente. Os talentos do conjurador (como Foco em Arma) ou ações de combate (como Investida) não têm efeito na arma. Se a arma ultrapassar o alcance da magia, a linha de visão do conjurador ou não receber comandos, ela retornará para o lado do personagem e ficará flutuando.
 
-  A cada rodada depois da primeira, é possível utilizar uma ação de movimento para redirecionar a arma para um novo alvo. Caso contrário, ela continuara a atacar o mesmo alvo anterior Cada vez que a arma mudar de alvo, ela desfere somente um ataque. Nas rodadas subseqüentes em que golpear o mesmo adversário, ela poderá realizar ataques múltiplos, se o bônus base de ataque do conjurador permitir. Mesmo se a arma espiritual for uma arma de ataque à distância, utilize o alcance da magia e não o incremento de distância da arma normal; mudar o alvo ainda exige uma ação de movimento.
+  A cada rodada depois da primeira, é possível utilizar uma ação de movimento para redirecionar a arma para um novo alvo. Caso contrário, ela continuará a atacar o mesmo alvo anterior Cada vez que a arma mudar de alvo, ela desfere somente um ataque. Nas rodadas subseqüentes em que golpear o mesmo adversário, ela poderá realizar ataques múltiplos, se o bônus base de ataque do conjurador permitir. Mesmo se a arma espiritual for uma arma de ataque à distância, utilize o alcance da magia e não o incremento de distância da arma normal; mudar o alvo ainda exige uma ação de movimento.
 
   A \textit{arma espiritual} não pode ser atacada ou sofrer dano de ataques físicos, mas dissipar magia, desintegrar, esfera da aniquilação e um bastão de cancelamento a afetam. A CA da arma espiritual contra ataques de toque é 12 (10 + bônus de tamanho de um objeto Miúdo).
 
@@ -979,7 +979,7 @@ Ao concluir a tarefa, basta a criatura informar o conjurador para ser enviada in
 
 \DefinirMagia{arma_magica}{%
 \begin{BlocoMagia}{Arma Mágica}{Transmutação}
-  \CampoMagia{Nível}{Clr 1, Pal 1, Fet/Mag 1, Guerra 1}
+  \CampoMagia{Nível}{Alg 1, Clr 1, Pal 1, Fet/Mag 1, Guerra 1}
   \CampoMagia{Componentes}{V, G, FD}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
@@ -1135,7 +1135,7 @@ Não é possível conjurar esta magia sobre armas naturais, como ataques desarma
 
 \DefinirMagia{astucia_da_raposa}{%
 \begin{BlocoMagia}{Astúcia da Raposa}{Transmutação}
-  \CampoMagia{Nível}{Brd 2, Fet/Mag 2}
+  \CampoMagia{Nível}{Ass 2, Brd 2, Fet/Mag 2}
   \CampoMagia{Componentes}{V, G, M/FD}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
@@ -1168,7 +1168,7 @@ Não é possível conjurar esta magia sobre armas naturais, como ataques desarma
 
 \DefinirMagia{ataque_certeiro}{%
 \begin{BlocoMagia}{Ataque Certeiro}{Adivinhação}
-  \CampoMagia{Nível}{Fet/Mag 1}
+  \CampoMagia{Nível}{Ass 1, Fet/Mag 1}
   \CampoMagia{Componentes}{V, F}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Pessoal}
@@ -1424,7 +1424,7 @@ Diversos efeitos mágicos que aumentam o tamanho não se acumulam. \textit{Aumen
   \CampoMagia{Teste de Resistência}{Vontade anula}
   \CampoMagia{Resistência à Magia}{Sim}
   \SeparadorMagia
-  A magia \textit{banimento} é uma versão mais poderosa da magia \RefMagia{expulsao}{expulsão}. Ela permite expulsar até 2 DV de criaturas de outros planos por nível de conjurador para seu plano natal Para afetar uma criatura, é preciso empunhar uma substância ou objeto que ela odeie, tema ou que se oponha a ela de alguma forma. Para cada objeto ou substancia, o conjurador recebe +1 de bônus no teste de conjurador para superar a RM do alvo (se houver) e +2 na CD do teste de resistência. Por exemplo, se a magia fosse conjurada sobre um demônio que odiasse a luz e fosse vulnerável à água benta e a armas de ferro frio, o conjurador poderia usar ferro, água benta e uma tocha. Os três itens adicionariam +3 ao teste para superar a RM do demônio e somariam +6 à CD da magia.
+  A magia \textit{banimento} é uma versão mais poderosa da magia \RefMagia{expulsao}{expulsão}. Ela permite expulsar até 2 DV de criaturas de outros planos por nível de conjurador para seu plano natal Para afetar uma criatura, é preciso empunhar uma substância ou objeto que ela odeie, tema ou que se oponha a ela de alguma forma. Para cada objeto ou substância, o conjurador recebe +1 de bônus no teste de conjurador para superar a RM do alvo (se houver) e +2 na CD do teste de resistência. Por exemplo, se a magia fosse conjurada sobre um demônio que odiasse a luz e fosse vulnerável à água benta e a armas de ferro frio, o conjurador poderia usar ferro, água benta e uma tocha. Os três itens adicionariam +3 ao teste para superar a RM do demônio e somariam +6 à CD da magia.
 
   Se o Mestre desejar, alguns itens raros podem funcionar com o dobro de força (cada um fornecendo +2 contra a RM e +4 para a CD).
 
@@ -1551,13 +1551,13 @@ Diversos efeitos mágicos que aumentam o tamanho não se acumulam. \textit{Aumen
   \CampoMagia{Alvos}{Uma criatura ou objeto}
   \CampoMagia{Duração}{Permanente até ser descarregada}
   \CampoMagia{Teste de Resistência}{Vontade anula (objeto)}
-  \CampoMagia{Resistência à Magia}{sim (objeto)}
+  \CampoMagia{Resistência à Magia}{Sim (objeto)}
   \SeparadorMagia
-  Essa magia cria uma \textit{boca encantada} no objeto ou criatura escolhida, que aparece repentinamente e pronuncia uma mensagem na próxima vez que um determinado evento ocorrer. A mensagem, de até 25 palavras, precisa pertencer a qualquer idioma conhecido pelo conjurador e deve ser possível pronunciá-la em um intervalo de 10 minutos. A \textit{boca encantada} não expressa componentes verbais, palavras de comando ou ativa efeitos mágicos. No entanto, se move de acordo com as palavras articuladas; se ela for coloca em uma estátua, a boca da estatua se move e parece estar falando. A \textit{boca encantada} pode ser colocada em uma árvore, rocha ou qualquer outro objeto ou criatura.
+  Essa magia cria uma \textit{boca encantada} no objeto ou criatura escolhida, que aparece repentinamente e pronuncia uma mensagem na próxima vez que um determinado evento ocorrer. A mensagem, de até 25 palavras, precisa pertencer a qualquer idioma conhecido pelo conjurador e deve ser possível pronunciá-la em um intervalo de 10 minutos. A \textit{boca encantada} não expressa componentes verbais, palavras de comando ou ativa efeitos mágicos. No entanto, se move de acordo com as palavras articuladas; se ela for coloca em uma estátua, a boca da estátua se move e parece estar falando. A \textit{boca encantada} pode ser colocada em uma árvore, rocha ou qualquer outro objeto ou criatura.
 
   A magia funciona quando as condições específicas são compridas, conforme determinado no momento da conjuração. Os comandos podem ser tão genéricos ou específicos quanto o personagem desejar, embora somente gatilhos auditivos e visuais possam ser usados. Por exemplo: ``Fale somente quando uma velha senhora humana carregando um saco se sentar com as pernas cruzadas aqui ao lado''. Os disfarces e ilusões podem enganar o efeito. Uma escuridão natural não atrapalha um gatilho visual, mas \textit{escuridão mágica} e \RefMagia{invisibilidade}{invisibilidade} atrapalham. Um deslocamento furtivo e a magia \RefMagia{silencio}{silêncio} prejudicam os gatilhos auditivos. Os gatilhos auditivos podem ser selecionados entre tipos genéricos de sons (passos, metal batendo) ou para um barulho ou palavra específica (quando uma gota cair ou alguém dizer ``Bu!''). As ações podem ser consideradas gatilhos quando puderem ser vistas e ouvidas. Por exemplo, ``Fale quando qualquer criatura tocar a estátua'' é um comando aceitável se a criatura estiver visível. Uma boca encantada não diferencia tendência, nível, Dado de Vida ou classe, exceto pela indumentária externa.
 
-  O alcance máximo para um gatilho equivale a 4,5 metros por nível de conjurador, então um conjurador de 6\textdegree{} nível poderia comandar uma \textit{boca encantada} a reagir a um gatilho num raio de 27 metros. Independente do alcance, ela só pode responder a gatilhos visíveis e audíveis e a ações na linha de visão ou distância audível.
+  O alcance máximo para um gatilho equivale a 4,5 metros por nível de conjurador, então um conjurador de 6\textordmasculine{} nível poderia comandar uma \textit{boca encantada} a reagir a um gatilho num raio de 27 metros. Independente do alcance, ela só pode responder a gatilhos visíveis e audíveis e a ações na linha de visão ou distância audível.
 
   A \textit{boca encantada} pode se tornar permanente com a magia permanência.
 
@@ -1615,13 +1615,13 @@ A explosão incendeia materiais combustíveis, danifica objetos na área e pode 
   \CampoMagia{Nível}{Drd 1}
   \CampoMagia{Componentes}{V, G, FD}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
-  \CampoMagia{Alcance}{toque}
+  \CampoMagia{Alcance}{Toque}
   \CampoMagia{Alvos}{2d4 frutos frescos tocados}
   \CampoMagia{Duração}{Um dia/nível}
   \CampoMagia{Teste de Resistência}{Nenhum}
   \CampoMagia{Resistência à Magia}{Sim}
   \SeparadorMagia
-  Conjurando \textit{bom fruto} sobre um punhado de frutos recém-colhidos, o personagem transforma 2d4 deles em itens mágicos. Ele (assim como qualquer outro druida de 3\textdegree{} nível ou superior) conseguirá distinguir imediatamente os frutos afetados. Cada fruto transmutado alimenta uma criatura de tamanho Médio como se fosse uma refeição normal. O fruto também recupera 1 ponto de dano quando é ingerido; a mesma criatura não é capaz de recuperar mais de 8 pontos de vida em um mesmo período de 24 horas.
+  Conjurando \textit{bom fruto} sobre um punhado de frutos recém-colhidos, o personagem transforma 2d4 deles em itens mágicos. Ele (assim como qualquer outro druida de 3\textordmasculine{} nível ou superior) conseguirá distinguir imediatamente os frutos afetados. Cada fruto transmutado alimenta uma criatura de tamanho Médio como se fosse uma refeição normal. O fruto também recupera 1 ponto de dano quando é ingerido; a mesma criatura não é capaz de recuperar mais de 8 pontos de vida em um mesmo período de 24 horas.
 \end{BlocoMagia}
 }
 
@@ -1630,7 +1630,7 @@ A explosão incendeia materiais combustíveis, danifica objetos na área e pode 
   \CampoMagia{Nível}{Drd 6}
   \CampoMagia{Componentes}{V, G, F}
   \CampoMagia{Tempo de Execução}{10 minutos}
-  \CampoMagia{Alcance}{toque}
+  \CampoMagia{Alcance}{Toque}
   \CampoMagia{Alvos}{Bordão de madeira tocado}
   \CampoMagia{Duração}{Permanente até ser descarregado (D)}
   \CampoMagia{Teste de Resistência}{Vontade anula (objeto)}
@@ -1690,7 +1690,7 @@ A explosão incendeia materiais combustíveis, danifica objetos na área e pode 
   O personagem adquire a habilidade de entrar em árvores e deslocar-se entre o interior delas. A primeira árvore que ele entra e todas as outras devem ser da mesma espécie, estar vivas e possuir um diâmetro igual ou maior que a cintura do conjurador. Ao entrar em um carvalho (por exemplo), ele saberá instantaneamente a localização de todos os outros carvalhos dentro do alcance da magia (veja a seguir) e pode escolher sair em outro local ou simplesmente sair da árvore onde está. Pode-se escolher qualquer árvore do tipo apropriado dentro da distância do transporte, conforme indicado na tabela a seguir
 
   \TabelaEspecial{caminhar_em_arvores}
-  O personagem pode se mover de uma árvore para outra uma vez por nível de conjurador (entrar em uma árvore é considerado um único movimento). A magia permanece ativa até o final da sua duração ou até que o conjurador saia de uma árvore. Numa floresta de carvalhos, um druida de 10\textdegree{} nível conseguiria executar 10 transportes durante 10 rodadas, viajando até 9.000 metros (9 quilômetros). Cada transporte utiliza uma ação de rodada completa.
+  O personagem pode se mover de uma árvore para outra uma vez por nível de conjurador (entrar em uma árvore é considerado um único movimento). A magia permanece ativa até o final da sua duração ou até que o conjurador saia de uma árvore. Numa floresta de carvalhos, um druida de 10\textordmasculine{} nível conseguiria executar 10 transportes durante 10 rodadas, viajando até 9.000 metros (9 quilômetros). Cada transporte utiliza uma ação de rodada completa.
 
   Se preferir, ele pode ficar no interior de uma árvore sem se deslocar, mas será expelido quando a duração da magia terminar. Se a árvore onde estiver escondido for derrubada ou queimada, o personagem morrerá se não sair antes do processo ser concluído.
   \SecaoEfeitosMagia
@@ -1816,7 +1816,7 @@ A explosão incendeia materiais combustíveis, danifica objetos na área e pode 
   \SeparadorMagia
   Esse efeito de dissipação liberta as criaturas de encantamentos, transmutações e maldições. \textit{Cancelar encantamento} pode reverter um efeito instantâneo, como \RefMagia{carne_para_pedra}{carne para pedra}. Para cada efeito, o personagem realiza um teste de conjurador (1d20 + nível de conjurador, máximo +15) contra CD 11 + nível do conjurador do efeito. Um sucesso indica que a criatura se libertou da magia, maldição ou efeito. Para itens mágicos amaldiçoados, a CD é 25.
 
-  Se a magia não puder ser neutralizada por \RefMagia{dissipar_magia}{dissipar magia} em função de uma propriedade especial, cancelar encantamento só afetará as magias de 5\textdegree{} nível ou inferiores. Por exemplo, \RefMagia{rogar_maldicao}{rogar maldição} não pode ser anulada por \RefMagia{dissipar_magia}{dissipar magia}, mas \textit{cancelar encantamento} é capaz de afetá-la.
+  Se a magia não puder ser neutralizada por \RefMagia{dissipar_magia}{dissipar magia} em função de uma propriedade especial, cancelar encantamento só afetará as magias de 5\textordmasculine{} nível ou inferiores. Por exemplo, \RefMagia{rogar_maldicao}{rogar maldição} não pode ser anulada por \RefMagia{dissipar_magia}{dissipar magia}, mas \textit{cancelar encantamento} é capaz de afetá-la.
 
   Se o efeito advém de um item mágico permanente, como uma espada amaldiçoada, \textit{cancelar encantamento} não remove a maldição do item, mas libera a vítima dos seus efeitos, mantendo o item amaldiçoado. Por exemplo, um item amaldiçoado pode modificar a tendência de seu dono. \textit{Cancelar encantamento} permite que a vítima se liberte do objeto (e recupere sua tendência anterior), mas a maldição do item continua intacta e afetará a próxima criatura que empunhá-la -- mesmo que esta criatura já tenha sido alvo de cancelar encantamento anteriormente.
 \end{BlocoMagia}
@@ -1879,7 +1879,7 @@ A explosão incendeia materiais combustíveis, danifica objetos na área e pode 
   \SeparadorMagia
   Essa magia transforma um carvalho em um protetor ou guardião. A magia só pode ser conjurada em uma única árvore simultaneamente; enquanto \textit{carvalho vivo} estiver ativa, é impossível conjurá-la novamente em outra árvore. O alvo deve estar a menos de 3 metros da residência do personagem ou a menos de 90 metros de algo que ele queira guardar ou proteger.
 
-  A magia deve ser conjurada em um carvalho Enorme e saudável. Uma frase de gatilho de até uma palavra por nível é colocada sobre o carvalho. Por exemplo, ``Ataque qualquer pessoa que chegue perto sem primeiro dizer `visco sagrado''' é uma frase gatilho de onze palavras que poderia ser usada por um personagem de 11\textdegree{} nível ou superior. A magia transforma a árvore em um ser animado como um ente (veja as estatísticas abaixo). Se o Mestre permitir, pode-se definir estatísticas inferiores quando \textit{carvalho vivo} for conjurada sobre uma árvore menor.
+  A magia deve ser conjurada em um carvalho Enorme e saudável. Uma frase de gatilho de até uma palavra por nível é colocada sobre o carvalho. Por exemplo, ``Ataque qualquer pessoa que chegue perto sem primeiro dizer `visco sagrado''' é uma frase gatilho de onze palavras que poderia ser usada por um personagem de 11\textordmasculine{} nível ou superior. A magia transforma a árvore em um ser animado como um ente (veja as estatísticas abaixo). Se o Mestre permitir, pode-se definir estatísticas inferiores quando \textit{carvalho vivo} for conjurada sobre uma árvore menor.
 
   Se a magia \textit{carvalho vivo} for dissipada, a árvore cria raízes onde estiver. Caso esteja livre, tentará voltar para sua localização original antes de enraizar-se.
   \SecaoMonstrosMagia{Estatísticas da Criatura --- Ente (árvore animada)}
@@ -1912,7 +1912,7 @@ A explosão incendeia materiais combustíveis, danifica objetos na área e pode 
 
 \DefinirMagia{causar_medo}{%
 \begin{BlocoMagia}{Causar Medo}{Necromancia [Medo, Ação Mental]}
-  \CampoMagia{Nível}{Brd 1, Clr 1, Morte 1, Fet/Mag 1}
+  \CampoMagia{Nível}{Alg 1, Brd 1, Clr 1, Morte 1, Fet/Mag 1}
   \CampoMagia{Componentes}{V, G}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Curto (7,5 m + 1,5 m/2 níveis)}
@@ -2094,7 +2094,7 @@ Os efeitos desta magia não se acumulam com \RefMagia{protecao_contra_a_ordem}{p
 }
 
 \DefinirMagia{circulo_magico_contra_o_bem}{\begin{BlocoMagia}{Círculo Mágico contra o Bem}{Abjuração [Mal]}
-  \CampoMagia{Nível}{Clr 3, Mal 3, Fet/Mag 3}
+  \CampoMagia{Nível}{Ass 3, Clr 3, Mal 3, Fet/Mag 3}
   \CampoMagia{Componentes}{V, G, M/FD}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
@@ -2193,7 +2193,7 @@ Os efeitos desta magia não se acumulam com \RefMagia{protecao_contra_o_caos}{pr
 
 \DefinirMagia{clariaudiencia_clarividencia}{%
 \begin{BlocoMagia}{Clariaudiência/Clarividência}{Adivinhação (Vidência)}
-  \CampoMagia{Nível}{Brd 3, Conhecimento 3, Fet/Mag 3}
+  \CampoMagia{Nível}{Ass 4, Brd 3, Conhecimento 3, Fet/Mag 3}
   \CampoMagia{Componentes}{V, G, F/FD}
   \CampoMagia{Tempo de Execução}{10 minutos}
   \CampoMagia{Alcance}{Longo (120 m + 12 m/nível)}
@@ -2493,7 +2493,7 @@ Se uma vítima for incapaz de cumprir o comando durante seu turno, a magia fraca
 
 \DefinirMagia{confundir_deteccao}{%
 \begin{BlocoMagia}{Confundir Detecção}{Ilusão (Sensação)}
-  \CampoMagia{Nível}{Brd 2, Fet/Mag 2}
+  \CampoMagia{Nível}{Ass 3, Brd 2, Fet/Mag 2}
   \CampoMagia{Componentes}{V, G}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Curto (7,5 m + 1,5 m/2 níveis)}
@@ -2554,11 +2554,11 @@ Uma criatura confusa que não consiga executar a ação indicada apenas balbucia
   \CampoMagia{Teste de Resistência}{Vontade desacredita (se interagir); varia; veja texto}
   \CampoMagia{Resistência à Magia}{Sim; veja texto}
   \SeparadorMagia
-  O personagem usa o material do Plano das Sombras para criar ilusões semi-reais de uma ou mais criaturas, objetos ou energias. A \textit{conjuração de sombras} pode imitar qualquer magia de conjuração (invocação) ou conjuração (criação) de feiticeiro ou mago de 3\textdegree{} nível ou inferior. As conjurações terão 1/5 (20\%) da força dos objetos ou criaturas reais, mas as criaturas que acreditarem em sua existência serão afetadas com sua força total.
+  O personagem usa o material do Plano das Sombras para criar ilusões semi-reais de uma ou mais criaturas, objetos ou energias. A \textit{conjuração de sombras} pode imitar qualquer magia de conjuração (invocação) ou conjuração (criação) de feiticeiro ou mago de 3\textordmasculine{} nível ou inferior. As conjurações terão 1/5 (20\%) da força dos objetos ou criaturas reais, mas as criaturas que acreditarem em sua existência serão afetadas com sua força total.
 
   Qualquer criatura que interagir com o objeto, energia ou criatura conjurada deve realizar um teste de resistência de Vontade para reconhecer sua natureza ilusória.
 
-  As magias que causam dano, como a \RefMagia{flecha_acida_de_melf}{flecha ácida de Melf}, causam o efeito normal, a menos que o alvo obtenha sucesso em um teste de resistência de Vontade. Cada criatura que desacredite a magia sofrerá apenas 20\% do dano do ataque. Se o ataque gerar algum outro efeito além do dano, esse efeito também possui 20\% de chance de acontecer. Independente do resultado do teste de resistência para desacreditar, uma criatura afetada deve realizar o teste de resistência normal da magia imitada, mas a CD será a mesma da \textit{conjuração de sombras} (5\textdegree{} nível), em vez do nível normal da magia copiada. Além disso, o efeito criado pela conjuração de sombras permite a utilização da Resistência à Magia, mesmo que a magia original não permita.
+  As magias que causam dano, como a \RefMagia{flecha_acida_de_melf}{flecha ácida de Melf}, causam o efeito normal, a menos que o alvo obtenha sucesso em um teste de resistência de Vontade. Cada criatura que desacredite a magia sofrerá apenas 20\% do dano do ataque. Se o ataque gerar algum outro efeito além do dano, esse efeito também possui 20\% de chance de acontecer. Independente do resultado do teste de resistência para desacreditar, uma criatura afetada deve realizar o teste de resistência normal da magia imitada, mas a CD será a mesma da \textit{conjuração de sombras} (5\textordmasculine{} nível), em vez do nível normal da magia copiada. Além disso, o efeito criado pela conjuração de sombras permite a utilização da Resistência à Magia, mesmo que a magia original não permita.
 
   Os objetos ou substâncias de sombra, como uma \RefMagia{nevoa_obscurescente}{névoa obscurescente}, geram efeitos normais, exceto contra os alvos que desacreditarem a magia. Contra os descrentes, elas têm 20\% de chance de obter sucesso. As criaturas de sombras possuem 1/5 dos pontos de vida normais da criatura de seu tipo (mesmo que não sejam reconhecidas como sombra). Elas causam dano normal e possuem todas as habilidades e fraquezas da criatura original. Porém, as criaturas que perceberam que elas são ilusões sofrem 1/5 (20\%) do dano da criatura e todas as habilidades especiais que não causam dano letal terão somente 20\% de chance de funcionar (determine separadamente cada habilidade e cada personagem afetado). Além disso, os bônus na CA da criatura também equivalem a 1/5 do normal (então um bônus total de +7 na CA, resultando em CA 17, se tornaria +1 resultando em CA 11).
 
@@ -2969,7 +2969,7 @@ A magia pode ser usada em ambientes fechados ou no subterrâneo, mas não funcio
   \SeparadorMagia
   Esta magia cria uma descarga elétrica que se inicia como um raio na ponta dos dedos do personagem. Diferente de \RefMagia{relampago}{relâmpago}, \textit{a corrente de relâmpagos} atinge um objeto ou criatura inicialmente, então se dirige para outros alvos.
 
-  O relâmpago causa 1d6 pontos de dano de eletricidade por nível de conjurador (máximo 20d6) ao alvo primário. Depois, o relâmpago se divide para uma quantidade de alvos secundários equivalente ao nível do conjurador (máximo 20). Cada relâmpago secundário atinge um alvo e causa a metade do dano do alvo primário (arredondado para baixo). Por exemplo, um feiticeiro de 19\textdegree{} nível cria um relâmpago primário (19d6 pontos de dano) e até 19 relâmpagos secundários (cada um causa metade do dano do relâmpago primário). Todos os alvos podem realizar testes de resistência de Reflexos para reduzir o dano à metade. O conjurador escolhe os alvos secundários, desde que todos estejam a menos de 9 m do alvo primário; ninguém pode ser atingido mais de uma vez. É possível uma quantidade inferior ao máximo de alvos secundários (por exemplo, para evitar atingir os aliados na área).
+  O relâmpago causa 1d6 pontos de dano de eletricidade por nível de conjurador (máximo 20d6) ao alvo primário. Depois, o relâmpago se divide para uma quantidade de alvos secundários equivalente ao nível do conjurador (máximo 20). Cada relâmpago secundário atinge um alvo e causa a metade do dano do alvo primário (arredondado para baixo). Por exemplo, um feiticeiro de 19\textordmasculine{} nível cria um relâmpago primário (19d6 pontos de dano) e até 19 relâmpagos secundários (cada um causa metade do dano do relâmpago primário). Todos os alvos podem realizar testes de resistência de Reflexos para reduzir o dano à metade. O conjurador escolhe os alvos secundários, desde que todos estejam a menos de 9 m do alvo primário; ninguém pode ser atingido mais de uma vez. É possível uma quantidade inferior ao máximo de alvos secundários (por exemplo, para evitar atingir os aliados na área).
 
   \textit{Foco:} Um chumaço de pêlo, um pedaço de âmbar, vidro ou um bastão de cristal e um alfinete de prata para cada um de seus níveis de conjurador.
 \end{BlocoMagia}
@@ -3101,7 +3101,7 @@ A duração do item varia conforme sua dureza e raridade, de acordo com a tabela
   \SeparadorMagia
   Muito mais poderosa que \RefMagia{criar_mortos_vivos_menor}{criar mortos-vivos menor}, essa magia maligna permite que o conjurador crie mortos-vivos mais fortes: lívidos, carniçais, múmias e mohrgs (veja as estatísticas abaixo). O tipo de morto-vivo criado depende do nível, de acordo com a tabela abaixo:
   \TabelaEspecial{criar_mortos_vivos}
-  É possível criar mortos-vivos menos poderosos, se o conjurador desejar. Por exemplo, no 16\textdegree{} nível, um clérigo maligno poderia criar um carniçal ou um lívido em vez de uma múmia. Essa variação pode ser muito adequada, pois o morto-vivo não fica automaticamente sob o controle do conjurador. Ele poderá comandar o morto-vivo enquanto ele se forma, usando um teste de fascinar mortos-vivos (veja Expulsar/Fascinar Mortos-Vivos).
+  É possível criar mortos-vivos menos poderosos, se o conjurador desejar. Por exemplo, no 16\textordmasculine{} nível, um clérigo maligno poderia criar um carniçal ou um lívido em vez de uma múmia. Essa variação pode ser muito adequada, pois o morto-vivo não fica automaticamente sob o controle do conjurador. Ele poderá comandar o morto-vivo enquanto ele se forma, usando um teste de fascinar mortos-vivos (veja Expulsar/Fascinar Mortos-Vivos).
 
   Esta magia deve ser conjurada durante a noite.
 
@@ -3178,7 +3178,7 @@ Esta magia deve ser conjurada durante a noite.
   \CampoMagia{Teste de Resistência}{Nenhum}
   \CampoMagia{Resistência à Magia}{Não}
   \SeparadorMagia
-  O personagem cria uma passagem através de muralhas de madeira, tijolos ou pedras, mas não através de metal ou outros materiais mais resistentes. A passagem tem 3 metros de profundidade e mais 1,5 metros adicional a cada três níveis de conjurador acima do 9\textdegree{} (4,5 m no 12\textdegree{}, 6 no 15\textdegree{} e um máximo de 7,5 m de profundidade no 18\textdegree{} nível). Se a espessura da muralha for superior à profundidade da passagem criada, então uma única \textit{criar passagem} simplesmente abrirá um vão ou um túnel. Diversas conjurações de \textit{criar passagens} podem formar uma passagem ininterrupta para superar muralhas muito espessas. Quando a duração de \textit{criar passagens} terminar, as criaturas dentro da passagem são expelidas para a saída mais próxima. Se alguém ou o conjurador dissipar \textit{criar passagens}, as criaturas dentro da passagem são expelidas para a saída mais distante, se houver duas, ou pela única saída se houver somente uma.
+  O personagem cria uma passagem através de muralhas de madeira, tijolos ou pedras, mas não através de metal ou outros materiais mais resistentes. A passagem tem 3 metros de profundidade e mais 1,5 metros adicional a cada três níveis de conjurador acima do 9\textdegree{} (4,5 m no 12\textordmasculine{}, 6 no 15\textdegree{} e um máximo de 7,5 m de profundidade no 18\textordmasculine{} nível). Se a espessura da muralha for superior à profundidade da passagem criada, então uma única \textit{criar passagem} simplesmente abrirá um vão ou um túnel. Diversas conjurações de \textit{criar passagens} podem formar uma passagem ininterrupta para superar muralhas muito espessas. Quando a duração de \textit{criar passagens} terminar, as criaturas dentro da passagem são expelidas para a saída mais próxima. Se alguém ou o conjurador dissipar \textit{criar passagens}, as criaturas dentro da passagem são expelidas para a saída mais distante, se houver duas, ou pela única saída se houver somente uma.
 
   \textit{Componente Material:} Um pouco de semente de gergelim.
 \end{BlocoMagia}
@@ -3256,7 +3256,7 @@ Esta magia deve ser conjurada durante a noite.
   \CampoMagia{Teste de Resistência}{Vontade anula (inofensiva)}
   \CampoMagia{Resistência à Magia}{Sim (inofensiva)}
   \SeparadorMagia
-  A \textit{cura completa} permite que o personagem canalize a energia positiva sobre outras criaturas para retirar seus ferimentos e aflições. Ela imediatamente acaba com as seguintes condições adversas que afetam o alvo: dano de habilidade, cegueira, \RefMagia{confusao}{confusão}, pasmar, ofuscado, ensurdecido, doente, exausto, fatigado, \textit{enfraquecido}, insano, nauseado, enjoado, atordoado e envenenado. Ela também recupera 10 pontos de vida por nível do conjurador, até o máximo de 150 pontos no 15\textdegree{} nível.
+  A \textit{cura completa} permite que o personagem canalize a energia positiva sobre outras criaturas para retirar seus ferimentos e aflições. Ela imediatamente acaba com as seguintes condições adversas que afetam o alvo: dano de habilidade, cegueira, \RefMagia{confusao}{confusão}, pasmar, ofuscado, ensurdecido, doente, exausto, fatigado, \textit{enfraquecido}, insano, nauseado, enjoado, atordoado e envenenado. Ela também recupera 10 pontos de vida por nível do conjurador, até o máximo de 150 pontos no 15\textordmasculine{} nível.
 
   A \textit{cura completa} não remove níveis negativos, restaura níveis perdidos ou dano de habilidade permanente.
 
@@ -3309,7 +3309,7 @@ Caso seja usada contra mortos-vivos, esta magia causa 10 pontos de dano de energ
 }
 
 \DefinirMagia{curar_ferimentos_criticos}{\begin{BlocoMagia}{Curar Ferimentos Críticos}{Conjuração (Cura)}
-  \CampoMagia{Nível}{Brd 4, Clr 4, Drd 5, Cura 4}
+  \CampoMagia{Nível}{Alg 4, Brd 4, Clr 4, Drd 5, Cura 4}
   \CampoMagia{Componentes}{V, G}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
@@ -3345,7 +3345,7 @@ Por serem sustentados por energia negativa, os mortos-vivos sofrem dano desta ma
 }
 
 \DefinirMagia{curar_ferimentos_graves}{\begin{BlocoMagia}{Curar Ferimentos Graves}{Conjuração (Cura)}
-  \CampoMagia{Nível}{Brd 3, Clr 3, Drd 4, Pal 4, Rgr 4, Cura 3}
+  \CampoMagia{Nível}{Alg 3, Brd 3, Clr 3, Drd 4, Pal 4, Rgr 4, Cura 3}
   \CampoMagia{Componentes}{V, G}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
@@ -3382,7 +3382,7 @@ Por serem sustentados por energia negativa, os mortos-vivos sofrem dano desta ma
 
 \DefinirMagia{curar_ferimentos_leves}{%
 \begin{BlocoMagia}{Curar Ferimentos Leves}{Conjuração (Cura)}
-  \CampoMagia{Nível}{Brd 1, Clr 1, Drd 1, Cura 1, Pal 1, Rgr 2}
+  \CampoMagia{Nível}{Alg 1, Brd 1, Clr 1, Drd 1, Cura 1, Pal 1, Rgr 2}
   \CampoMagia{Componentes}{V, G}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
@@ -3435,7 +3435,7 @@ Por serem sustentados por energia negativa, os mortos-vivos sofrem dano desta ma
 }
 
 \DefinirMagia{curar_ferimentos_moderados}{\begin{BlocoMagia}{Curar Ferimentos Moderados}{Conjuração (Cura)}
-  \CampoMagia{Nível}{Brd 2, Clr 2, Drd 3, Cura 2, Pal 3, Rgr 3}
+  \CampoMagia{Nível}{Alg 2, Brd 2, Clr 2, Drd 3, Cura 2, Pal 3, Rgr 3}
   \CampoMagia{Componentes}{V, G}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
@@ -3564,9 +3564,9 @@ A magia encerra imediatamente as seguintes condições adversas que estejam afet
 
   Um \textit{desejo} pode produzir um dos seguintes efeitos:
   \begin{itemize}[leftmargin=1.4em, itemsep=1pt, parsep=0pt, topsep=3pt]
-    \item Duplicar qualquer magia de feiticeiro ou mago de 8\textdegree{} nível ou inferior, exceto se a magia pertencer a uma escola proibida para o conjurador.
+    \item Duplicar qualquer magia de feiticeiro ou mago de 8\textordmasculine{} nível ou inferior, exceto se a magia pertencer a uma escola proibida para o conjurador.
     \item Duplicar qualquer outra magia de 6* nível ou inferior, exceto se a magia pertencer a uma escola proibida para o conjurador.
-    \item Duplicar qualquer magia de feiticeiro ou mago de 7\textdegree{} nível ou inferior, mesmo se a magia pertencer a uma escola proibida.
+    \item Duplicar qualquer magia de feiticeiro ou mago de 7\textordmasculine{} nível ou inferior, mesmo se a magia pertencer a uma escola proibida.
     \item Duplicar qualquer outra magia de 5* nível ou inferior, mesmo se a magia pertencer a uma escola proibida.
     \item Desfazer efeitos nocivos de várias magias, como \RefMagia{tarefa_missao}{tarefa/missão} ou \RefMagia{insanidade}{insanidade}. Criar um item mundano com valor até 25.000 PO.
     \item Criar um item mágico ou adicionar poder a um item mágico existente.
@@ -3578,7 +3578,7 @@ A magia encerra imediatamente as seguintes condições adversas que estejam afet
   \end{itemize}
   É possível usar \textit{desejo} para produzir efeitos maiores que esses, mas isso é perigoso. Esses \textit{desejos} criam a possibilidade de atendimento parcial da solicitação pelo Mestre (a própria magia pode corromper a vontade do conjurador, de modo a cumpri-la de forma literal, mas insatisfatória, ou apenas parcialmente satisfatória). Por exemplo, solicitar um \textit{cajado do mago} poderia teletransportar o personagem diante do dono de um desses cajados. Desejar se tornar imortal pode aprisionar o personagem em uma jaula em um espaço extra-dimensional escondido (como a magia \RefMagia{aprisionamento}{aprisionamento}), onde ele poderá viver para sempre.
 
-  As magias duplicadas permitem testes de resistência e Resistência à Magia normalmente (mas a CD será de uma magia de 9\textdegree{} nível).
+  As magias duplicadas permitem testes de resistência e Resistência à Magia normalmente (mas a CD será de uma magia de 9\textordmasculine{} nível).
 
   \textit{Componente Material:} Quando o desejo duplica magias com componentes materiais com custo superior a 10.000 PO, o conjurador precisa fornecer esse componente.
 
@@ -3603,14 +3603,14 @@ A magia encerra imediatamente as seguintes condições adversas que estejam afet
   \SeparadorMagia
   Um \textit{desejo restrito} permite o personagem criar quase qualquer tipo de efeito, como os exemplos a seguir.
   \begin{itemize}[leftmargin=1.4em, itemsep=1pt, parsep=0pt, topsep=3pt]
-    \item Duplicar qualquer magia de feiticeiro/mago de 6\textdegree{} nível ou inferior, exceto se a magia pertencer a uma escola proibida para o conjurador.
-    \item Duplicar qualquer outra magia de 5\textdegree{} nível ou inferior, exceto se a magia pertencer a uma escola proibida para o conjurador.
-    \item Duplicar qualquer magia de feiticeiro/mago de 5\textdegree{} nível ou inferior, mesmo se a magia pertencer a uma escola proibida.
-    \item Duplicar qualquer outra magia de 4\textdegree{} nível ou inferior, mesmo se a magia pertencer a uma escola proibida.
+    \item Duplicar qualquer magia de feiticeiro/mago de 6\textordmasculine{} nível ou inferior, exceto se a magia pertencer a uma escola proibida para o conjurador.
+    \item Duplicar qualquer outra magia de 5\textordmasculine{} nível ou inferior, exceto se a magia pertencer a uma escola proibida para o conjurador.
+    \item Duplicar qualquer magia de feiticeiro/mago de 5\textordmasculine{} nível ou inferior, mesmo se a magia pertencer a uma escola proibida.
+    \item Duplicar qualquer outra magia de 4\textordmasculine{} nível ou inferior, mesmo se a magia pertencer a uma escola proibida.
     \item Desfazer efeitos nocivos de muitas magias, como \RefMagia{tarefa_missao}{tarefa/missão} ou \RefMagia{insanidade}{insanidade}.
     \item Produzir qualquer outro efeito cujo poder seja similar aos efeitos acima, como fazer com que uma criatura seja atingida automaticamente na rodada subseqüente ou sofrer -7 de penalidade em seu próximo teste de resistência.
   \end{itemize}
-  As magias duplicadas permitem testes de resistência e Resistência à Magia normalmente (mas a CD será de uma magia de 7\textdegree{} nível). Quando um desejo restrito duplica uma magia que possui custo em XP, o conjurador precisa pagar 300 XP ou esse custo, o que for maior. Quando um desejo restrito duplica magias com componentes materiais com custo superior a 1.000 PO, o conjurador precisa fornecer esse componente.
+  As magias duplicadas permitem testes de resistência e Resistência à Magia normalmente (mas a CD será de uma magia de 7\textordmasculine{} nível). Quando um desejo restrito duplica uma magia que possui custo em XP, o conjurador precisa pagar 300 XP ou esse custo, o que for maior. Quando um desejo restrito duplica magias com componentes materiais com custo superior a 1.000 PO, o conjurador precisa fornecer esse componente.
 
   \textit{Custo de XP:} 300 XP ou mais (leia acima).
   \SecaoEfeitosMagia
@@ -3620,7 +3620,7 @@ A magia encerra imediatamente as seguintes condições adversas que estejam afet
 
 \DefinirMagia{desespero}{%
 \begin{BlocoMagia}{Desespero}{Necromancia [Medo, Ação Mental]}
-  \CampoMagia{Nível}{Clr 1}
+  \CampoMagia{Nível}{Alg 1, Clr 1}
   \CampoMagia{Componentes}{V, G, FD}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Médio (30 m + 3 m/nível)}
@@ -3698,7 +3698,7 @@ A magia encerra imediatamente as seguintes condições adversas que estejam afet
 
 \DefinirMagia{despedacar}{%
 \begin{BlocoMagia}{Despedaçar}{Evocação [Sônica]}
-  \CampoMagia{Nível}{Brd 2, Caos 2, Clr 2, Destruição 2, Fet/Mag 2}
+  \CampoMagia{Nível}{Alg 2, Brd 2, Caos 2, Clr 2, Destruição 2, Fet/Mag 2}
   \CampoMagia{Componentes}{V, G, M/FD}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Curto (7,5 m + 1,5 m/2 níveis)}
@@ -3800,7 +3800,7 @@ A magia encerra imediatamente as seguintes condições adversas que estejam afet
   \CampoMagia{Teste de Resistência}{Nenhum}
   \CampoMagia{Resistência à Magia}{Não}
   \SeparadorMagia
-  A \textit{destruição rastejante} invoca uma massa de insetos (1 enxame/2 níveis, máximo 10 enxames no 20\textdegree{} nível), que não precisam surgir necessariamente adjacentes.
+  A \textit{destruição rastejante} invoca uma massa de insetos (1 enxame/2 níveis, máximo 10 enxames no 20\textordmasculine{} nível), que não precisam surgir necessariamente adjacentes.
 
   O conjurador pode invocar o enxame para que compartilhe o espaço com outras criaturas. Um enxame permanece estacionário, atacando quaisquer criaturas na sua área, a menos que o conjurador ordene que a \textit{destruição rastejante} se desloque (uma ação padrão). Usando uma ação padrão, também é possível ordenar que uma quantidade qualquer de enxames avance na direção de uma presa num raio de 30 m. O conjurador não é capaz de ordenar que um enxame se afaste mais de 30 m dele; caso o personagem se afaste além de 30 m de qualquer enxame, este continuará parado no local, atacando qualquer criatura nesta área (embora possa ser comandado novamente quando o conjurador se aproximar a menos de 30 m).
   \SecaoMonstrosMagia{Estatísticas da Criatura --- Enxame de Centopeias}
@@ -4135,7 +4135,7 @@ Item Mágico ou Magia Caótica & (nível de conjurador) & 2 ou menos & 3--8 & 9-
 
   \textit{Intensidade da Aura:} O poder maligno e a intensidade de uma aura dependem do tipo da criatura ou do objeto sendo analisado e dos DV, nível de conjurador ou (no caso de um clérigo) nível de classe do personagem; consulte a tabela. Se uma aura se enquadra em mais de uma categoria de intensidade, a magia indica a mais poderosa.
 
-  Por exemplo: segundo a tabela, uma criatura planar maligna com 12 DV possui uma aura maligna avassaladora. Um clérigo bondoso que conjurar essa magia sobre a área ocupada pela criatura, e analisá-la durante mais de 1 rodada, perderá a magia e estará atordoado durante 1 rodada caso seja um personagem de 6\textdegree{} nível ou inferior.
+  Por exemplo: segundo a tabela, uma criatura planar maligna com 12 DV possui uma aura maligna avassaladora. Um clérigo bondoso que conjurar essa magia sobre a área ocupada pela criatura, e analisá-la durante mais de 1 rodada, perderá a magia e estará atordoado durante 1 rodada caso seja um personagem de 6\textordmasculine{} nível ou inferior.
 
   \textit{Tempo de Existência da Aura:} Quanto tempo uma aura permanece ativa depende de sua intensidade original (para magias) ou de quando foi destruída (para criaturas ou itens mágicos). Se essa magia for direcionada sobre estes locais, ela indicará uma intensidade de aura fraca (a mais suave); o quanto esta aura perdura depende de sua intensidade original:
   \TabelaEspecial{detectar_aura_duracao}
@@ -4201,7 +4201,7 @@ Item Mágico ou Magia Caótica & (nível de conjurador) & 2 ou menos & 3--8 & 9-
 
 \DefinirMagia{detectar_venenos}{%
 \begin{BlocoMagia}{Detectar Venenos}{Adivinhação}
-  \CampoMagia{Nível}{Clr 0, Drd 0, Pal 1, Rgr 1, Fet/Mag 0}
+  \CampoMagia{Nível}{Ass 1, Clr 0, Drd 0, Pal 1, Rgr 1, Fet/Mag 0}
   \CampoMagia{Componentes}{V, G}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Curto (7,5 m + 1,5 m/2 níveis)}
@@ -4239,7 +4239,7 @@ Item Mágico ou Magia Caótica & (nível de conjurador) & 2 ou menos & 3--8 & 9-
 
 \DefinirMagia{dificultar_deteccao}{%
 \begin{BlocoMagia}{Dificultar Detecção}{Abjuração}
-  \CampoMagia{Nível}{Rgr 4, Fet/Mag 3, Enganação 3}
+  \CampoMagia{Nível}{Ass 3, Rgr 4, Fet/Mag 3, Enganação 3}
   \CampoMagia{Componentes}{V, G, M}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
@@ -4328,7 +4328,7 @@ Item Mágico ou Magia Caótica & (nível de conjurador) & 2 ou menos & 3--8 & 9-
 
 \DefinirMagia{dissimular_tendencia}{%
 \begin{BlocoMagia}{Dissimular Tendência}{Abjuração}
-  \CampoMagia{Nível}{Brd 1, Clr 2, Pal 2}
+  \CampoMagia{Nível}{Ass 2, Brd 1, Clr 2, Pal 2}
   \CampoMagia{Componentes}{V, G}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Curto (7,5 m + 1,5 m/2 níveis)}
@@ -4346,10 +4346,10 @@ Item Mágico ou Magia Caótica & (nível de conjurador) & 2 ou menos & 3--8 & 9-
   \CampoMagia{Componentes}{V, G, FD}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
+  \CampoMagia{Alvo ou Alvos}{Conjurador e 1 criatura leal de outro plano tocada; ou conjurador e 1 magia da Ordem sobre um objeto ou criatura tocada}
   \CampoMagia{Duração}{1 rodada/nível ou até ser descarregada, o que ocorrer antes}
   \CampoMagia{Teste de Resistência}{Veja texto}
   \CampoMagia{Resistência à Magia}{Veja texto}
-  \CampoMagia{Alvo ou Alvos}{Conjurador e 1 criatura maligna de outro plano tocada; ou conjurador e 1 magia maligna sobre um objeto ou criatura tocada}
   \SeparadorMagia
   Uma energia caótica e amarelada envolve o conjurador. Este poder gera três efeitos:
 \begin{enumerate}[leftmargin=1.6em, itemsep=2pt, parsep=0pt, topsep=3pt]
@@ -4381,7 +4381,7 @@ Item Mágico ou Magia Caótica & (nível de conjurador) & 2 ou menos & 3--8 & 9-
 
   \textit{Dissipar um Alvo:} Um objeto, criatura ou magia é o alvo da magia. O personagem realiza um teste de dissipar (1d20 + nível de conjurador, máximo +10) contra a magia ou contra cada magia ativa sobre o objeto ou criatura. A CD para este teste de dissipar será 11 + nível de conjurador da magia alvo ou do objeto.
 
-  Por exemplo, Mialee, uma maga de 5\textdegree{} nível, conjura \textit{dissipar magia} sobre um drow com \RefMagia{velocidade}{velocidade}, \RefMagia{armadura_arcana}{armadura arcana} e \RefMagia{forca_do_touro}{força do touro}. Todas as três magias foram conjuradas sobre o drow por um mago de 7\textdegree{} nível. Mialee realiza três testes de dissipar (1d20+5 contra CD 18), um contra \RefMagia{velocidade}{velocidade}, outro para \RefMagia{armadura_arcana}{armadura arcana} e o último para \RefMagia{forca_do_touro}{força do touro}. Se ela obtiver sucesso em qualquer um destes testes, a magia pertinente será dissipada (a RM do drow não afeta o teste); caso fracasse, a magia continua ativa normalmente.
+  Por exemplo, Mialee, uma maga de 5\textordmasculine{} nível, conjura \textit{dissipar magia} sobre um drow com \RefMagia{velocidade}{velocidade}, \RefMagia{armadura_arcana}{armadura arcana} e \RefMagia{forca_do_touro}{força do touro}. Todas as três magias foram conjuradas sobre o drow por um mago de 7\textordmasculine{} nível. Mialee realiza três testes de dissipar (1d20+5 contra CD 18), um contra \RefMagia{velocidade}{velocidade}, outro para \RefMagia{armadura_arcana}{armadura arcana} e o último para \RefMagia{forca_do_touro}{força do touro}. Se ela obtiver sucesso em qualquer um destes testes, a magia pertinente será dissipada (a RM do drow não afeta o teste); caso fracasse, a magia continua ativa normalmente.
 
   Se o personagem designar um objeto ou criatura sob efeito de uma magia (como um monstro invocado por invocar criaturas), o teste de dissipar anulará a magia que invocou a criatura ou objeto.
 
@@ -4436,10 +4436,10 @@ Existem três formas de usar \textit{dissipar magia maior}: dissipar um alvo, di
   \CampoMagia{Componentes}{V, G, FD}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
+  \CampoMagia{Alvo ou Alvos}{Conjurador e 1 criatura bondosa de outro plano tocada; ou conjurador e 1 magia do Bem sobre um objeto ou criatura tocada}
   \CampoMagia{Duração}{1 rodada/nível ou até ser descarregada, o que ocorrer antes}
   \CampoMagia{Teste de Resistência}{Veja texto}
   \CampoMagia{Resistência à Magia}{Veja texto}
-  \CampoMagia{Alvo ou Alvos}{Conjurador e 1 criatura maligna de outro plano tocada; ou conjurador e 1 magia maligna sobre um objeto ou criatura tocada}
   \SeparadorMagia
   Uma aura escura, ondulante e profana envolve o conjurador. Esse poder gera três efeitos:
 \begin{enumerate}[leftmargin=1.6em, itemsep=1pt, parsep=0pt, topsep=3pt]
@@ -4455,10 +4455,10 @@ Existem três formas de usar \textit{dissipar magia maior}: dissipar um alvo, di
   \CampoMagia{Componentes}{V, G, FD}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
+  \CampoMagia{Alvo ou Alvos}{Conjurador e 1 criatura caótica de outro plano tocada; ou conjurador e 1 magia caótica sobre um objeto ou criatura tocada}
   \CampoMagia{Duração}{1 rodada/nível ou até ser descarregada, o que ocorrer antes}
   \CampoMagia{Teste de Resistência}{Veja texto}
   \CampoMagia{Resistência à Magia}{Veja texto}
-  \CampoMagia{Alvo ou Alvos}{Conjurador e 1 criatura maligna de outro plano tocada; ou conjurador e 1 magia maligna sobre um objeto ou criatura tocada}
   \SeparadorMagia
   Uma aura ordeira e azulada envolve o conjurador. Esse poder gera três efeitos:
 \begin{enumerate}[leftmargin=1.6em, itemsep=1pt, parsep=0pt, topsep=3pt]
@@ -4482,37 +4482,10 @@ Existem três formas de usar \textit{dissipar magia maior}: dissipar um alvo, di
   \SeparadorMagia
   Uma energia sagrada, clara e brilhante envolve o conjurador. Este poder gera três efeitos:
   \begin{enumerate}[leftmargin=1.6em, itemsep=1pt, parsep=0pt, topsep=3pt]
-    \item O alvo recebe +4 de bônus de deflexão na
+    \item O alvo recebe +4 de bônus de deflexão na CA contra ataques de criaturas malignas.
+    \item Ao realizar um ataque de toque corporal contra uma criatura maligna de outro plano, ele poderá tentar enviá-la de volta para seu plano de origem. A criatura consegue evitar esse efeito com um teste de resistência de Vontade (a RM se aplica). Esse uso descarrega e dissipa a magia.
+    \item Com um toque, o personagem é capaz de dissipar automaticamente um encantamento conjurado por uma criatura maligna ou uma magia maligna. Exceção: As magias que não são afetadas por \RefMagia{dissipar_magia}{dissipar magia} também não podem ser afetadas por \textit{dissipar o mal}. Os testes de resistência e a RM não se aplicam a esse efeito. Esse uso descarrega e dissipa a magia.
   \end{enumerate}
-  CA contra ataques de criaturas malignas.
-
-  2. Ao realizar um ataque de toque corporal
-
-  contra uma criatura maligna de outro plano, ele
-
-  poderá tentar enviá-la de volta para seu plano
-
-  de origem. A criatura consegue evitar esse efeito
-
-  com um teste de resistência de Vontade (a RM se
-
-  aplica). Esse uso descarrega e dissipar a magia.
-
-  3. Com um toque, o personagem é capaz
-
-  de dissipar automaticamente um encantamento
-
-  conjurado por uma criatura maligna ou uma magia
-
-  maligna. Exceção: As magias que não são afetadas
-
-  por dissipar magia também não podem ser afetadas
-
-  por dissipar o mal. Os testes de resistência e a RM
-
-  não se aplicam a esse efeito. Esse uso descarrega e
-
-  dissipa a magia.
 \end{BlocoMagia}
 }
 
@@ -4560,7 +4533,7 @@ Existem três formas de usar \textit{dissipar magia maior}: dissipar um alvo, di
   \CampoMagia{Teste de Resistência}{Vontade para reduzir à metade; veja texto}
   \CampoMagia{Resistência à Magia}{Sim}
   \SeparadorMagia
-  A \textit{doença plena} inunda o alvo com energia negativa, que causa 10 pontos de dano por nível de conjurador (até um máximo de 150 pontos de dano no 15\textdegree{} nível). Se a criatura obtiver sucesso em um teste de resistência de Vontade, a \textit{doença plena} causará metade do dano, mas nunca será capaz de reduzir os pontos de vida do alvo para menos de 1.
+  A \textit{doença plena} inunda o alvo com energia negativa, que causa 10 pontos de dano por nível de conjurador (até um máximo de 150 pontos de dano no 15\textordmasculine{} nível). Se a criatura obtiver sucesso em um teste de resistência de Vontade, a \textit{doença plena} causará metade do dano, mas nunca será capaz de reduzir os pontos de vida do alvo para menos de 1.
 
   Se usada contra mortos-vivos, \textit{doença plena} funciona como \RefMagia{cura_completa}{cura completa}.
   \SecaoEfeitosMagia
@@ -4662,7 +4635,7 @@ Se o raio atingir um morto-vivo, em vez de sofrer níveis negativos, ele ganha 2
 
 \DefinirMagia{drenar_forca_vital}{%
 \begin{BlocoMagia}{Drenar Força Vital}{Necromancia [Morte, Mal]}
-  \CampoMagia{Nível}{Clr 2, Morte 2}
+  \CampoMagia{Nível}{Alg 2, Clr 2, Morte 2}
   \CampoMagia{Componentes}{V, G}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
@@ -4707,7 +4680,7 @@ Se o raio atingir um morto-vivo, em vez de sofrer níveis negativos, ele ganha 2
   \CampoMagia{Alvo}{Você}
   \CampoMagia{Duração}{Instantânea}
   \SeparadorMagia
-  O personagem recupera instantaneamente uma magia de 5\textdegree{} nível ou inferior que já tenha conjurado nas últimas 24 horas. Ela deve ter sido conjurada durante esse período. A magia recuperada é armazenada em sua mente como se tivesse sido preparada usando o método normal. Se essa magia exigir componentes materiais, o conjurador deve fornecê-los -- e somente conseguirá conjurá-la depois que os componentes estiverem disponíveis.
+  O personagem recupera instantaneamente uma magia de 5\textordmasculine{} nível ou inferior que já tenha conjurado nas últimas 24 horas. Ela deve ter sido conjurada durante esse período. A magia recuperada é armazenada em sua mente como se tivesse sido preparada usando o método normal. Se essa magia exigir componentes materiais, o conjurador deve fornecê-los -- e somente conseguirá conjurá-la depois que os componentes estiverem disponíveis.
 \end{BlocoMagia}
 }
 
@@ -4895,7 +4868,7 @@ A magia não permite controlar as criaturas enfeitiçadas como autômatos, mas e
 
 \DefinirMagia{envenenamento}{%
 \begin{BlocoMagia}{Envenenamento}{Necromancia}
-  \CampoMagia{Nível}{Clr 4, Drd 3}
+  \CampoMagia{Nível}{Alg 4, Ass 4, Clr 4, Drd 3}
   \CampoMagia{Componentes}{V, G, FD}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
@@ -4931,7 +4904,7 @@ A magia não permite controlar as criaturas enfeitiçadas como autômatos, mas e
 
 \DefinirMagia{escrita_ilusoria}{%
 \begin{BlocoMagia}{Escrita Ilusória}{Ilusão (Fantasma) [Ação Mental]}
-  \CampoMagia{Nível}{Brd 3, Fet/Mag 3}
+  \CampoMagia{Nível}{Ass 2, Brd 3, Fet/Mag 3}
   \CampoMagia{Componentes}{V, G, M}
   \CampoMagia{Tempo de Execução}{1 minuto ou mais; veja texto}
   \CampoMagia{Alcance}{Toque}
@@ -4977,7 +4950,7 @@ A magia não permite controlar as criaturas enfeitiçadas como autômatos, mas e
   \CampoMagia{Teste de Resistência}{Vontade anula (inofensiva)}
   \CampoMagia{Resistência à Magia}{Sim (inofensiva)}
   \SeparadorMagia
-  Esta magia cria um campo de força mágico e cintilante em torno da criatura tocada, capaz de desviar ataques. O alvo recebe +2 de bônus de deflexão na CA e +1 de bônus adicional a cada 6 níveis do conjurador (máximo +5 de bônus de deflexão no 18\textdegree{} nível).
+  Esta magia cria um campo de força mágico e cintilante em torno da criatura tocada, capaz de desviar ataques. O alvo recebe +2 de bônus de deflexão na CA e +1 de bônus adicional a cada 6 níveis do conjurador (máximo +5 de bônus de deflexão no 18\textordmasculine{} nível).
 
   \textit{Componente Material:} Um pequeno pergaminho com algum texto sagrado.
 \end{BlocoMagia}
@@ -5071,7 +5044,7 @@ A magia não permite controlar as criaturas enfeitiçadas como autômatos, mas e
 
 \DefinirMagia{escuridao}{%
 \begin{BlocoMagia}{Escuridão}{Evocação [Escuridão]}
-  \CampoMagia{Nível}{Brd 2, Clr 2, Fet/Mag 2}
+  \CampoMagia{Nível}{Alg 2, Ass 2, Brd 2, Clr 2, Fet/Mag 2}
   \CampoMagia{Componentes}{V, M/FD}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
@@ -5095,7 +5068,7 @@ A magia não permite controlar as criaturas enfeitiçadas como autômatos, mas e
 }
 
 \DefinirMagia{escuridao_profunda}{\begin{BlocoMagia}{Escuridão Profunda}{Evocação [Escuridão]}
-  \CampoMagia{Nível}{Clr 3}
+  \CampoMagia{Nível}{Alg 3, Ass 3, Clr 3}
   \CampoMagia{Componentes}{V, M/FD}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
@@ -5318,7 +5291,7 @@ O conjurador pode começar a mover a esfera na rodada subsequente à conjuraçã
 
 \DefinirMagia{esplendor_da_aguia}{%
 \begin{BlocoMagia}{Esplendor da Águia}{Transmutação}
-  \CampoMagia{Nível}{Brd 2, Clr 2, Pal 2, Fet/Mag 2}
+  \CampoMagia{Nível}{Alg 2, Brd 2, Clr 2, Pal 2, Fet/Mag 2}
   \CampoMagia{Componentes}{V, G, M/FD}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
@@ -5440,9 +5413,9 @@ O conjurador pode começar a mover a esfera na rodada subsequente à conjuraçã
   \CampoMagia{Teste de Resistência}{Vontade desacredita (se interagir)}
   \CampoMagia{Resistência à Magia}{Sim}
   \SeparadorMagia
-  O personagem utiliza a energia do Plano das Sombras para conjurar uma versão quase real de uma magia de evocação de feiticeiro ou mago de 4\textdegree{} nível ou inferior Para uma magia com diversos níveis, considere a melhor variante para o personagem.
+  O personagem utiliza a energia do Plano das Sombras para conjurar uma versão quase real de uma magia de evocação de feiticeiro ou mago de 4\textordmasculine{} nível ou inferior Para uma magia com diversos níveis, considere a melhor variante para o personagem.
 
-  As magias que causam dano, como relâmpago, geram efeitos normais, a menos que a criatura afetada obtenha sucesso em um teste de resistência de Vontade. Cada criatura que desacreditar a magia sofre apenas 1/5 do dano do ataque. Se o ataque desacreditado tiver um efeito especial além do dano, terá 1/5 de intensidade (se aplicável) ou apenas 20\% de chance de afetar a criatura. Caso seja reconhecida como uma \textit{evocação de sombras}, o dano da magia será apenas 1/5 (20\%) do dano normal. Independente do resultado do teste de resistência para desacreditar, uma criatura afetada recebe o teste de resistência normal da magia imitada, mas utiliza a CD da magia evocação de sombras (5\textdegree{} nível) em vez do nível da magia original.
+  As magias que causam dano, como relâmpago, geram efeitos normais, a menos que a criatura afetada obtenha sucesso em um teste de resistência de Vontade. Cada criatura que desacreditar a magia sofre apenas 1/5 do dano do ataque. Se o ataque desacreditado tiver um efeito especial além do dano, terá 1/5 de intensidade (se aplicável) ou apenas 20\% de chance de afetar a criatura. Caso seja reconhecida como uma \textit{evocação de sombras}, o dano da magia será apenas 1/5 (20\%) do dano normal. Independente do resultado do teste de resistência para desacreditar, uma criatura afetada recebe o teste de resistência normal da magia imitada, mas utiliza a CD da magia evocação de sombras (5\textordmasculine{} nível) em vez do nível da magia original.
 
   Os efeitos que não causam dano, como \RefMagia{lufada_de_vento}{lufada de vento}, geram efeitos normais, exceto contra aqueles que os desacreditarem. Contra essas criaturas eles não têm efeito algum.
 
@@ -5610,7 +5583,7 @@ Objetos obtêm sucesso automático em seus testes de resistência de Vontade par
   \CampoMagia{Teste de Resistência}{Nenhum}
   \CampoMagia{Resistência à Magia}{Não}
   \SeparadorMagia
-  Uma flecha mágica de ácido aparece na mão do personagem e voa até o alvo. O personagem precisa obter sucesso em um ataque de toque à distância para atingir o alvo. A flecha causa 2d4 pontos de dano de ácido, sem dano por dispersão. Para cada três níveis do conjurador (até no máximo o 18\textdegree{}) o ácido, caso não seja neutralizado de alguma forma, dura mais uma rodada, causando 2d4 pontos de dano adicional naquela rodada.
+  Uma flecha mágica de ácido aparece na mão do personagem e voa até o alvo. O personagem precisa obter sucesso em um ataque de toque à distância para atingir o alvo. A flecha causa 2d4 pontos de dano de ácido, sem dano por dispersão. Para cada três níveis do conjurador (até no máximo o 18\textordmasculine{}) o ácido, caso não seja neutralizado de alguma forma, dura mais uma rodada, causando 2d4 pontos de dano adicional naquela rodada.
 
   \textit{Componentes Materiais}: Uma folha de ruibarbo em pó e o estômago de uma víbora.
 
@@ -5646,7 +5619,7 @@ Objetos obtêm sucesso automático em seus testes de resistência de Vontade par
   \CampoMagia{Teste de Resistência}{Nenhum}
   \CampoMagia{Resistência à Magia}{Sim}
   \SeparadorMagia
-  Uma fraca luminosidade envolve e delineia os alvos afetados, fazendo-os brilhar como velas. As criaturas envolvidas não recebem os benefícios da camuflagem devido à escuridão (porém o efeito de escuridão mágica do 2\textdegree{} nível ou maior funciona normalmente), \RefMagia{nublar}{nublar}, \RefMagia{deslocamento}{deslocamento}, \RefMagia{invisibilidade}{invisibilidade} ou efeitos similares. A luz é muito fraca para ter qualquer efeito sobre mortos-vivos ou criaturas da escuridão vulneráveis à luz. O \textit{fogo das fadas} pode ser azulado, esverdeado ou violeta, de acordo com o desejo do conjurador no momento da conjuração. Essa magia é inofensiva para os objetos ou criaturas afetados.
+  Uma fraca luminosidade envolve e delineia os alvos afetados, fazendo-os brilhar como velas. As criaturas envolvidas não recebem os benefícios da camuflagem devido à escuridão (porém o efeito de escuridão mágica do 2\textordmasculine{} nível ou maior funciona normalmente), \RefMagia{nublar}{nublar}, \RefMagia{deslocamento}{deslocamento}, \RefMagia{invisibilidade}{invisibilidade} ou efeitos similares. A luz é muito fraca para ter qualquer efeito sobre mortos-vivos ou criaturas da escuridão vulneráveis à luz. O \textit{fogo das fadas} pode ser azulado, esverdeado ou violeta, de acordo com o desejo do conjurador no momento da conjuração. Essa magia é inofensiva para os objetos ou criaturas afetados.
   \SecaoEfeitosMagia
   \EfeitoMagia{Invisível}{Indetectável visualmente (inclusive para visão no escuro). Recebe +2 de bônus em jogadas de ataque contra oponentes que dependem da visão e ignora o bônus de Destreza deles na CA; possui camuflagem total (50\% de chance de erro nos ataques contra ela, imune a ataques furtivos e dano de inimigo predileto) e recebe +20 em Esconder-se enquanto se move (+40 se imóvel). Pode ser detectada por som (Ouvir CD = Furtividade para notar presença; +20 acima da CD para localizar o quadrado), faro, percepção às cegas ou tateando (ação padrão, ataque de toque em dois quadrados adjacentes com 50\% de erro). Não pode usar ataques visuais.}
   \EfeitoMagia{Camuflagem}{Camuflagem normal impõe 20\% de chance de erro nos ataques contra o alvo e impede ataques furtivos e dano de inimigo predileto (além de permitir testes de Esconder-se); camuflagem total impõe 50\% de chance de erro e impede que o alvo seja escolhido diretamente por ataques ou magias que exijam visão.}
@@ -5655,7 +5628,7 @@ Objetos obtêm sucesso automático em seus testes de resistência de Vontade par
 
 \DefinirMagia{forca_do_touro}{%
 \begin{BlocoMagia}{Força do Touro}{Transmutação}
-  \CampoMagia{Nível}{Clr 2, Drd 2, Pal 2, Fet/Mag 2, Força 2}
+  \CampoMagia{Nível}{Alg 2, Clr 2, Drd 2, Pal 2, Fet/Mag 2, Força 2}
   \CampoMagia{Componentes}{V, G, M/FD}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
@@ -5697,7 +5670,7 @@ Objetos obtêm sucesso automático em seus testes de resistência de Vontade par
   \SeparadorMagia
   A altura do personagem imediatamente dobra e o peso aumenta em oito vezes. Esse aumento muda sua categoria de tamanho em um nível (Médio para Grande, por exemplo). Ele recebe +4 de bônus de tamanho na Força e +2 de bônus de tamanho na Constituição. Recebe também +2 de bônus de melhoria em sua armadura natural, Redução de Dano 3/mal (se o conjurador normalmente canaliza energia positiva) ou Redução de Dano 3/bem (se ele normalmente canaliza energia negativa).
 
-  No 12\textdegree{} nível, essa Redução de Dano se torna 6/mal ou 6/bem e no 15\textdegree{} nível, 9/mal ou 9/bem (o máximo). O modificador na CA e ataques é modificado de acordo com a categoria de tamanho apropriada (se fosse originalmente Mínimo, Miúdo, Pequeno, Médio ou Grande seu modificador diminuiria em 1; de qualquer forma veja Modificadores de Tamanho).
+  No 12\textordmasculine{} nível, essa Redução de Dano se torna 6/mal ou 6/bem e no 15\textordmasculine{} nível, 9/mal ou 9/bem (o máximo). O modificador na CA e ataques é modificado de acordo com a categoria de tamanho apropriada (se fosse originalmente Mínimo, Miúdo, Pequeno, Médio ou Grande seu modificador diminuiria em 1; de qualquer forma veja Modificadores de Tamanho).
 
   Consulte a tabela abaixo para determinar o novo espaço, alcance e modificadores de tamanho. Essa magia não altera o deslocamento.
 
@@ -5836,7 +5809,7 @@ Os efeitos mágicos não são bloqueados enquanto permanecerem fora do globo e, 
   \CampoMagia{Teste de Resistência}{Nenhum}
   \CampoMagia{Resistência à Magia}{Não}
   \SeparadorMagia
-  Uma esfera mágica, imóvel e brilhante envolve o conjurador e anula todos os efeitos mágicos de 3\textdegree{} nível ou inferior. A área ou efeito dessas magias não afetam a área do \textit{globo de invulnerabilidade menor}. Estas magias são ineficazes contra qualquer alvo localizado dentro do globo. Isso inclui as habilidades similares à magia e as magias ou efeitos de itens. No entanto, qualquer tipo de magia pode ser conjurada através ou para fora do globo. As magias de 4\textdegree{} nível ou superior e as magias já ativas não são afetadas. O globo pode ser neutralizado por \RefMagia{dissipar_magia}{dissipar magia}, mas não por \RefMagia{dissipar_magia}{dissipar magia} conjurada em uma área. O conjurador pode sair e voltar ao globo sem penalidades.
+  Uma esfera mágica, imóvel e brilhante envolve o conjurador e anula todos os efeitos mágicos de 3\textordmasculine{} nível ou inferior. A área ou efeito dessas magias não afetam a área do \textit{globo de invulnerabilidade menor}. Estas magias são ineficazes contra qualquer alvo localizado dentro do globo. Isso inclui as habilidades similares à magia e as magias ou efeitos de itens. No entanto, qualquer tipo de magia pode ser conjurada através ou para fora do globo. As magias de 4\textordmasculine{} nível ou superior e as magias já ativas não são afetadas. O globo pode ser neutralizado por \RefMagia{dissipar_magia}{dissipar magia}, mas não por \RefMagia{dissipar_magia}{dissipar magia} conjurada em uma área. O conjurador pode sair e voltar ao globo sem penalidades.
 
   Observe que os efeitos mágicos não são neutralizados até entrarem no globo e mesmo que entrem no globo eles são suprimidos e não dissipados. Por exemplo, as criaturas dentro do globo ainda veriam uma magia reflexos criada por um conjurador fora do globo. Se esse conjurador entrasse no globo, a imagem desapareceria, mas voltaria quando ele saísse do globo. Do mesmo modo, um personagem dentro da área de uma magia luz ainda receberia seus benefícios, apesar de parte da área da magia luz dentro do globo não iluminar nada.
 
@@ -6097,7 +6070,7 @@ A magia \textit{grito maior} não pode penetrar na área da magia \RefMagia{sile
 
 \DefinirMagia{imagem_permanente}{\begin{BlocoMagia}{Imagem Permanente}{Ilusão (Idéia)}
   \CampoMagia{Nível}{Brd 6, Fet/Mag 6}
-  \CampoMagia{Componentes}{V, G, F}
+  \CampoMagia{Componentes}{V, G, M}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Longo (120 m + 12 m/nível)}
   \CampoMagia{Efeito}{Ilusão não pode se estender mais que um cubo de 6 m + um cubo de 3 m/nível (M)}
@@ -6113,7 +6086,7 @@ A magia \textit{grito maior} não pode penetrar na área da magia \RefMagia{sile
 
 \DefinirMagia{imagem_persistente}{\begin{BlocoMagia}{Imagem Persistente}{Ilusão (Idéia)}
   \CampoMagia{Nível}{Brd 5, Fet/Mag 5}
-  \CampoMagia{Componentes}{V, G, F}
+  \CampoMagia{Componentes}{V, G, M}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Longo (120 m + 12 m/nível)}
   \CampoMagia{Efeito}{Ilusão visual que não pode se estender a mais de 4 cubos de 3 metros +1 cubo de 3 metros/nível (M)}
@@ -6129,7 +6102,7 @@ A magia \textit{grito maior} não pode penetrar na área da magia \RefMagia{sile
 
 \DefinirMagia{imagem_programada}{\begin{BlocoMagia}{Imagem Programada}{Ilusão (Idéia)}
   \CampoMagia{Nível}{Brd 6, Fet/Mag 6}
-  \CampoMagia{Componentes}{V, G, F}
+  \CampoMagia{Componentes}{V, G, M}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Longo (120 m + 12 m/nível)}
   \CampoMagia{Efeito}{Ilusão visual que não pode se estender além de um cubo de 6 m + um cubo de 3 metros/nível (M)}
@@ -6318,7 +6291,7 @@ Uma criatura alada que fique imobilizada não consegue bater as asas e cai. Uma 
   \CampoMagia{Teste de Resistência}{Vontade anula (inofensiva)}
   \CampoMagia{Resistência à Magia}{Sim (inofensiva)}
   \SeparadorMagia
-  A criatura protegida fica imune aos efeitos de uma magia específica para cada quatro níveis do conjurador. As magias devem ser do 4\textdegree{} nível ou inferior. Efetivamente, a criatura possui uma Resistência à Magia invencível a magia ou magias escolhidas. Naturalmente, essa imunidade não protege uma criatura de magias que ignoram a Resistência à Magia. A \textit{imunidade à magia} protege contra habilidades similares à magia de itens mágicos e criaturas. Ela não protege contra habilidades sobrenaturais ou extraordinárias, como sopro de dragão ou ataques visuais. A proteção só é válida contra uma magia específica, não contra um certo domínio, escola de magia ou grupo de magias de efeito similar. Assim, uma criatura que esteja protegida contra \RefMagia{relampago}{relâmpago} ainda pode ser afetada por \RefMagia{toque_chocante}{toque chocante} ou \RefMagia{corrente_de_relampagos}{corrente de relâmpagos}.
+  A criatura protegida fica imune aos efeitos de uma magia específica para cada quatro níveis do conjurador. As magias devem ser do 4\textordmasculine{} nível ou inferior. Efetivamente, a criatura possui uma Resistência à Magia invencível a magia ou magias escolhidas. Naturalmente, essa imunidade não protege uma criatura de magias que ignoram a Resistência à Magia. A \textit{imunidade à magia} protege contra habilidades similares à magia de itens mágicos e criaturas. Ela não protege contra habilidades sobrenaturais ou extraordinárias, como sopro de dragão ou ataques visuais. A proteção só é válida contra uma magia específica, não contra um certo domínio, escola de magia ou grupo de magias de efeito similar. Assim, uma criatura que esteja protegida contra \RefMagia{relampago}{relâmpago} ainda pode ser afetada por \RefMagia{toque_chocante}{toque chocante} ou \RefMagia{corrente_de_relampagos}{corrente de relâmpagos}.
 
   Uma criatura pode ter somente uma magia \textit{imunidade à magia} ou \RefMagia{imunidade_a_magia_maior}{imunidade à magia maior} afetando-a ao mesmo tempo.
   \SecaoEfeitosMagia
@@ -6349,7 +6322,7 @@ Uma criatura pode ter apenas uma \RefMagia{imunidade_a_magia}{imunidade à magia
 }
 
 \DefinirMagia{infligir_ferimentos_criticos}{\begin{BlocoMagia}{Infligir Ferimentos Críticos}{Necromancia}
-  \CampoMagia{Nível}{Clr 4, Destruição 4}
+  \CampoMagia{Nível}{Alg 4, Clr 4, Destruição 4}
   \CampoMagia{Componentes}{V, G}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
@@ -6381,7 +6354,7 @@ Por serem energizados por energia negativa, os mortos-vivos são curados nessa m
 }
 
 \DefinirMagia{infligir_ferimentos_graves}{\begin{BlocoMagia}{Infligir Ferimentos Graves}{Necromancia}
-  \CampoMagia{Nível}{Clr 3}
+  \CampoMagia{Nível}{Alg 3, Clr 3}
   \CampoMagia{Componentes}{V, G}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
@@ -6414,7 +6387,7 @@ Por serem energizados por energia negativa, os mortos-vivos são curados nessa m
 
 \DefinirMagia{infligir_ferimentos_leves}{%
 \begin{BlocoMagia}{Infligir Ferimentos Leves}{Necromancia}
-  \CampoMagia{Nível}{Clr 1, Destruição 1}
+  \CampoMagia{Nível}{Alg 1, Clr 1, Destruição 1}
   \CampoMagia{Componentes}{V, G}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
@@ -6463,7 +6436,7 @@ Uma vez que os mortos-vivos se alimentam de energia negativa, esta magia cura 1 
 }
 
 \DefinirMagia{infligir_ferimentos_moderados}{\begin{BlocoMagia}{Infligir Ferimentos Moderados}{Necromancia}
-  \CampoMagia{Nível}{Clr 2}
+  \CampoMagia{Nível}{Alg 2, Clr 2}
   \CampoMagia{Componentes}{V, G}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
@@ -6505,7 +6478,7 @@ Uma vez que os mortos-vivos se alimentam de energia negativa, esta magia cura es
   \CampoMagia{Teste de Resistência}{Vontade anula}
   \CampoMagia{Resistência à Magia}{Sim}
   \SeparadorMagia
-  A criatura afetada sofre de um efeito continuo de \RefMagia{confusao}{confusão}, como a magia.
+  A criatura afetada sofre de um efeito contínuo de \RefMagia{confusao}{confusão}, como a magia.
 
   \RefMagia{remover_maldicao}{Remover maldição} não remove \textit{insanidade}. \RefMagia{restauracao_maior}{Restauração maior}, \RefMagia{cura_completa}{cura completa}, \RefMagia{desejo_restrito}{desejo restrito}, \RefMagia{milagre}{milagre} ou \RefMagia{desejo}{desejo} pode restaurar a criatura.
   \SecaoEfeitosMagia
@@ -6600,7 +6573,7 @@ Uma vez que os mortos-vivos se alimentam de energia negativa, esta magia cura es
 
 \DefinirMagia{invisibilidade}{%
 \begin{BlocoMagia}{Invisibilidade}{Ilusão (Sensação)}
-  \CampoMagia{Nível}{Brd 2, Fet/Mag 2, Enganação 2}
+  \CampoMagia{Nível}{Ass 2, Brd 2, Fet/Mag 2, Enganação 2}
   \CampoMagia{Componentes}{V, G, M/FD}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Pessoal ou toque}
@@ -6695,7 +6668,7 @@ Além disso, a magia é encerrada para qualquer indivíduo que se afaste a mais 
 }
 
 \DefinirMagia{invisibilidade_maior}{\begin{BlocoMagia}{Invisibilidade Maior}{Ilusão (Sensação)}
-  \CampoMagia{Nível}{Brd 4, Fet/Mag 4}
+  \CampoMagia{Nível}{Ass 4, Brd 4, Fet/Mag 4}
   \CampoMagia{Componentes}{V, G}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Pessoal ou toque}
@@ -6731,7 +6704,7 @@ Diferentemente de efeitos mais simples de invisibilidade, esta magia não termin
 
   Um monstro invocado não pode invocar ou conjurar outras criaturas, não pode usar qualquer tipo de \RefMagia{teletransporte}{teletransporte} ou habilidades de viagem planar. As criaturas não podem ser invocadas para um ambiente alheio a sua natureza. Por exemplo, um golfinho só pode ser invocado num ambiente aquático.
 
-  Esta magia invoca uma das criaturas da lista de 1\textdegree{} nível da tabela `Aliados da Natureza Invocados'. O personagem escolhe a criatura invocada e pode alterar sua escolha sempre que conjurar a magia. Todas as criaturas da tabela são Neutras, exceto se indicado o contrário.
+  Esta magia invoca uma das criaturas da lista de 1\textordmasculine{} nível da tabela `Aliados da Natureza Invocados'. O personagem escolhe a criatura invocada e pode alterar sua escolha sempre que conjurar a magia. Todas as criaturas da tabela são Neutras, exceto se indicado o contrário.
   \TabelaEspecial{invocar_aliado_natureza}
   \SecaoMonstrosMagia{Estatísticas das Criaturas --- Invocar Aliado da Natureza I}
   \ImprimirMonstro{rato_atroz}
@@ -7007,7 +6980,7 @@ Quando esta magia é usada para invocar uma criatura com o subtipo Ar, Caos, Ter
   \SeparadorMagia
   Essa magia invoca uma criatura extra-planar (normalmente um planar, elemental ou besta mágica nativa de outro plano). Ela aparece no local escolhido e age imediatamente no turno do conjurador Ela ataca seus oponentes com o melhor de suas habilidades. Se o personagem puder comunicar-se com a criatura, poderá ordenar que não ataque, que ataque um inimigo em particular ou que realize outras tarefas.
 
-  A magia conjura uma das criaturas da lista de 1\textdegree{} nível na tabela de Criaturas Invocadas, a seguir. O personagem decide que tipo de criatura invocar e pode mudar sua escolha sempre que conjurar a magia. As estatísticas das criaturas de 1\textordmasculine{} nível encontram-se abaixo.
+  A magia conjura uma das criaturas da lista de 1\textordmasculine{} nível na tabela de Criaturas Invocadas, a seguir. O personagem decide que tipo de criatura invocar e pode mudar sua escolha sempre que conjurar a magia. As estatísticas das criaturas de 1\textordmasculine{} nível encontram-se abaixo.
 
   Uma criatura invocada não pode invocar ou conjurar de qualquer forma outra criatura e nem usar qualquer habilidade de \RefMagia{teletransporte}{teletransporte} ou \RefMagia{viagem_planar}{viagem planar}. Uma criatura não pode invocada em uma ambiente que não a suportaria, for exemplo, um golfinho celestial só pode ser invocado em unia ambiente aquático.
 
@@ -7458,7 +7431,7 @@ Quando esta magia é usada para invocar uma criatura com o subtipo Ar, Caos, Ter
   \SeparadorMagia
   \textit{Lendas e histórias} inunda a mente do personagem com as lendas sobre uma pessoa, local, ou objeto importante. Se a pessoa ou objeto estiver em contato com o personagem ou ele estiver no lugar em questão, o tempo de execução é 1d4 x 10 minutos. Se ele tiver informações detalhadas sobre o local, pessoa ou objeto, o tempo de execução é 1d10 dias e o resultado obtido é menos completo e específico (apesar de muitas vezes fornecer informações úteis o suficiente para ajudar a encontrar a pessoa, local ou objeto, assim permitindo um resultado melhor na próxima vez). Se ele só conhece rumores, o tempo de execução é de 2d6 semanas e o conhecimento resultante é vago e incompleto (apesar de muitas vezes direcionar o personagem a informações mais detalhadas, permitindo assim um resultado melhor da próxima vez).
 
-  Durante a conjuração o personagem não pode se engajar em nenhuma atividade além das rotineiras: comer, dormir, etc. Quando for concluída, a adivinhação traz as lendas (se houver) sobre a pessoa, o local ou o objeto para a mente do conjurador. Elas podem ser lendas ainda atuais, lendas que foram esquecidas ou até mesmo informações que nunca foram conhecidas. Se a pessoa, local ou objeto não for de importância lendária, o conjurador não recebe nenhuma informação. Como regra geral, os personagens de 11\textdegree{} nível ou maior são ``lendários'', assim como as criaturas que se opõem a eles, bem como os itens que eles carregam e os locais onde realizaram seus maiores feitos.
+  Durante a conjuração o personagem não pode se engajar em nenhuma atividade além das rotineiras: comer, dormir, etc. Quando for concluída, a adivinhação traz as lendas (se houver) sobre a pessoa, o local ou o objeto para a mente do conjurador. Elas podem ser lendas ainda atuais, lendas que foram esquecidas ou até mesmo informações que nunca foram conhecidas. Se a pessoa, local ou objeto não for de importância lendária, o conjurador não recebe nenhuma informação. Como regra geral, os personagens de 11\textordmasculine{} nível ou maior são ``lendários'', assim como as criaturas que se opõem a eles, bem como os itens que eles carregam e os locais onde realizaram seus maiores feitos.
 
   Exemplos de resultados de \textit{lendas e histórias}:
 
@@ -7615,7 +7588,7 @@ Quando esta magia é usada para invocar uma criatura com o subtipo Ar, Caos, Ter
 }
 
 \DefinirMagia{localizar_criatura}{\begin{BlocoMagia}{Localizar Criatura}{Adivinhação}
-  \CampoMagia{Nível}{Brd 4, Fet/Mag 4}
+  \CampoMagia{Nível}{Ass 4, Brd 4, Fet/Mag 4}
   \CampoMagia{Componentes}{V, G, M}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Longo (120 m + 12 m/nível)}
@@ -7645,17 +7618,17 @@ A magia pode localizar uma criatura de uma espécie específica (como um humano 
   \CampoMagia{Teste de Resistência}{Nenhum}
   \CampoMagia{Resistência à Magia}{Não}
   \SeparadorMagia
-  O personagem sente a direção de um objeto conhecido ou claramente visualizado. A magia localiza objetos como trajes, jóias, móveis, ferramentas, armas ou mesmo escadas. O personagem pode procurar itens gerais como escadaria, uma espada ou uma jóia. Nesse caso, o item mais próximo desse tipo será localizado, caso haja mais de um dentro do alcance. Procurar algo específico, como um tipo especial de jóia, exige que o personagem tenha una imagem precisa do objeto; se a imagem não for parecida o suficiente com o objeto, a magia fracassa. Não é possível determinar um item único (como o ``anel com o símbolo do Barão Vulder'') a não ser que o personagem tenha o item em suas mãos (não apenas observado o item com uma adivinhação).
+  O personagem sente a direção de um objeto conhecido ou claramente visualizado. A magia localiza objetos como trajes, jóias, móveis, ferramentas, armas ou mesmo escadas. O personagem pode procurar itens gerais como escadaria, uma espada ou uma jóia. Nesse caso, o item mais próximo desse tipo será localizado, caso haja mais de um dentro do alcance. Procurar algo específico, como um tipo especial de jóia, exige que o personagem tenha uma imagem precisa do objeto; se a imagem não for parecida o suficiente com o objeto, a magia fracassa. Não é possível determinar um item único (como o ``anel com o símbolo do Barão Vulder'') a não ser que o personagem tenha o item em suas mãos (não apenas observado o item com uma adivinhação).
 
   A magia é bloqueada por chumbo e não pode ser utilizada para localizar criaturas. \RefMagia{metamorfosear_objetos}{Metamorfosear objetos} engana a magia.
 
-  \textit{Componente Material:} Uma forquilha.
+  \textit{Foco Arcano:} Uma forquilha.
 \end{BlocoMagia}
 }
 
 \DefinirMagia{loquacidade}{%
 \begin{BlocoMagia}{Loquacidade}{Transmutação}
-  \CampoMagia{Nível}{Brd 3}
+  \CampoMagia{Nível}{Ass 4, Brd 3}
   \CampoMagia{Componentes}{G}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Pessoal}
@@ -7674,7 +7647,7 @@ A magia pode localizar uma criatura de uma espécie específica (como um humano 
   \CampoMagia{Componentes}{V, G}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{18 metros}
-  \CampoMagia{Efeito}{Uma emanação em forma de linha de um forte vento parte do conjurador ate a extremidade do alcance da magia}
+  \CampoMagia{Efeito}{Uma emanação em forma de linha de um forte vento parte do conjurador até a extremidade do alcance da magia}
   \CampoMagia{Duração}{1 rodada}
   \CampoMagia{Teste de Resistência}{Fortitude anula}
   \CampoMagia{Resistência à Magia}{Sim}
@@ -7901,7 +7874,7 @@ A mão possui a mesma quantidade de pontos de vida do conjurador em seu estado n
   \CampoMagia{Teste de Resistência}{Nenhum}
   \CampoMagia{Resistência à Magia}{Não}
   \SeparadorMagia
-  Uma \textit{mão espectral} e brilhante formada com a própria força vital do personagem materializa-se e se move como ele desejar, permitindo executar a distância ataques de toque usando magias de nível baixo. Ao conjurar a magia, o personagem perde 1d4 pontos de vida, que retornam quando a duração terminar (até mesmo se ela for dissipada), mas não se a mão for destruída. Esses pontos de vida podem ter recuperados normalmente. Enquanto a magia durar, qualquer magia de toque do 4\textdegree{} nível ou inferior pode ser realizada através da \textit{mão espectral}. A magia concede +2 de bônus nas jogadas de ataque de toque e esse ataque é tratado normalmente. A mão sempre ataca da direção do conjurador e não pode flanquear um alvo como uma criatura. Após transmitir a magia, se sair do alcance da magia ou do campo de visão do personagem, a mão retornará para o lado do conjurador e ficará flutuando.
+  Uma \textit{mão espectral} e brilhante formada com a própria força vital do personagem materializa-se e se move como ele desejar, permitindo executar a distância ataques de toque usando magias de nível baixo. Ao conjurar a magia, o personagem perde 1d4 pontos de vida, que retornam quando a duração terminar (até mesmo se ela for dissipada), mas não se a mão for destruída. Esses pontos de vida podem ter recuperados normalmente. Enquanto a magia durar, qualquer magia de toque do 4\textordmasculine{} nível ou inferior pode ser realizada através da \textit{mão espectral}. A magia concede +2 de bônus nas jogadas de ataque de toque e esse ataque é tratado normalmente. A mão sempre ataca da direção do conjurador e não pode flanquear um alvo como uma criatura. Após transmitir a magia, se sair do alcance da magia ou do campo de visão do personagem, a mão retornará para o lado do conjurador e ficará flutuando.
 
   A mão é incorpórea e não pode ser afetada por armas normais. Ela possui evasão aprimorada (metade do dano se fracassar em um teste de resistência contra um ataque de área, nenhum se obtiver sucesso) e seus bônus de resistência e CA será pelo menos 22. O modificador de Inteligência do personagem é aplicado na CA da mão, como se fosse o modificador de Destreza. Ela possui entre 1 e 4 pontos de vida, a mesma quantidade perdida na conjuração.
   \SecaoEfeitosMagia
@@ -8102,7 +8075,7 @@ A mão possui a mesma quantidade de pontos de vida do conjurador em seu estado n
   \CampoMagia{Componentes}{V, G}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
-  \CampoMagia{Alvos}{Criatura viva cocada}
+  \CampoMagia{Alvos}{Criatura viva tocada}
   \CampoMagia{Duração}{Instantânea}
   \CampoMagia{Teste de Resistência}{Fortitude parcial}
   \CampoMagia{Resistência à Magia}{Sim}
@@ -8141,9 +8114,9 @@ A mão possui a mesma quantidade de pontos de vida do conjurador em seu estado n
   \SeparadorMagia
   Conjurar essa magia permite que o personagem prepare magias adicionais ou conserve magias recentemente conjuradas. Escolha uma dentre as seguintes versões:
 
-  \textit{Preparar:} O personagem prepara até três níveis de magia adicionais (como três magias de 1\textdegree{} nível, uma de 2\textdegree{} e uma de 1\textdegree{} nível ou uma de 3\textdegree{} nível). Um truque conta como meio nível para esse propósito. Ele prepara e conjura essas magias normalmente.
+  \textit{Preparar:} O personagem prepara até três níveis de magia adicionais (como três magias de 1\textordmasculine{} nível, uma de 2\textdegree{} e uma de 1\textordmasculine{} nível ou uma de 3\textordmasculine{} nível). Um truque conta como meio nível para esse propósito. Ele prepara e conjura essas magias normalmente.
 
-  \textit{Conservar:} O personagem conserva qualquer magia de até 3\textdegree{} nível que tenha conjurado na rodada anterior ao início da conjuração da \textit{melhoria mnemônica}. Isso restaura a magia conjurada à mente do personagem.
+  \textit{Conservar:} O personagem conserva qualquer magia de até 3\textordmasculine{} nível que tenha conjurado na rodada anterior ao início da conjuração da \textit{melhoria mnemônica}. Isso restaura a magia conjurada à mente do personagem.
 
   Em qualquer caso, a magia (ou magias) preparada ou conservada desaparece depois de 24 horas (se não for conjurada).
 
@@ -8348,10 +8321,10 @@ Esta magia também pode duplicar os efeitos de \RefMagia{metamorfose_torrida}{me
   \SeparadorMagia
   O personagem não conjura um \textit{milagre}, mas implora por um. Ele declara qual acontecimento deseja e solicita que sua divindade (ou o poder ao qual orou para a magia) interfira. O Mestre determina o efeito do milagre.
 
-  Um \textit{milagre} pode gerar um dos seguinte efeitos:
+  Um \textit{milagre} pode gerar um dos seguintes efeitos:
   \begin{itemize}[leftmargin=1.4em, itemsep=1pt, parsep=0pt, topsep=3pt]
-    \item Duplicar qualquer magia de clérigo de 8\textdegree{} nível ou inferior (incluindo magias as quais o personagem tenha acesso por causa de seus domínios)
-    \item Duplicar qualquer outra magia de 7\textdegree{} nível ou inferior.
+    \item Duplicar qualquer magia de clérigo de 8\textordmasculine{} nível ou inferior (incluindo magias as quais o personagem tenha acesso por causa de seus domínios)
+    \item Duplicar qualquer outra magia de 7\textordmasculine{} nível ou inferior.
     \item Desfazer efeitos nocivos de muitas magias como \RefMagia{enfraquecer_o_intelecto}{enfraquecer o intelecto} ou \RefMagia{insanidade}{insanidade}.
     \item Produzir qualquer outro efeito cujo pode seja similar aos efeitos acima.
   \end{itemize}
@@ -8365,7 +8338,7 @@ Esta magia também pode duplicar os efeitos de \RefMagia{metamorfose_torrida}{me
   \end{itemize}
   Em qualquer evento, um pedido que seja fora da natureza (ou tendência) da divindade é recusado.
 
-  Uma magia duplicada permite teste de resistência e Resistência à Magia normalmente, mas com a CD de uma magia de 9\textdegree{} nível. Quando um \textit{milagre} duplica uma magia que tem custo de XP, esse custo deve ser pago. Quando um \textit{milagre} duplica uma magia que tem componente material que custe mais de 100 PO, o personagem deve possuir o componente.
+  Uma magia duplicada permite teste de resistência e Resistência à Magia normalmente, mas com a CD de uma magia de 9\textordmasculine{} nível. Quando um \textit{milagre} duplica uma magia que tem custo de XP, esse custo deve ser pago. Quando um \textit{milagre} duplica uma magia que tem componente material que custe mais de 100 PO, o personagem deve possuir o componente.
 
   \textit{Custo de XP:} 5.000 XP (para alguns usos da magia; leia acima).
   \SecaoEfeitosMagia
@@ -8425,7 +8398,7 @@ Ainda assim, a magia não pode disfarçar, esconder ou adicionar criaturas (embo
 
   Os projéteis sempre atingem o alvo, mesmo se estiver em combate corpo a corpo, sobre qualquer cobertura ou camuflagem inferior que total. Porém partes específicas de uma criatura não podem ser atingidas. Objetos inanimados não são afetados por essa magia.
 
-  Para cada dois níveis do conjurador, depois do 1\textdegree{} nível, o personagem adquire um míssil adicional -- dois no 3\textdegree{}, três no 5\textdegree{}, quatro no 7\textdegree{} e, o máximo, cinco no 9\textdegree{} nível ou maior. Se o personagem conjurar vários \textit{mísseis mágicos}, ele pode, então atacar uma única criatura ou várias. Um único projétil pode atingir apenas uma criatura. É preciso designar os alvos antes de testar a magia, testes de resistência ou jogadas de dano.
+  Para cada dois níveis do conjurador, depois do 1\textordmasculine{} nível, o personagem adquire um míssil adicional -- dois no 3\textordmasculine{}, três no 5\textordmasculine{}, quatro no 7\textdegree{} e, o máximo, cinco no 9\textordmasculine{} nível ou maior. Se o personagem conjurar vários \textit{mísseis mágicos}, ele pode, então atacar uma única criatura ou várias. Um único projétil pode atingir apenas uma criatura. É preciso designar os alvos antes de testar a magia, testes de resistência ou jogadas de dano.
   \SecaoEfeitosMagia
   \EfeitoMagia{Camuflagem}{Camuflagem normal impõe 20\% de chance de erro nos ataques contra o alvo e impede ataques furtivos e dano de inimigo predileto (além de permitir testes de Esconder-se); camuflagem total impõe 50\% de chance de erro e impede que o alvo seja escolhido diretamente por ataques ou magias que exijam visão.}
   \EfeitoMagia{Cobertura}{Concede +4 de bônus na CA e +2 de bônus em testes de Reflexos (contra efeitos originados do lado oposto), além de impedir ataques de oportunidade através da cobertura. Cobertura total impede ataques diretos e bloqueia linha de efeito.}
@@ -8434,7 +8407,7 @@ Ainda assim, a magia não pode disfarçar, esconder ou adicionar criaturas (embo
 
 \DefinirMagia{modificar_memoria}{%
 \begin{BlocoMagia}{Modificar Memória}{Encantamento (Compulsão) [de Ação Mental]}
-  \CampoMagia{Nível}{Brd 4}
+  \CampoMagia{Nível}{Ass 4, Brd 4}
   \CampoMagia{Componentes}{V, G}
   \CampoMagia{Tempo de Execução}{1 rodada; veja texto}
   \CampoMagia{Alcance}{Curto (7,5 m + 1,5 m/2 níveis)}
@@ -8525,15 +8498,15 @@ Ainda assim, a magia não pode disfarçar, esconder ou adicionar criaturas (embo
 
   A montaria tem CA 18 (-1 tamanho, +4 armadura natural, +5 Des) e 7 pontos de vida +1 por nível do conjurador. Ela desaparece se perder todos os pontos de vida. Ela tem um deslocamento de 6 metros por nível do conjurador, até no máximo 72 metros e pode carregar o peso de seu cavaleiro mais 5 kg por nível do conjurador.
 
-  Essas montarias recebem alguns poderes de acordo com o nível do conjurador. As habilidades de uma montaria incluem aquelas de uma montaria de nível de conjurador menor. Assim uma montaria criada por um conjurador de 12\textdegree{} nível tem as habilidades do 8\textdegree{}, 10\textdegree{} e 12\textdegree{} níveis.
+  Essas montarias recebem alguns poderes de acordo com o nível do conjurador. As habilidades de uma montaria incluem aquelas de uma montaria de nível de conjurador menor. Assim uma montaria criada por um conjurador de 12\textordmasculine{} nível tem as habilidades do 8\textordmasculine{}, 10\textordmasculine{} e 12\textordmasculine{} níveis.
 
-  \textit{8\textdegree{} nível:} A montaria pode atravessar terrenos arenosos, lama ou mesmo pântano sem dificuldade ou redução do deslocamento.
+  \textit{8\textordmasculine{} nível:} A montaria pode atravessar terrenos arenosos, lama ou mesmo pântano sem dificuldade ou redução do deslocamento.
 
-  \textit{10\textdegree{} nível:} A montaria pode usar caminhar na água a vontade (como a magia, nenhuma ação é necessária para ativar essa habilidade).
+  \textit{10\textordmasculine{} nível:} A montaria pode usar caminhar na água a vontade (como a magia, nenhuma ação é necessária para ativar essa habilidade).
 
-  \textit{12\textdegree{} nível:} A montaria pode usar \RefMagia{andar_no_ar}{andar no ar} vontade (como a magia, nenhuma ação necessária para ativar essa habilidade) por até 1 rodada, depois da qual ela cai no chão.
+  \textit{12\textordmasculine{} nível:} A montaria pode usar \RefMagia{andar_no_ar}{andar no ar} vontade (como a magia, nenhuma ação necessária para ativar essa habilidade) por até 1 rodada, depois da qual ela cai no chão.
 
-  \textit{14\textdegree{} nível:} A montaria é capaz de voar com o seu deslocamento (capacidade de manobra normal).
+  \textit{14\textordmasculine{} nível:} A montaria é capaz de voar com o seu deslocamento (capacidade de manobra normal).
 \end{BlocoMagia}
 }
 
@@ -8556,7 +8529,7 @@ Ainda assim, a magia não pode disfarçar, esconder ou adicionar criaturas (embo
 
   \textit{Mover terra} não tem efeito em criaturas de terra.
 
-  \textit{Componentes Materiais:} Uma mistura de solos (argila, barro e areia) em um saquinho e uma lamina de ferro.
+  \textit{Componentes Materiais:} Uma mistura de solos (argila, barro e areia) em um saquinho e uma lâmina de ferro.
   \SecaoEfeitosMagia
   \EfeitoMagia{Caído}{No chão; sofre -4 de penalidade em jogadas de ataque corpo a corpo e não pode usar armas à distância (exceto bestas). Recebe +4 de bônus na CA contra ataques à distância, mas sofre -4 de penalidade na CA contra ataques corpo a corpo. Levantar-se exige uma ação de movimento que provoca ataques de oportunidade.}
 \end{BlocoMagia}
@@ -8564,7 +8537,7 @@ Ainda assim, a magia não pode disfarçar, esconder ou adicionar criaturas (embo
 
 \DefinirMagia{movimentacao_livre}{%
 \begin{BlocoMagia}{Movimentação Livre}{Abjuração}
-  \CampoMagia{Nível}{Brd 4, Clr 4, Drd 4, Sorte 4, Rgr 4}
+  \CampoMagia{Nível}{Alg 4, Ass 4, Brd 4, Clr 4, Drd 4, Sorte 4, Rgr 4}
   \CampoMagia{Componentes}{V, G, M, FD}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Pessoal ou toque}
@@ -8696,13 +8669,13 @@ Ainda assim, a magia não pode disfarçar, esconder ou adicionar criaturas (embo
   \SeparadorMagia
   Essa magia cria uma placa de gelo imóvel ou um semicírculo de gelo, dependendo da versão selecionada. Uma \textit{muralha de gelo} não pode se formar em áreas ocupadas por objetos físicos ou criaturas. Sua superfície precisa ser lisa e contínua quando é criada. Qualquer criatura adjacente à parede quando ela é criada pode realizar um teste de resistência de Reflexos para romper a muralha que está sendo criada. Um sucesso no teste indica que a magia fracassa automaticamente. Fogo, inclusive uma \RefMagia{bola_de_fogo}{bola de fogo}, e o sopro de dragão vermelho, podem derreter a \textit{muralha de gelo} e causam dano completo da muralha (ao invés de metade dano sofrido por objetos normais). Derreter subitamente a \textit{muralha de gelo} cria uma grande nuvem de vapor que dura 10 minutos.
 
-  \textit{Placa de Gelo:} Uma placa de gelo resistente aparece. A muralha tem 2,5 cm de largura por nível de conjurador. Ela cobre uma área igual a um quadrado de 3 m por nível de conjurador (assim um mago de 10\textdegree{} nível pode criar uma muralha de gelo com 30 m de comprimento e 3 m de altura, uma com 15 m de comprimento e 6 m de altura ou alguma outra combinação de comprimento e altura que não ultrapasse um quadrado de 300 metros). A placa pode surgir de qualquer modo, desde que esteja apoiada. Uma muralha vertical só precisa se apoiar no solo, mas uma horizontal ou inclinada precisa estar apoiada em duas superfícies opostas.
+  \textit{Placa de Gelo:} Uma placa de gelo resistente aparece. A muralha tem 2,5 cm de largura por nível de conjurador. Ela cobre uma área igual a um quadrado de 3 m por nível de conjurador (assim um mago de 10\textordmasculine{} nível pode criar uma muralha de gelo com 30 m de comprimento e 3 m de altura, uma com 15 m de comprimento e 6 m de altura ou alguma outra combinação de comprimento e altura que não ultrapasse um quadrado de 300 metros). A placa pode surgir de qualquer modo, desde que esteja apoiada. Uma muralha vertical só precisa se apoiar no solo, mas uma horizontal ou inclinada precisa estar apoiada em duas superfícies opostas.
 
   A muralha é de natureza defensiva, usada para impedir que alguém siga o conjurador. Cada quadrado de 3 m possui 3 pontos de vida para cada 2,5 cm de espessura. As criaturas podem atingir a muralha auto-maticamente. Quando uma parte da muralha atingir 0 pontos de vida quebra. Se uma criatura tenta romper a muralha com um único ataque, a CD do teste de Força será 15 + nível do conjurador.
 
   Mesmo quando a parede de gelo é quebrada, ainda haverá uma camada de ar gélido. Qualquer criatura que passe através dele (inclusive a que quebrou a muralha) sofre 1d6 pontos de dano de frio + 1 por nível do conjurador (sem direito a um teste de resistência).
 
-  \textit{Semicírculo:} A muralha assume a forma de um semicírculo cujo raio máximo será 90 cm + 30 cm por nível do conjurador. Com isso, um personagem de 7\textdegree{} nível do conjurador pode criar um semicírculo de 3 m de raio. Ele é tão difícil de ser rompido quanto a \textit{placa de gelo}, mas não causa dano a quem atravessá-lo.
+  \textit{Semicírculo:} A muralha assume a forma de um semicírculo cujo raio máximo será 90 cm + 30 cm por nível do conjurador. Com isso, um personagem de 7\textordmasculine{} nível do conjurador pode criar um semicírculo de 3 m de raio. Ele é tão difícil de ser rompido quanto a \textit{placa de gelo}, mas não causa dano a quem atravessá-lo.
 
   \textit{Componente Material:} Um pedaço de quartzo ou de um cristal similar.
 \end{BlocoMagia}
@@ -8721,7 +8694,7 @@ Ainda assim, a magia não pode disfarçar, esconder ou adicionar criaturas (embo
   \SeparadorMagia
   Essa magia cria uma \textit{muralha de pedra} que se une às superfícies de pedras próximas. Geralmente é usada para fechar portais, passagens e aberturas contra oponentes. A \textit{muralha de pedra} tem 2,5 cm de espessura para cada quatro níveis de conjurador, sendo composta de um quadrado de 1,5 m por nível de conjurador. O personagem pode dobrar a área da muralha diminuindo sua espessura pela metade. A muralha não pode ser conjurada de modo a ocupar o mesmo espaço que uma criatura ou outro objeto.
 
-  Ao contrário de uma \RefMagia{muralha_de_ferro}{muralha de ferro}, o personagem pode criar uma muralha de pedra com qualquer forma que desejar. A muralha não precisa ser vertical, nem se apoiar sobre uma fundação firme, mas precisa estar unida a pedras existentes. Por exemplo, ela pode ser usada para formar uma ponte sobre um precipício ou uma rampa. Nesse caso, se a distância for maior que 6 m, ela deve ser arqueada e, reforçada. Essas exigências diminuem a área da magia pela metade. Assim, um conjurador do 20\textdegree{} nível é capaz de criar uma área de superfície de dez quadrados de 1,5 m. A muralha pode ser simples ou trabalhada, com proteções para arqueiro e coisas do tipo, mas a área afetada também será reduzida.
+  Ao contrário de uma \RefMagia{muralha_de_ferro}{muralha de ferro}, o personagem pode criar uma muralha de pedra com qualquer forma que desejar. A muralha não precisa ser vertical, nem se apoiar sobre uma fundação firme, mas precisa estar unida a pedras existentes. Por exemplo, ela pode ser usada para formar uma ponte sobre um precipício ou uma rampa. Nesse caso, se a distância for maior que 6 m, ela deve ser arqueada e, reforçada. Essas exigências diminuem a área da magia pela metade. Assim, um conjurador do 20\textordmasculine{} nível é capaz de criar uma área de superfície de dez quadrados de 1,5 m. A muralha pode ser simples ou trabalhada, com proteções para arqueiro e coisas do tipo, mas a área afetada também será reduzida.
 
   Como qualquer outra muralha de pedra, ela pode ser destruída pela magia \RefMagia{desintegrar}{desintegrar} ou meios normais como marretadas. Cada quadrado de 1,5 m tem 15 pontos de vida a cada 2,5 cm de espessura e dureza 8. Quando uma parte da muralha atingir 0 pontos de vida quebra. Se uma criatura tenta romper a muralha com um único ataque, a CD do teste de Força será 20 + 2 para cada 2,5 cm de espessura.
 
@@ -8747,7 +8720,7 @@ Ainda assim, a magia não pode disfarçar, esconder ou adicionar criaturas (embo
   \SeparadorMagia
   Uma cortina invisível vertical de vento aparece. Ela tem 5 cm de espessura e força considerável Ela é feita de vento forte o bastante para afastar qualquer pássaro menor que uma águia ou arrancar papéis ou objetos similares das mãos de pessoas distraídas. (Um teste de resistência de Reflexos permite que uma pessoa mantenha o objeto em suas mãos.) As criaturas voadoras Miúdas e Pequenas não podem atravessar a barreira. Materiais livres e roupas são atirados para cima ao entrarem na \textit{muralha de vento}. Flechas e virotes são desviados para cima e erram seus alvos, enquanto qualquer outra arma de ataque à distância que atravesse a muralha tem 30\% de chance de falha. (Uma pedra atirada por um gigante, uma catapulta, balestra ou outras armas grandes de ataque à distância não são afetadas). Os gases, a maior parte dos sopros de dragão e as criaturas em \RefMagia{forma_gasosa}{forma gasosa} não podem atravessar a barreira (no entanto ela não impede a passagem de criaturas incorpóreas).
 
-  Apesar de ser vertical, a muralha pode ser moldada em qualquer caminho continuo sobre o solo que o conjurador desejar. É possível criar muralhas de vento cilíndricas ou quadradas para isolar um ponto específico. Um conjurador do 5\textdegree{} nível poderia criar uma muralha de vento de até 15 metros de comprimento e 7,5 metros de altura, o que é suficiente para formar um cilindro de 4,5 metros de diâmetro.
+  Apesar de ser vertical, a muralha pode ser moldada em qualquer caminho contínuo sobre o solo que o conjurador desejar. É possível criar muralhas de vento cilíndricas ou quadradas para isolar um ponto específico. Um conjurador do 5\textordmasculine{} nível poderia criar uma muralha de vento de até 15 metros de comprimento e 7,5 metros de altura, o que é suficiente para formar um cilindro de 4,5 metros de diâmetro.
 
   \textit{Componentes Materiais Arcanos:} Um pequeno cata-vento e uma pena de um pássaro exótico.
   \SecaoEfeitosMagia
@@ -8937,7 +8910,7 @@ Ainda assim, a magia não pode disfarçar, esconder ou adicionar criaturas (embo
 
 \DefinirMagia{nevoa_obscurescente}{%
 \begin{BlocoMagia}{Névoa Obscurescente}{Conjuração (Criação)}
-  \CampoMagia{Nível}{Ar 1, Clr 1, Drd 1, Fet/Mag 1, Água 1}
+  \CampoMagia{Nível}{Ass 1, Ar 1, Clr 1, Drd 1, Fet/Mag 1, Água 1}
   \CampoMagia{Componentes}{V, G}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{6 m}
@@ -9107,7 +9080,7 @@ Ao contrário de uma névoa comum, ventos moderados ou fortes não a dissipam; a
 
   Para contar o que acharam, os olhos precisam voltar até a mão do personagem. Cada um transmite mente dele tudo que viu durante sua existência. Um olho gasta 1 rodada para transmitir 1 hora de imagens.
 
-  Se um olho for a mais de 1,5 km do conjurador, ele automaticamente deixa de existir. No entanto, o vinculo do personagem com os olhos é tal que ele não saberá que o olho foi destruído por ter saído do alcance da magia ou por algum outro acontecimento.
+  Se um olho for a mais de 1,5 km do conjurador, ele automaticamente deixa de existir. No entanto, o vínculo do personagem com os olhos é tal que ele não saberá que o olho foi destruído por ter saído do alcance da magia ou por algum outro acontecimento.
 
   Os olhos existem durante 1 hora por nível do conjurador ou até retornarem. \RefMagia{dissipar_magia}{Dissipar magia} pode destruir os olhos. Jogue separadamente para cada olho dentro da área de efeito da magia. Ê claro que, se o olho for enviado para a escuridão, é possível que ele atinja um muro ou obstáculo similar e se destrua.
 
@@ -9384,7 +9357,7 @@ O curso de ação sugerido deve ser formulado de modo a parecer razoável; orden
   \CampoMagia{Teste de Resistência}{Nenhum ou Vontade anula (benéfica, objeto)}
   \CampoMagia{Resistência à Magia}{Não ou Sim (benéfica, objeto)}
   \SeparadorMagia
-  A \textit{palavra de recordação} teletransporta o personagem instantaneamente para seu santuário onde a palavra foi pronunciada. Ele precisa escolher o santuário quando prepara a magia e deve ser um local muito familiar O local escolhido não pode ser maior que 3 por 3 m. O conjurador pode ser transportado a qualquer distância dentro do mesmo plano, mas não pode viajar entre os planos. Ele pode transportar, além de si próprio, qualquer objeto que carregue, desde que seu peso não ultrapasse a carga máxima permitida para ele. Ele também pode transportar uma criatura voluntária Media ou menor (carregando equipamentos ou objetos até sua carga máxima) ou o equivalente por três níveis do conjurador. Uma criatura Grande conta como duas Medias, uma Enorme como duas Grandes e assim por diante. Todas as criaturas a serem trai das devem estar em contato com o conjurador. Exceder esse limite causa a ralha da magia.
+  A \textit{palavra de recordação} teletransporta o personagem instantaneamente para seu santuário onde a palavra foi pronunciada. Ele precisa escolher o santuário quando prepara a magia e deve ser um local muito familiar O local escolhido não pode ser maior que 3 por 3 m. O conjurador pode ser transportado a qualquer distância dentro do mesmo plano, mas não pode viajar entre os planos. Ele pode transportar, além de si próprio, qualquer objeto que carregue, desde que seu peso não ultrapasse a carga máxima permitida para ele. Ele também pode transportar uma criatura voluntária Media ou menor (carregando equipamentos ou objetos até sua carga máxima) ou o equivalente por três níveis do conjurador. Uma criatura Grande conta como duas Médias, uma Enorme como duas Grandes e assim por diante. Todas as criaturas a serem trai das devem estar em contato com o conjurador. Exceder esse limite causa a ralha da magia.
 
   Uma criatura involuntária não pode ser teletransportada pela \textit{palavra de recordação}. Do mesmo modo, um teste de resistência de Vontade (ou resistência à magia) previne que itens que ela possua serem teletransportados. Os objetos livres e não mágicos não recebem testes de resistência.
   \SecaoEfeitosMagia
@@ -9591,7 +9564,7 @@ O curso de ação sugerido deve ser formulado de modo a parecer razoável; orden
 
 \DefinirMagia{passos_sem_pegadas}{%
 \begin{BlocoMagia}{Passos sem Pegadas}{Transmutação}
-  \CampoMagia{Nível}{Drd 1, Rgr 1}
+  \CampoMagia{Nível}{Ass 2, Drd 1, Rgr 1}
   \CampoMagia{Componentes}{V, G, FD}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
@@ -9606,7 +9579,7 @@ O curso de ação sugerido deve ser formulado de modo a parecer razoável; orden
 
 \DefinirMagia{patas_de_aranha}{%
 \begin{BlocoMagia}{Patas de Aranha}{Transmutação}
-  \CampoMagia{Nível}{Drd 2, Fet/Mag 2}
+  \CampoMagia{Nível}{Ass 2, Drd 2, Fet/Mag 2}
   \CampoMagia{Componentes}{V, G, M}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
@@ -9655,7 +9628,7 @@ O curso de ação sugerido deve ser formulado de modo a parecer razoável; orden
   \SeparadorMagia
   Essa magia transforma rocha natural, não cortada e não trabalhada de qualquer tipo num volume idêntico de lama. Por exemplo, se a magia for conjurada sobre uma pedra, ela se transformará num monte de lama. As pedras mágicas não são afetadas. A profundidade da lama criada não pode exceder 3 m. Uma criatura que não pode levitar, voar ou libertar-se de outra maneira afunda até a cintura -- ou ombros -- reduzindo seu deslocamento para 1,5 m e sofrendo -2 de penalidade em jogadas de ataque e na CA. Os galhos atirados sobre a lama podem ajudar as criaturas a serem capazes de escalar para fora da lama. As criaturas grandes o bastante para pisar no fundo da lama podem atravessar a área com deslocamento de 1.5 m.
 
-  Se \textit{pedra em lama} for usada no feto de uma caverna ou túnel, a lama cairá no solo e se espalhará até atingir uma profundidade de 1,5 m. Por exemplo, um personagem do 10\textdegree{} nível poderia converter vinte cubos de 3 m em lama. Espalhando-se no sola essa lama cobriria uma área de quarenta quadrados de 3 m, com profundidade de 1,5 m. A lama e o desmoronamento causariam 8d6 de dano de concussão a qualquer criatura diretamente sob ele, ou metade do dano caso a criatura obtenha sucesso em um teste de resistência de Reflexos.
+  Se \textit{pedra em lama} for usada no feto de uma caverna ou túnel, a lama cairá no solo e se espalhará até atingir uma profundidade de 1,5 m. Por exemplo, um personagem do 10\textordmasculine{} nível poderia converter vinte cubos de 3 m em lama. Espalhando-se no sola essa lama cobriria uma área de quarenta quadrados de 3 m, com profundidade de 1,5 m. A lama e o desmoronamento causariam 8d6 de dano de concussão a qualquer criatura diretamente sob ele, ou metade do dano caso a criatura obtenha sucesso em um teste de resistência de Reflexos.
 
   Os castelos e as grandes construções de pedra geralmente são imunes aos efeitos da magia, pois \textit{pedra em lama} não afeta pedra trabalhada e não atinge profundidade suficiente para minar as fundações dessas construções. No entanto, pequenas estruturas e construções que geralmente ficam sobre fundações rasas, são vulneráveis ao dano ou mesmo o desmoronamento causado por essa magia.
 
@@ -9714,7 +9687,7 @@ O curso de ação sugerido deve ser formulado de modo a parecer razoável; orden
   \CampoMagia{Teste de Resistência}{Nenhum}
   \CampoMagia{Resistência à Magia}{Sim (inofensiva)}
   \SeparadorMagia
-  A \textit{pele de árvore} torna sua pele tão dura quando a cortiça. O efeito fornece +2 de bônus de melhoria no bônus de armadura natural da criatura. Esse bônus de melhoria aumenta para cada 3 níveis de conjurador a partir acima do 3\textdegree{}, no máximo de +5 para 12\textdegree{} nível de conjurador
+  A \textit{pele de árvore} torna sua pele tão dura quando a cortiça. O efeito fornece +2 de bônus de melhoria no bônus de armadura natural da criatura. Esse bônus de melhoria aumenta para cada 3 níveis de conjurador a partir acima do 3\textordmasculine{}, no máximo de +5 para 12\textordmasculine{} nível de conjurador
 
   O bônus de melhoria fornecido por magia se aplica sobre o bônus de armadura natural do alvo, mas não se acumula com quaisquer outros bônus de melhoria na armadura natural. Considera-se que o bônus efetivo de armadura natural de uma criatura sem armadura natural é igual a +0, assim como um personagem que veste apenas roupas normais tem bônus de armadura igual a +0.
 \end{BlocoMagia}
@@ -9750,7 +9723,7 @@ O curso de ação sugerido deve ser formulado de modo a parecer razoável; orden
   \CampoMagia{Teste de Resistência}{Nenhum}
   \CampoMagia{Resistência à Magia}{Sim}
   \SeparadorMagia
-  Essa magia remove a culpa de atos malignos ou erros de um personagem. A criatura em busca de perdão precisa estar realmente arrependida e desejar reparar seus erros. Se a criatura penitente cometeu um ato maligno involuntariamente ou sob alguma forma de coação, a \textit{penitência} funciona normalmente, sem nenhum custo para o conjurador Porém, se a criatura deseja perdão para um ato voluntário, que ela sabia ser maligno, é preciso interceder com seu deus, o que custa 500 XP, para conseguir o perdão. Naturalmente, muitos clérigos e druidas primeiro obrigam o alvo a cumprir uma determinada missão (veja \textit{tarefa}/\textit{missão}) ou outro serviço para descobrir se a criatura se arrependeu.
+  Essa magia remove a culpa de atos malignos ou erros de um personagem. A criatura em busca de perdão precisa estar realmente arrependida e desejar reparar seus erros. Se a criatura penitente cometeu um ato maligno involuntariamente ou sob alguma forma de coação, a \textit{penitência} funciona normalmente, sem nenhum custo para o conjurador Porém, se a criatura deseja perdão para um ato voluntário, que ela sabia ser maligno, é preciso interceder com seu deus, o que custa 500 XP, para conseguir o perdão. Naturalmente, muitos clérigos e druidas primeiro obrigam o alvo a cumprir uma determinada missão (veja \RefMagia{tarefa_missao}{tarefa/missão}) ou outro serviço para descobrir se a criatura se arrependeu.
 
   A \textit{penitencia} pode ser conjurada com um dos seguintes propósitos, dependendo da versão selecionada:
 
@@ -9948,7 +9921,7 @@ O curso de ação sugerido deve ser formulado de modo a parecer razoável; orden
 
 \DefinirMagia{porta_dimensional}{%
 \begin{BlocoMagia}{Porta Dimensional}{Conjuração (Teletransporte)}
-  \CampoMagia{Nível}{Brd 4, Fet/Mag 4, Viagem 4}
+  \CampoMagia{Nível}{Ass 4, Brd 4, Fet/Mag 4, Viagem 4}
   \CampoMagia{Componentes}{V}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Longo (120 m + 12 m/nível)}
@@ -9957,7 +9930,7 @@ O curso de ação sugerido deve ser formulado de modo a parecer razoável; orden
   \CampoMagia{Teste de Resistência}{Nenhum e Vontade anula (objeto)}
   \CampoMagia{Resistência à Magia}{Não e Sim (objeto)}
   \SeparadorMagia
-  Você se teletransporta imediatamente do local atual para qualquer outro ponto que possa ver, dentro do alcance da magia. Você sempre chega no local exato -- seja visualizando a área ou determinado uma direção, como ``300 m diretamente para baixo'' ou ``45\textordmasculine{} para noroeste, 400 m''. Depois de conjurar esta magia, não é possível realizar nenhuma ação até seu próximo turno. É possível trazer quaisquer objetos consigo desde que o peso não exceda sua carga máxima. Também se pode teletransportar uma criatura Média ou menor (desde que ela esteja indo voluntariamente e não esteja carregando um peso maior que sua própria carga máxima) ou algo equivalente a cada 3 níveis de conjurador. Uma criatura Grande conta como duas criaturas Médias, Enorme como duas Grandes e assim por diante. Todas criaturas que serão teletransportadas devem estar em contato com o conjurador.
+  Você se teletransporta imediatamente do local atual para qualquer outro ponto que possa ver, dentro do alcance da magia. Você sempre chega no local exato -- seja visualizando a área ou determinado uma direção, como ``300 m diretamente para baixo'' ou ``45\textdegree{} para noroeste, 400 m''. Depois de conjurar esta magia, não é possível realizar nenhuma ação até seu próximo turno. É possível trazer quaisquer objetos consigo desde que o peso não exceda sua carga máxima. Também se pode teletransportar uma criatura Média ou menor (desde que ela esteja indo voluntariamente e não esteja carregando um peso maior que sua própria carga máxima) ou algo equivalente a cada 3 níveis de conjurador. Uma criatura Grande conta como duas criaturas Médias, Enorme como duas Grandes e assim por diante. Todas criaturas que serão teletransportadas devem estar em contato com o conjurador.
 
   Caso o teletransporte termine num local ocupado por um corpo sólido, o conjurador e cada uma das criaturas acompanhantes sofrerão 1d6 pontos de dano e serão arremessados aleatoriamente para o espaço livre mais próximo a menos de 30 m desse local. Caso não haja um espaço livre dentro dos próximos 30 m, o dano aumenta para 2d6 pontos de dano e serão arremessados para o espaço livre mais próximo a menos de 300 m. Se não houver espaço livre a menos de 300 m do ponto de chegada então vocês sofrerão 4d6 pontos de dano e a magia simplesmente falha.
 \end{BlocoMagia}
@@ -10004,7 +9977,7 @@ O curso de ação sugerido deve ser formulado de modo a parecer razoável; orden
 
 \DefinirMagia{praga}{%
 \begin{BlocoMagia}{Praga}{Necromancia [Mal]}
-  \CampoMagia{Nível}{Clr 3, Destruição 3, Drd 3, Fet/Mag 4}
+  \CampoMagia{Nível}{Alg 3, Clr 3, Destruição 3, Drd 3, Fet/Mag 4}
   \CampoMagia{Componentes}{V, G}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
@@ -10032,7 +10005,7 @@ O curso de ação sugerido deve ser formulado de modo a parecer razoável; orden
   \CampoMagia{Teste de Resistência}{Nenhum}
   \CampoMagia{Resistência à Magia}{Não}
   \SeparadorMagia
-  O personagem invoca um número de enxames de gafanhotos (um por três níveis, até no máximo seis enxames no 18\textdegree{} nível). Os enxames devem ser invocados de forma que sejam adjacentes a pelo menos outro enxame (isso é, um enxame deve ocupar uma área contínua). O personagem pode invocar o enxame de gafanhotos de modo que eles compartilhem a área de outras criaturas. Cada enxame ataca as criaturas que ocupem a sua área. Os enxames são imóveis depois de invocados e não perseguem criaturas que fujam.
+  O personagem invoca um número de enxames de gafanhotos (um por três níveis, até no máximo seis enxames no 18\textordmasculine{} nível). Os enxames devem ser invocados de forma que sejam adjacentes a pelo menos outro enxame (isso é, um enxame deve ocupar uma área contínua). O personagem pode invocar o enxame de gafanhotos de modo que eles compartilhem a área de outras criaturas. Cada enxame ataca as criaturas que ocupem a sua área. Os enxames são imóveis depois de invocados e não perseguem criaturas que fujam.
 
   As estatísticas do enxame de gafanhotos encontram-se abaixo.
   \SecaoMonstrosMagia{Estatísticas da Criatura --- Enxame de Gafanhotos}
@@ -10168,7 +10141,7 @@ A \textit{presa mágica maior} pode ser tornada permanente com a magia \RefMagia
 
   Se a área profana contiver um altar, templo ou outro símbolo permanente dedicado ao seu deus, panteão ou poder aliado, os efeitos são duplicados (-6 para testes de Expulsão, +2 de bônus profano para jogadas e testes de mortos-vivos, +2 pontos de vida por DV). Além disso, qualquer um que conjure \RefMagia{criar_mortos_vivos_menor}{criar mortos-vivos menor} dentro dessa área poderá criar até o dobro da quantidade normal de DV mortos-vivos (à.e., 4 DV/nível de conjurador ao invés de 2/DV/nível de conjurador).
 
-  Se a área profana contiver um altar, templo ou outro símbolo permanente dedicado a um deus, panteão ou poder aliado diferente do seu, a magia \textit{profanar} amaldiçoa a área. quebrando sua ligação com o poder ou divindade associado. Esta segunda utilização acontece no lugar de seu efeito normal, sendo assim esta opção da magia não concede os bônus citados para os mortos-vivos.
+  Se a área profana contiver um altar, templo ou outro símbolo permanente dedicado a um deus, panteão ou poder aliado diferente do seu, a magia \textit{profanar} amaldiçoa a área, quebrando sua ligação com o poder ou divindade associado. Esta segunda utilização acontece no lugar de seu efeito normal, sendo assim esta opção da magia não concede os bônus citados para os mortos-vivos.
 
   \textit{Profanar} serve de contramágica e dissipa \RefMagia{consagrar}{consagrar}.
 
@@ -10314,7 +10287,7 @@ Terceiro, a magia impede contato corporal com criaturas invocadas (em particular
 
 \DefinirMagia{protecao_contra_elementos}{%
 \begin{BlocoMagia}{Proteção contra Elementos}{Abjuração}
-  \CampoMagia{Nível}{Clr 3, Drd 3, Sorte 3, Proteção 3, Rgr 2, Fet/Mag 3}
+  \CampoMagia{Nível}{Alg 3, Clr 3, Drd 3, Sorte 3, Proteção 3, Rgr 2, Fet/Mag 3}
   \CampoMagia{Componentes}{V, G, FD}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
@@ -10323,7 +10296,7 @@ Terceiro, a magia impede contato corporal com criaturas invocadas (em particular
   \CampoMagia{Teste de Resistência}{Fortitude anula (inofensiva)}
   \CampoMagia{Resistência à Magia}{Sim (inofensiva)}
   \SeparadorMagia
-  A \textit{proteção contra elementos} concede imunidade temporária ao tipo de energia especificada ao conjurar a magia (ácido, frio, eletricidade, fogo, sônica). Quando a magia absorver 12 pontos de dano da energia por nível do conjurador (até o máximo de 120 pontos no 10\textdegree{} nível), ela é descarregada.
+  A \textit{proteção contra elementos} concede imunidade temporária ao tipo de energia especificada ao conjurar a magia (ácido, frio, eletricidade, fogo, sônica). Quando a magia absorver 12 pontos de dano da energia por nível do conjurador (até o máximo de 120 pontos no 10\textordmasculine{} nível), ela é descarregada.
 
   \textit{Observação:} \textit{Proteção contra elementos} sobrepõe \textit{resistência a energia}. Se uma criatura estiver protegida com \textit{proteção contra elementos} e \textit{resistência a energia}, à magia de \textit{proteção} absorverá o dano até seu poder acabar.
   \SecaoEfeitosMagia
@@ -10432,7 +10405,7 @@ Terceiro, a magia impede o contato corporal com criaturas invocadas (em especial
 
   Primeiro, o alvo recebe +2 de bônus de deflexão na CA e +2 de bônus de resistência para testes de resistência. Ambos se aplicam aos ataques feitos ou efeitos criados por criaturas malignas.
 
-  Segundo, a barreira bloqueia qualquer tentativa de possuir a criatura protegida (como por exemplo um ataque com a magia \RefMagia{recipiente_arcano}{recipiente arcano}) ou de exercer controle mental sobre ela (incluindo efeitos de encantamento (feitiço) e de encantamento (compulsão) que concedem ao conjurador controle sobre o alvo, como a magia \RefMagia{dominar_pessoa}{dominar pessoa}. A proteção não impede que tal efeito acerte a criatura protegida, mas o contém pela duração do efeito de \textit{proteção contra o mal}. Se a magia proteção contra o mal terminar antes do efeito de controle mental, a criatura será agora capaz de ser comandada mentalmente. Do mesmo modo, a magia isola uma nova força vital que tente possuir o alvo, mas não expulsa qualquer uma já presente antes de ser conjurada. Esse segundo efeito ocorre independente da tendência.
+  Segundo, a barreira bloqueia qualquer tentativa de possuir a criatura protegida (como por exemplo um ataque com a magia \RefMagia{recipiente_arcano}{recipiente arcano}) ou de exercer controle mental sobre ela (incluindo efeitos de encantamento (feitiço) e de encantamento (compulsão) que concedem ao conjurador controle sobre o alvo, como a magia \RefMagia{dominar_pessoa}{dominar pessoa}). A proteção não impede que tal efeito acerte a criatura protegida, mas o contém pela duração do efeito de \textit{proteção contra o mal}. Se a magia proteção contra o mal terminar antes do efeito de controle mental, a criatura será agora capaz de ser comandada mentalmente. Do mesmo modo, a magia isola uma nova força vital que tente possuir o alvo, mas não expulsa qualquer uma já presente antes de ser conjurada. Esse segundo efeito ocorre independente da tendência.
 
   Terceiro, a magia impede contato corporal com criaturas malignas invocadas. Isso faz os ataques das armas naturais dessas criaturas sempre fracassarem e o atacante recuar caso seu ataque tenha que tocar a criatura protegida. As criaturas invocadas bondosas são imunes a esse efeito. A proteção contra o contato de criaturas invocadas termina se a criatura protegida atacar ou tentar forçar a barreira contra uma criatura bloqueada. A resistência à magia pode ignorar esse efeito e permitir que a criatura protegida seja tocada.
 
@@ -10473,7 +10446,7 @@ Terceiro, a magia impede o contato corporal com criaturas invocadas (em especial
     \item Uma \RefMagia{lufada_de_vento}{lufada de vento} em um corredor ou quarto. Teste de resistência: Fortitude anula. Resistência à magia: Sim.
     \item Uma \RefMagia{sugestao}{sugestão} em um local. O conjurador escolhe um quadrado de até 1,5 m e qualquer criatura que entre ou atravesse a área sofre a sugestão mentalmente. Teste de resistência: Vontade anula. Resistência à magia: Sim.
   \end{enumerate}
-  Toda a área protegida irradia fortes energias de abjuração. \RefMagia{dissipar_magia}{Dissipar magia} conjurada sobre um efeito específico o removerá caso obtenha sucesso. Uma \textit{disfunção de Mordenkainen} destrói todos os efeitos da magia \textit{proteger fortalezas}.
+  Toda a área protegida irradia fortes energias de abjuração. \RefMagia{dissipar_magia}{Dissipar magia} conjurada sobre um efeito específico o removerá caso obtenha sucesso. Uma \RefMagia{disjuncao_de_mordenkainen}{disjunção de Mordenkainen} destrói todos os efeitos da magia \textit{proteger fortalezas}.
 
   \textit{Componentes Materiais:} Incenso queimando, uma pequena medida de enxofre e óleo, um cordão amarrado e um pouco de sangue de um Tríbulo Brutal.
 
@@ -10572,7 +10545,7 @@ Os clérigos que conjuram esta magia costumam batizá-la com o nome de sua divin
 }
 \DefinirMagia{queda_suave}{%
 \begin{BlocoMagia}{Queda Suave}{Transmutação}
-  \CampoMagia{Nível}{Brd 1, Fet/Mag 1}
+  \CampoMagia{Nível}{Ass 1, Brd 1, Fet/Mag 1}
   \CampoMagia{Componentes}{V}
   \CampoMagia{Tempo de Execução}{1 ação livre}
   \CampoMagia{Alcance}{Curto (7,5 m + 1,5 m/2 níveis)}
@@ -10637,7 +10610,7 @@ Os clérigos que conjuram esta magia costumam batizá-la com o nome de sua divin
   \CampoMagia{Nível}{Fet/Mag 0}
   \CampoMagia{Componentes}{V, G}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
-  \CampoMagia{Alcance}{curto (7,5 m + 1,5 m/2 níveis)}
+  \CampoMagia{Alcance}{Curto (7,5 m + 1,5 m/2 níveis)}
   \CampoMagia{Efeito}{Um projétil de ácido}
   \CampoMagia{Duração}{Instantânea}
   \CampoMagia{Teste de Resistência}{Nenhum}
@@ -10673,7 +10646,7 @@ Os clérigos que conjuram esta magia costumam batizá-la com o nome de sua divin
   \CampoMagia{Teste de Resistência}{Reflexos anula e metade (veja texto)}
   \CampoMagia{Resistência à Magia}{Sim}
   \SeparadorMagia
-  Enquanto essa magia durar, pode-se usar uma ação padrão para evocar um raio de luz intensa e quente a cada rodada. Você pode evocar até um raio para cada três níveis de conjurador (máximo de seis raios no 18\textdegree{} nível). A magia termina quando a duração acabar ou quando todos os raios de luz forem disparados.
+  Enquanto essa magia durar, pode-se usar uma ação padrão para evocar um raio de luz intensa e quente a cada rodada. Você pode evocar até um raio para cada três níveis de conjurador (máximo de seis raios no 18\textordmasculine{} nível). A magia termina quando a duração acabar ou quando todos os raios de luz forem disparados.
 
   Todas as criaturas dentro do raio ficam cegas e sofrem 4d6 pontos de dano. As criaturas suscetíveis à luz do sol sofrem dano dobrado. Um teste de resistência de Reflexos impede que ela fique cega e reduz o dano pela metade.
 
@@ -10696,7 +10669,7 @@ Os clérigos que conjuram esta magia costumam batizá-la com o nome de sua divin
   \CampoMagia{Teste de Resistência}{Nenhum}
   \CampoMagia{Resistência à Magia}{Sim}
   \SeparadorMagia
-  Um raio reluzente parte da mão do personagem. Ele precisa obter sucesso em uma jogada de ataque de toque à distância para atingir um alvo. O alvo sofre 1d6+1 de penalidade de Força para cada dois níveis do conjurador (máximo 1d6+5). O valor de Força do alvo não pode cair abaixo de 1.
+  Um raio reluzente parte da mão do personagem. Ele precisa obter sucesso em uma jogada de ataque de toque à distância para atingir um alvo. O alvo sofre uma penalidade de Força igual a 1d6 + 1 para cada dois níveis de conjurador (máximo 1d6+5). O valor de Força do alvo não pode cair abaixo de 1.
 \end{BlocoMagia}
 }
 
@@ -10752,7 +10725,7 @@ Os clérigos que conjuram esta magia costumam batizá-la com o nome de sua divin
 
   Enquanto estiver dentro do \textit{recipiente arcano}, o personagem pode sentir e atacar qualquer força viva numa área de 3 m por nível do conjurador (e no mesmo plano de existência). É preciso ter linha de efeito entre o recipiente e a criatura, porém não é capaz de determinar a exata posição dessas criaturas. Em um grupo de forças vitais, o conjurador é capaz de sentir a diferença entre 4 ou mais PV entre uma criatura e outra e é capaz de determinar se aquela força vital é coberta de energia positiva ou negativa. (Mortos-vivos são criaturas cobertas de energia negativa. Somente mortos-vivos inteligentes possuem, ou são, almas.)
 
-  Por exemplo, se dois personagens de 10\textdegree{} nível estão atacando um gigante da colina (12 PV) e quatro ogros (4 PV), o conjurador pode determinar que existem três forças vitais fortes e quatro fracas dentro de seu alcance, todos energia positiva. Ele pode escolher possuir uma criatura forte ou fraca, porém a criatura específica que irá tentar possuir é aleatória.
+  Por exemplo, se dois personagens de 10\textordmasculine{} nível estão atacando um gigante da colina (12 PV) e quatro ogros (4 PV), o conjurador pode determinar que existem três forças vitais fortes e quatro fracas dentro de seu alcance, todos energia positiva. Ele pode escolher possuir uma criatura forte ou fraca, porém a criatura específica que irá tentar possuir é aleatória.
 
   Tentar possuir um corpo usa uma ação de rodada completa. Ela é bloqueada por uma proteção contra o mal ou proteção similar Ao possuir o corpo, a alma da criatura é obrigada a entrar no \textit{recipiente arcano}, a menos que obtenha sucesso em uma tese de teste de resistência de Vontade. Se não conseguir possuir o corpo, a alma do conjurador permanece no \textit{recipiente arcano} e o alvo automaticamente obtém sucesso nos próximos testes de resistência caso o personagem faça uma nova tentativa.
 
@@ -10957,7 +10930,7 @@ Múltiplas magias que reduzem tamanho não se acumulam, não sendo possível usa
   \SeparadorMagia
   O personagem cria uma magia poderosa sobre um objeto especialmente preparado -- uma estatueta, um pequeno bastão com jóia, uma gema, etc. Esse objeto tem o poder de transportar quem o possuir através de qualquer distância no mesmo plano para o refúgio do personagem. Depois que o item for transmutado, o personagem deve dá-lo a uma criatura e informá-la a palavra secreta de ativação. Para usar o item, o alvo pronuncia a palavra de comando enquanto rasga ou quebra o item (uma ação padrão). Quando isso for feito, o indivíduo e todo seu equipamento (até um máximo de sua carga pesada) serão transportados instantaneamente para o \textit{refúgio} do personagem. Nenhuma outra criatura é afetada (exceto um familiar tocando o alvo).
 
-  Ele pode alterar a magia para que transportá-lo caso esteja a 3 m do possuidor do item quando este for ativado.
+  Ele pode alterar a magia para transportá-lo caso esteja a 3 m do possuidor do item quando este for ativado.
 
   O personagem tem uma sensação geral sobre o local e a situação do indivíduo no momento em que a magia \textit{refúgio} for descarregada, mas uma vez decidido alterar a magia dessa maneira o personagem não tem escolha em ser ou não ser transporte.
 
@@ -11221,7 +11194,7 @@ As ondas de energia continuam a percorrer a linha definida enquanto a magia dura
   \CampoMagia{Teste de Resistência}{Fortitude anula (inofensiva)}
   \CampoMagia{Resistência à Magia}{Sim (inofensiva)}
   \SeparadorMagia
-  Essa abjuração concede a uma criatura proteção limitada ao dano de qualquer um dos cinco tipos de energia que for escolhido: ácido, frio, eletricidade, fogo ou sônica. O alvo recebe resistência à elementos 10 contra o tipo de energia escolhido, significando que cada vez que a criatura sofrer tal dano (sendo de uma fonte natural ou mágica), ele é reduzido em 10 pontos antes de ser aplicado nos pontos de vida da criatura. O valor da resistência à elementos aumenta para 20 pontos no 7\textordmasculine{} nível e ao máximo de 30 pontos no 11\textdegree{} nível. A magia também protege o equipamento do alvo.
+  Essa abjuração concede a uma criatura proteção limitada ao dano de qualquer um dos cinco tipos de energia que for escolhido: ácido, frio, eletricidade, fogo ou sônica. O alvo recebe resistência à elementos 10 contra o tipo de energia escolhido, significando que cada vez que a criatura sofrer tal dano (sendo de uma fonte natural ou mágica), ele é reduzido em 10 pontos antes de ser aplicado nos pontos de vida da criatura. O valor da resistência à elementos aumenta para 20 pontos no 7\textordmasculine{} nível e ao máximo de 30 pontos no 11\textordmasculine{} nível. A magia também protege o equipamento do alvo.
 
   A \textit{resistência à elementos} absorve somente dano. O alvo ainda pode sofrer efeitos colaterais, como de ser afundado em ácido (desde que o dano de afogamento seja por falta de oxigênio) ou de ser envolto em gelo.
 
@@ -11442,7 +11415,7 @@ A \textit{restauração maior} não recupera níveis nem pontos de Constituiçã
   \SeparadorMagia
   O personagem restaura a vida a uma criatura morta. Ele pode reviver uma criatura que esteja morta a 1 dia por nível do conjurador. Além disso, a alma do alvo precisa estar livre e desejar voltar (veja \textit{Ressuscitando os Mortos}). Se a alma do alvo não desejar voltar, a magia não funciona, por isso um alvo que deseje voltar a vida não recebe teste de resistência.
 
-  Voltar dos mortos é uma tarefa difícil. O alvo da magia perde 1 nível (ou 1 Dado de Vida) quando é revivido, como se tivesse perdido 1 nível ou 1 Dado de Vida para uma criatura que drena energia. Se o personagem for do 1\textdegree{} nível, ele perde 2 pontos de Constituição (se sua Constituição for reduzida a 0 ou menos, ele não pode ser revivido). Essa perda de nível ou Constituição não pode ser reparada por nenhum meio.
+  Voltar dos mortos é uma tarefa difícil. O alvo da magia perde 1 nível (ou 1 Dado de Vida) quando é revivido, como se tivesse perdido 1 nível ou 1 Dado de Vida para uma criatura que drena energia. Se o personagem for do 1\textordmasculine{} nível, ele perde 2 pontos de Constituição (se sua Constituição for reduzida a 0 ou menos, ele não pode ser revivido). Essa perda de nível ou Constituição não pode ser reparada por nenhum meio.
 
   Uma criatura que morra com magias preparadas tem 50\% de chance de perdê-las ao ser revivido, além de perder magias pela perda do nível. Um conjurador que não prepara magias (como um feiticeiro) tem 50\% de chance de perder um lugar de magia não usado como se estivesse sido usado para conjurar uma magia, além de perder magias pela perda do nível.
 
@@ -11530,7 +11503,7 @@ A \textit{restauração maior} não recupera níveis nem pontos de Constituiçã
   \CampoMagia{Teste de Resistência}{Vontade anula (inofensiva, objeto)}
   \CampoMagia{Resistência à Magia}{Sim (inofensiva, objeto)}
   \SeparadorMagia
-  Essa magia atribui a uma armadura ou escudo +1 de bônus de encantamento para cada quatro níveis do conjurador (máximo +5 no 20\textdegree{} nível). Em relação a magia, um traje comum é considerado uma armadura que não concede nenhum outro bônus na CA.
+  Essa magia atribui a uma armadura ou escudo +1 de bônus de encantamento para cada quatro níveis do conjurador (máximo +5 no 20\textordmasculine{} nível). Em relação a magia, um traje comum é considerado uma armadura que não concede nenhum outro bônus na CA.
 \end{BlocoMagia}
 }
 
@@ -11590,7 +11563,7 @@ Clérigos, druidas, paladinos, rangers e outros conjuradores baseados em Sabedor
 
 \DefinirMagia{salto}{%
 \begin{BlocoMagia}{Salto}{Transmutação}
-  \CampoMagia{Nível}{Drd 1, Rgr 1, Fet/Mag 1}
+  \CampoMagia{Nível}{Ass 1, Drd 1, Rgr 1, Fet/Mag 1}
   \CampoMagia{Componentes}{V, G, M}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
@@ -11708,7 +11681,7 @@ Clérigos, druidas, paladinos, rangers e outros conjuradores baseados em Sabedor
   \CampoMagia{Nível}{Drd 6, Fogo 6, Sol 6}
   \CampoMagia{Componentes}{V, G, M}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
-  \CampoMagia{Alcance}{toque}
+  \CampoMagia{Alcance}{Toque}
   \CampoMagia{Alvos}{Até quatro bolotas (sementes de carvalho) ou até oito bagas de azevinho}
   \CampoMagia{Duração}{10 minutos/nível ou até ser usada}
   \CampoMagia{Teste de Resistência}{Nenhum ou Reflexos reduz à metade; veja texto}
@@ -11716,7 +11689,7 @@ Clérigos, druidas, paladinos, rangers e outros conjuradores baseados em Sabedor
   \SeparadorMagia
   Dependendo da versão de semente de fogo escolhida, o personagem transforma as bolotas em armas de espirro que ele ou outra criatura podem jogar ou as bagas em bombas que detonam ao seu comando.
 
-  \textit{Granada de Bolota:} Até quatro bolotas (sementes de carvalho) podem ser transformadas em armas de espirro especiais que o conjurador ou outro personagem podem arremessá-las a uma distância de até 30 m. É necessária uma jogada de ataque de toque à distância para acertar o alvo. Juntas, elas são capazes de causar 1d6 pontos de dano de fogo por nível do conjurador (máximo 20d6), divididos entre as bolotas conforme desejado. Por exemplo, um druida do 20\textdegree{} nível poderia criar um projétil de 20d6, dois projéteis de 10d6, um projétil de 11d6 e três projéteis de 3d6 ou qualquer outra combinação totalizando 20d6 pontos de dano.
+  \textit{Granada de Bolota:} Até quatro bolotas (sementes de carvalho) podem ser transformadas em armas de espirro especiais que o conjurador ou outro personagem podem arremessá-las a uma distância de até 30 m. É necessária uma jogada de ataque de toque à distância para acertar o alvo. Juntas, elas são capazes de causar 1d6 pontos de dano de fogo por nível do conjurador (máximo 20d6), divididos entre as bolotas conforme desejado. Por exemplo, um druida do 20\textordmasculine{} nível poderia criar um projétil de 20d6, dois projéteis de 10d6, um projétil de 11d6 e três projéteis de 3d6 ou qualquer outra combinação totalizando 20d6 pontos de dano.
 
   Cada bolota explode quando atinge alguma superfície rígida. Além disso, os projéteis causam 1 ponto de dano de espirro por dado e incendeiam qualquer material combustível dentro de 3 m. Se uma criatura dentro da área afetada obtiver sucesso em um teste de resistência de Reflexos, sofre apenas metade do dano; uma criatura atingida diretamente por um dos projéteis não terá direito a teste de resistência.
 
@@ -12196,7 +12169,7 @@ Alvos involuntários podem tentar anular a magia sobre si com um teste de resist
 
 \DefinirMagia{som_fantasma}{%
 \begin{BlocoMagia}{Som Fantasma}{Ilusão (Idéia)}
-  \CampoMagia{Nível}{Brd 0, Fet/Mag 0}
+  \CampoMagia{Nível}{Ass 1, Brd 0, Fet/Mag 0}
   \CampoMagia{Componentes}{V, G, M}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Curto (7,5 m + 1,5 m/2 níveis)}
@@ -12266,7 +12239,7 @@ Criaturas de sombra possuem 4/5 (80\%) dos pontos de vida normais de uma criatur
 
 \DefinirMagia{sono}{%
 \begin{BlocoMagia}{Sono}{Encantamento (Compulsão) [de Ação Mental]}
-  \CampoMagia{Nível}{Brd 1, Fet/Mag 1}
+  \CampoMagia{Nível}{Ass 1, Brd 1, Fet/Mag 1}
   \CampoMagia{Componentes}{V, G, M}
   \CampoMagia{Tempo de Execução}{1 rodada}
   \CampoMagia{Alcance}{Médio (30 m + 3 m/nível)}
@@ -12293,7 +12266,7 @@ Criaturas de sombra possuem 4/5 (80\%) dos pontos de vida normais de uma criatur
 }
 
 \DefinirMagia{sono_profundo}{\begin{BlocoMagia}{Sono Profundo}{Encantamento (Compulsão) [Ação Mental]}
-  \CampoMagia{Nível}{Brd 3, Fet/Mag 3}
+  \CampoMagia{Nível}{Ass 3, Brd 3, Fet/Mag 3}
   \CampoMagia{Componentes}{V, G, M}
   \CampoMagia{Tempo de Execução}{1 rodada}
   \CampoMagia{Alcance}{Curto (7,5 m + 1,5 m/2 níveis)}
@@ -12438,7 +12411,7 @@ Bardos, feiticeiros e magos normalmente chamam esta magia de \textit{tarefa}, en
   \SeparadorMagia
   Você move objetos ou criaturas se concentrando neles. Dependendo da versão escolhida, a magia pode gerar uma força contínua (mais fraca), executar diversas manobras de combate ou um empurrão violento.
 
-  \textit{Força Continua:} Uma força contínua move uma criatura ou objeto com menos de 12,5 kg por nível de conjurador (máximo 187,5 kg no 15\textdegree{} nível), com deslocamento de até 6 m por rodada. Uma criatura pode anular o efeito sobre ela ou contra um objeto que ela possui através de um teste de resistência de Vontade ou da RM.
+  \textit{Força Continua:} Uma força contínua move uma criatura ou objeto com menos de 12,5 kg por nível de conjurador (máximo 187,5 kg no 15\textordmasculine{} nível), com deslocamento de até 6 m por rodada. Uma criatura pode anular o efeito sobre ela ou contra um objeto que ela possui através de um teste de resistência de Vontade ou da RM.
 
   Esta versão da magia dura 1 rodada por nível de conjurador, mas termina se você perder a concentração. O peso pode ser movido vertical, horizontal ou diagonalmente. Um objeto não pode ser movido para fora do Alcance. A magia termina se o objeto sair do Alcance. Se você perder a concentração por qualquer motivo, o objeto cai ou pára.
 
@@ -12446,7 +12419,7 @@ Bardos, feiticeiros e magos normalmente chamam esta magia de \textit{tarefa}, en
 
   \textit{Manobra de Combate:} Como alternativa, uma vez por rodada, você pode usar a telecinésia para executar um encontrão, desarme, agarrar (incluindo manter esta manobra) ou uma imobilização. Trate estas manobras normalmente, exceto pelo fato delas não provocarem ataques de oportunidade e que você usa seu nível de conjurador no lugar do seu bônus base de ataque (para desarme e agarrar), você usa seu modificador de Inteligência ou Carisma (para magos e feiticeiros respectivamente) em vez do seu modificador de Força ou Destreza. Além disso, um fracasso nessas tentativas não permite uma reação do alvo (no caso de desarme ou imobilização). Nenhum teste de resistência é aplicado contra estas tentativas, mas a resistência à magia se aplica normalmente. Esta versão da magia pode durar 1 rodada por nível do conjurador, mas termina quando você cessa a concentração.
 
-  \textit{Empurrão Violento:} A energia mágica pode ser expelida numa única rodada. É possível arremessar um ou mais objetos ou criaturas por nível de conjurador (máximo 15) dentro do Alcance, desde que todos estejam a menos de 3 m uns dos outros, contra qualquer alvo a menos de 3 m/nível dos objetos. Você pode arremessar um peso total de 12,5 kg/nível de conjurador (máximo 187,5 kg no 15\textdegree{} nível).
+  \textit{Empurrão Violento:} A energia mágica pode ser expelida numa única rodada. É possível arremessar um ou mais objetos ou criaturas por nível de conjurador (máximo 15) dentro do Alcance, desde que todos estejam a menos de 3 m uns dos outros, contra qualquer alvo a menos de 3 m/nível dos objetos. Você pode arremessar um peso total de 12,5 kg/nível de conjurador (máximo 187,5 kg no 15\textordmasculine{} nível).
 
   Você precisa obter sucesso em jogadas de ataque (uma para cada objeto ou criatura arremessada) para atingir o alvo com os itens, usando seu bônus base de ataque + seu modificador de Inteligência ou Carisma (para magos e feiticeiros respectivamente). As armas causam seu dano normal (sem bônus de Força, note que as flechas ou virotes causam dano como se fossem adagas do seu tamanho quando são usadas dessa maneira). Outros objetos causam desde 1 ponto de dano para cada 12,5 kg (objetos menos perigosos, como um barril) até 1d6 pontos de dano por 12,5 kg (objetos duros e densos como uma pedra).
 
@@ -12493,7 +12466,7 @@ Se desejar, o conjurador pode enviar o objeto alvo para um local distante no Pla
   \CampoMagia{Teste de Resistência}{Nenhum e Vontade anula (objeto)}
   \CampoMagia{Resistência à Magia}{Não e Sim (objeto)}
   \SeparadorMagia
-  Essa magia transporta instantaneamente o personagem para o destino escolhido, o qual pode estar a uma distância de 150 km por nível do conjurador. Viagem extra-planar não é impossível. Ele pode levar consigo objetos, desde que seu peso não ultrapasse a carga máxima permitida para ele. Ele também pode transportar uma criatura voluntária Media ou menor (carregando equipamentos ou objetos até sua carga máxima) ou o equivalente (veja abaixo) por três níveis do conjurador. Uma criatura Grande conta como duas Médias, uma Enorme como duas Grandes e assim por diante. Todas as criaturas a serem transportadas devem estar em contato entre elas e pelo menos uma em contato com o conjurador. Como todas as magias de alcance pessoal e alvo ``você'', o personagem não precisa realizar um teste de resistência e nem sua resistência à magia se aplica. Somente os objetos que estejam com outras pessoas (sendo cuidados) têm direito a testes de resistência e resistência à magia.
+  Essa magia transporta instantaneamente o personagem para o destino escolhido, o qual pode estar a uma distância de 150 km por nível do conjurador. Viagem extra-planar não é possível. Ele pode levar consigo objetos, desde que seu peso não ultrapasse a carga máxima permitida para ele. Ele também pode transportar uma criatura voluntária Media ou menor (carregando equipamentos ou objetos até sua carga máxima) ou o equivalente (veja abaixo) por três níveis do conjurador. Uma criatura Grande conta como duas Médias, uma Enorme como duas Grandes e assim por diante. Todas as criaturas a serem transportadas devem estar em contato entre elas e pelo menos uma em contato com o conjurador. Como todas as magias de alcance pessoal e alvo ``você'', o personagem não precisa realizar um teste de resistência e nem sua resistência à magia se aplica. Somente os objetos que estejam com outras pessoas (sendo cuidados) têm direito a testes de resistência e resistência à magia.
 
   O personagem precisa ter uma noção básica sobre o local de destino. Ele não pode simplesmente se teletransportar para a tenda do líder guerreiro inimigo se não souber onde ela fica, como ela é ou o que tem nela. Quanto mais definida essa imagem mental, maior a chance do \textit{teletransporte} funcionar. As áreas de energia física ou mágica podem tornar o \textit{teletransporte} mais perigoso ou mesmo impossível.
 
@@ -12547,7 +12520,7 @@ O conjurador não precisa ter visto o destino pessoalmente, mas precisa ter ao m
   \CampoMagia{Teste de Resistência}{Nenhum}
   \CampoMagia{Resistência à Magia}{Não}
   \SeparadorMagia
-  O personagem pode entrar em uma planta normal (de tamanho Médio ou superior) e atravessar qualquer distância para uma planta da mesma espécie, independente da distância que separa as duas. A planta de entrada deve estar viva. A planta de destino não precisa ser conhecida, mas também precisa estar viva. Se ele não estiver certo da localização de um tipo de planta específico, pode escolher simplesmente a direção e a distância (``um carvalho a 150 km ao norte daqui'') e a magia o transportará para o local mais próximo possível de seu destino. Se uma planta específica for escolhida (por exemplo, o carvalho ao lado de meu refúgio de druida), mas estiver morta, a magia falha e o personagem é ejetado da planta de entrada. O conjurador pode levar consigo objetos, desde que seu peso não ultrapasse a carga máxima permitida para ele. Ele também pode transportar uma criatura voluntária Media ou menor (carregando equipamentos ou objetos até sua carga máxima) ou o equivalente por três níveis do conjurador. Use a seguinte equivalência para determinar a quantidade máxima de criaturas grandes ele pode levar Uma criatura Grande conta como duas Medias, uma Enorme como duas Grandes e assim por diante. Todas as criaturas a serem transportadas devem estar em contato entre elas e pelo menos uma em contato com o conjurador.
+  O personagem pode entrar em uma planta normal (de tamanho Médio ou superior) e atravessar qualquer distância para uma planta da mesma espécie, independente da distância que separa as duas. A planta de entrada deve estar viva. A planta de destino não precisa ser conhecida, mas também precisa estar viva. Se ele não estiver certo da localização de um tipo de planta específico, pode escolher simplesmente a direção e a distância (``um carvalho a 150 km ao norte daqui'') e a magia o transportará para o local mais próximo possível de seu destino. Se uma planta específica for escolhida (por exemplo, o carvalho ao lado de meu refúgio de druida), mas estiver morta, a magia falha e o personagem é ejetado da planta de entrada. O conjurador pode levar consigo objetos, desde que seu peso não ultrapasse a carga máxima permitida para ele. Ele também pode transportar uma criatura voluntária Media ou menor (carregando equipamentos ou objetos até sua carga máxima) ou o equivalente por três níveis do conjurador. Use a seguinte equivalência para determinar a quantidade máxima de criaturas grandes ele pode levar Uma criatura Grande conta como duas Médias, uma Enorme como duas Grandes e assim por diante. Todas as criaturas a serem transportadas devem estar em contato entre elas e pelo menos uma em contato com o conjurador.
 
   Ele não pode usar essa magia para viajar através de criaturas planta como homens planta e ents.
 
@@ -12670,7 +12643,7 @@ O conjurador não precisa ter visto o destino pessoalmente, mas precisa ter ao m
   \CampoMagia{Componentes}{V, G, FD}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Longo (120 m + 12 m/nível)}
-  \CampoMagia{Área}{dispersão de 24 m de raio (M)}
+  \CampoMagia{Área}{Dispersão de 24 m de raio (M)}
   \CampoMagia{Duração}{1 rodada}
   \CampoMagia{Teste de Resistência}{Veja texto}
   \CampoMagia{Resistência à Magia}{Não}
@@ -12951,7 +12924,7 @@ A magia pode reparar fisicamente um item mágico quebrado, mas não restaura sua
   \CampoMagia{Teste de Resistência}{Vontade anula (inofensiva)}
   \CampoMagia{Resistência à Magia}{Sim (inofensiva)}
   \SeparadorMagia
-  O personagem transfere algumas de suas magias preparadas e a capacidade de conjurá-las a outra criatura. Somente criaturas com valor de Inteligência de pelo menos 5 e de Sabedoria de pelo menos 9 podem receber essa concessão. Somente mais de clérigo das escolas Abjuração, Adivinhação e Conjuração (cura) podem ser transferidas. A quantidade e o nível de magias que o alvo pode receber depende de seu Dado de Vida; mesmo múltiplas conjurações de \textit{transferência de poder divino} podem exceder esse limite.
+  O personagem transfere algumas de suas magias preparadas e a capacidade de conjurá-las a outra criatura. Somente criaturas com valor de Inteligência de pelo menos 5 e de Sabedoria de pelo menos 9 podem receber essa concessão. Somente magias de clérigo das escolas Abjuração, Adivinhação e Conjuração (cura) podem ser transferidas. A quantidade e o nível de magias que o alvo pode receber depende de seu Dado de Vida; mesmo múltiplas conjurações de \textit{transferência de poder divino} não podem exceder esse limite.
   \TabelaEspecial{transferencia_poder_divino}
   As magias transferidas com características variáveis (alcance, duração, área, etc.) funcionam de acordo com o nível do personagem e não com o nível do receptor.
 
@@ -12982,7 +12955,7 @@ A magia pode reparar fisicamente um item mágico quebrado, mas não restaura sua
 
 \DefinirMagia{transformacao_momentanea}{%
 \begin{BlocoMagia}{Transformação Momentânea}{Ilusão (Sensação)}
-  \CampoMagia{Nível}{Brd 1, Fet/Mag 1, Enganação 1}
+  \CampoMagia{Nível}{Ass 1, Brd 1, Fet/Mag 1, Enganação 1}
   \CampoMagia{Componentes}{V, G}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Pessoal}
@@ -13152,7 +13125,7 @@ A magia pode reparar fisicamente um item mágico quebrado, mas não restaura sua
   \SeparadorMagia
   Prostrando-se frente a uma estrutura com fundações planas como uma construção, ponte ou represa, você cria uma vibração sônica destrutiva dentro dela. Uma vez começada, a vibração causa 2d10 pontos de dano por rodada contra a estrutura alvo (a dureza não funciona contra esse dano). É possível limitar a duração da magia durante o tempo de execução; caso contrário ela dura 1 rodada/nível. Se a magia for lançada sobre um alvo que não tenha fundações planas, como uma estrutura numa colina, a superfície ao redor dissipará o efeito e nenhum dano ocorrerá.
 
-  A \textit{vibração sônica} é incapaz de afetar criaturas (incluindo construtos). Visto que a estrutura é um objeto livre, ela não tem direito a um teste de resistência para evitar o efeito.
+  A \textit{vibração sônica} é incapaz de afetar criaturas (incluindo constructos). Visto que a estrutura é um objeto livre, ela não tem direito a um teste de resistência para evitar o efeito.
 
   \textit{Foco:} Uma forquilha ajustável.
   \SecaoEfeitosMagia
@@ -13399,7 +13372,7 @@ Esta magia não pode se tornar permanente através da magia \RefMagia{permanenci
 
 \DefinirMagia{vitalidade_ilusoria}{%
 \begin{BlocoMagia}{Vitalidade Ilusória}{Necromancia}
-  \CampoMagia{Nível}{Fet/Mag 2}
+  \CampoMagia{Nível}{Ass 3, Fet/Mag 2}
   \CampoMagia{Componentes}{V, G, M}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Pessoal}
@@ -13438,8 +13411,6 @@ Esta magia não pode se tornar permanente através da magia \RefMagia{permanenci
   \CampoMagia{Alcance}{Pessoal}
   \CampoMagia{Alvo}{Você}
   \CampoMagia{Duração}{1 hora/nível}
-  \CampoMagia{Teste de Resistência}{Vontade anula (inofensiva)}
-  \CampoMagia{Resistência à Magia}{Sim (inofensiva)}
   \SeparadorMagia
   O conjurador pode voar com deslocamento de 12 m (9 m se estiver usando armadura média ou pesada, ou carregando carga média ou pesada) e capacidade de manobra normal. Ele pode subir com metade do deslocamento e descer com o dobro. Voar exige tanta concentração quanto andar, permitindo atacar ou conjurar magias normalmente. O conjurador pode realizar uma investida em voo, mas não pode correr nem carregar mais peso do que sua carga máxima, além de qualquer armadura que esteja vestindo.
 
@@ -13480,7 +13451,7 @@ Se a duração da magia terminar enquanto o conjurador ainda estiver no ar, o ef
 
 \DefinirMagia{corromper_arma}{%
 \begin{BlocoMagia}{Corromper Arma}{Transmutação}
-  \CampoMagia{Nível}{Algoz 1}
+  \CampoMagia{Nível}{Alg 1, Algoz 1}
   \CampoMagia{Componentes}{V, G}
   \CampoMagia{Tempo de Execução}{1 ação padrão}
   \CampoMagia{Alcance}{Toque}
@@ -13500,7 +13471,7 @@ Se a duração da magia terminar enquanto o conjurador ainda estiver no ar, o ef
 
 \DefinirMagia{invocar_criaturas_i_algoz}{%
 \begin{BlocoMagia}{Invocar Criaturas I (Apenas Criaturas Malignas)}{Conjuração (Invocação) [Mal; veja texto]}
-  \CampoMagia{Nível}{Algoz 1}
+  \CampoMagia{Nível}{Alg 1, Algoz 1}
   \CampoMagia{Componentes}{V, G, FD}
   \CampoMagia{Tempo de Execução}{1 rodada}
   \CampoMagia{Alcance}{Curto (7,5 m + 1,5 m/2 níveis)}
@@ -13526,7 +13497,7 @@ Se a duração da magia terminar enquanto o conjurador ainda estiver no ar, o ef
 
 \DefinirMagia{invocar_criaturas_ii_algoz}{%
 \begin{BlocoMagia}{Invocar Criaturas II (Apenas Criaturas Malignas)}{Conjuração (Invocação) [Mal; veja texto]}
-  \CampoMagia{Nível}{Algoz 2}
+  \CampoMagia{Nível}{Alg 2, Algoz 2}
   \CampoMagia{Componentes}{V, G, FD}
   \CampoMagia{Tempo de Execução}{1 rodada}
   \CampoMagia{Alcance}{Curto (7,5 m + 1,5 m/2 níveis)}
@@ -13552,7 +13523,7 @@ Se a duração da magia terminar enquanto o conjurador ainda estiver no ar, o ef
 
 \DefinirMagia{invocar_criaturas_iii_algoz}{%
 \begin{BlocoMagia}{Invocar Criaturas III (Apenas Criaturas Malignas)}{Conjuração (Invocação) [Mal; veja texto]}
-  \CampoMagia{Nível}{Algoz 3}
+  \CampoMagia{Nível}{Alg 3, Algoz 3}
   \CampoMagia{Componentes}{V, G, FD}
   \CampoMagia{Tempo de Execução}{1 rodada}
   \CampoMagia{Alcance}{Curto (7,5 m + 1,5 m/2 níveis)}
@@ -13581,7 +13552,7 @@ Se a duração da magia terminar enquanto o conjurador ainda estiver no ar, o ef
 
 \DefinirMagia{invocar_criaturas_iv_algoz}{%
 \begin{BlocoMagia}{Invocar Criaturas IV (Apenas Criaturas Malignas)}{Conjuração (Invocação) [Mal; veja texto]}
-  \CampoMagia{Nível}{Algoz 4}
+  \CampoMagia{Nível}{Alg 4, Algoz 4}
   \CampoMagia{Componentes}{V, G, FD}
   \CampoMagia{Tempo de Execução}{1 rodada}
   \CampoMagia{Alcance}{Curto (7,5 m + 1,5 m/2 níveis)}
